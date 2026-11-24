@@ -1,0 +1,25 @@
+llm-gateway/docs/cli.mdx
+  s_f1d15f1c971b67::t_b52cf9053f2dd6 55-58
+integrations/mcp.mdx
+  s_f1d15f1c971b67::t_b52cf9053f2dd6 75-100,119-121,126,201
+cli.mdx
+  s_f1d15f1c971b67::t_b52cf9053f2dd6 55-58
+llm-gateway/docs/integrations/mcp.mdx
+  s_f1d15f1c971b67::t_b52cf9053f2dd6 75-100,119-121,126,201
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e5e33d0ad67332086479ac68e7efa20d6f0106be",
+  "prompts": {},
+  "sessions": {
+    "s_f1d15f1c971b67": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a20cc7-1348-7a21-ae78-4a7f886b99fb",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Guillaume Gay <guillaume.gay@protonmail.com>"
+    }
+  }
+}
