@@ -62,7 +62,7 @@ Tenant IDs, user IDs, emails, API keys, prompts, message contents, model names, 
 ### When
 
 - Once every 24 hours, per install.
-- The first report goes out about one minute after an install first starts, so an install that only runs for an hour is still counted.
+- An install that has not reported yet sends its first report about one minute after it starts, so an install that only runs for an hour is still counted.
 - Off by default when `NODE_ENV != production`. Dev machines are never going to accidentally send.
 - If the endpoint is down, we log it and try again on the next hourly tick. Your proxy keeps serving requests — the sender never gets in the way.
 
@@ -76,7 +76,7 @@ MANIFEST_TELEMETRY_DISABLED=1
 
 The sender checks the flag before doing anything else. No database read, no DNS lookup, no request leaves the box.
 
-Set it before the first start if you want no report at all: the first one goes out about a minute after the install first starts.
+Set it before the first start if you want no report at all: the first one goes out about a minute after the install starts.
 
 ### Sending it somewhere else
 
