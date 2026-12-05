@@ -76,6 +76,8 @@ MANIFEST_TELEMETRY_DISABLED=1
 
 The sender checks the flag before doing anything else. No database read, no DNS lookup, no request leaves the box.
 
+Set it before the first start if you want no report at all: the first one goes out about a minute after the install first starts.
+
 ### Sending it somewhere else
 
 If you'd rather run your own fleet dashboard, point `TELEMETRY_ENDPOINT` at a URL you control. Add it to `.env` next to your compose file and restart:
