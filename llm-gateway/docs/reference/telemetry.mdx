@@ -78,11 +78,10 @@ The sender checks the flag before doing anything else. No database read, no DNS 
 
 If you want no report at all, the flag has to be set before the install starts: the first report goes out about a minute after it starts. The same applies when you upgrade or restart an install that has not reported yet.
 
-- **Quick installer**: it creates `.env` and starts the stack in one go, so export the flag in your shell first, then uncomment the line in `~/manifest/.env` so later restarts keep it.
+- **Quick installer**: it creates `.env` and starts the stack in one go, so pass the flag on the command line. The installer writes it into `~/manifest/.env`, so later restarts keep it.
 
   ```bash
-  export MANIFEST_TELEMETRY_DISABLED=1
-  bash <(curl -sSL https://raw.githubusercontent.com/mnfst/llm-gateway/main/docker/install.sh)
+  MANIFEST_TELEMETRY_DISABLED=1 bash <(curl -sSL https://raw.githubusercontent.com/mnfst/llm-gateway/main/docker/install.sh)
   ```
 
 - **Docker Compose by hand**: uncomment the line in `.env` before the first `docker compose up -d`.
