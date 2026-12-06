@@ -62,7 +62,7 @@ Tenant IDs, user IDs, emails, API keys, prompts, message contents, model names, 
 ### When
 
 - Once every 24 hours, per install.
-- The first report is delayed by a random 0–24h offset, so a fleet of containers rebooted together doesn't all hit the endpoint at the same minute.
+- An install that has not reported yet sends its first report about one minute after it starts, so an install that only runs for a few minutes is still counted. That first report is sent before any traffic, so its counters are zero. Activity shows from the next report, 24 hours later.
 - Off by default when `NODE_ENV != production`. Dev machines are never going to accidentally send.
 - If the endpoint is down, we log it and try again on the next hourly tick. Your proxy keeps serving requests — the sender never gets in the way.
 
@@ -75,6 +75,17 @@ MANIFEST_TELEMETRY_DISABLED=1
 ```
 
 The sender checks the flag before doing anything else. No database read, no DNS lookup, no request leaves the box.
+
+If you want no report at all, the flag has to be set before the install starts: the first report goes out about a minute after it starts. The same applies when you upgrade or restart an install that has not reported yet.
+
+- **Quick installer**: it creates `.env` and starts the stack in one go, so pass the flag on the command line. The installer writes it into `~/manifest/.env`, so later restarts keep it.
+
+  ```bash
+  MANIFEST_TELEMETRY_DISABLED=1 bash <(curl -sSL https://raw.githubusercontent.com/mnfst/llm-gateway/main/docker/install.sh)
+  ```
+
+- **Docker Compose by hand**: uncomment the line in `.env` before the first `docker compose up -d`.
+- **`docker run`**: add `-e MANIFEST_TELEMETRY_DISABLED=1` to the command.
 
 ### Sending it somewhere else
 
