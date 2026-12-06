@@ -360,7 +360,7 @@ The gateway always keeps metadata about each request — model, provider, tier, 
 
 ## Telemetry
 
-Once a day, each install sends an anonymous aggregate report: version, provider mix, token and cost totals. Never prompts, keys, or anything tied to a user. Set `MANIFEST_TELEMETRY_DISABLED=1` in your `.env` to turn it off.
+Once a day, each install sends an anonymous aggregate report: version, provider mix, token and cost totals. Never prompts, keys, or anything tied to a user. Set `MANIFEST_TELEMETRY_DISABLED=1` in your `.env` to turn it off. The first report goes out about a minute after the install starts, so [set the flag before the first start](/llm-gateway/docs/reference/telemetry#turning-it-off) if you want no report at all.
 
 Full field list, what's never sent, and how to point it at your own endpoint: [Data and telemetry](/llm-gateway/docs/reference/telemetry).
 
