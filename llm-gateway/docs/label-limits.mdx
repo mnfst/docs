@@ -11,15 +11,15 @@ A limit watches one metric over one period, and emails you, blocks requests, or 
 
 | Target | What it counts | Example |
 |---|---|---|
-| A key | Every request of that key, whatever its labels | $10 per day for key `support-bot` |
-| A label value | Every request that carried that label, from any key | $20 per month for `project: weflayr` |
+| A key | Every request of that key, whatever its labels | \$10 per day for key `support-bot` |
+| A label value | Every request that carried that label, from any key | \$20 per month for `project: weflayr` |
 
 The fields are the same for both targets:
 
 | Field | Options |
 |---|---|
 | **Metric** | Cost or tokens |
-| **Threshold** | For example $20.00, or 1,000,000 tokens |
+| **Threshold** | For example \$20.00, or 1,000,000 tokens |
 | **Period** | Hour, day, week or month |
 | **Action** | Every limit emails you. Turn on blocking to also stop requests over the threshold |
 
@@ -56,11 +56,11 @@ A limit on a key reads `for key support-bot`, and its link opens the key's **Lim
 
 ## Three ways to set a budget
 
-**One project, one budget.** Key A carries `project: demo` and is [restricted](/llm-gateway/docs/restricted-keys) to `project: demo`. You add a $20 monthly block limit on `project: demo`. Key A's requests count toward it and are blocked once the project reaches $20. A request from key A with `project=other` fails with [M205](/llm-gateway/docs/errors/M205), because the key does not accept that value.
+**One project, one budget.** Key A carries `project: demo` and is [restricted](/llm-gateway/docs/restricted-keys) to `project: demo`. You add a \$20 monthly block limit on `project: demo`. Key A's requests count toward it and are blocked once the project reaches \$20. A request from key A with `project=other` fails with [M205](/llm-gateway/docs/errors/M205), because the key does not accept that value.
 
-**One key, two projects, two budgets.** Key A carries no `project` label and is restricted to `project: demo` and `project: other`. You add a $20 limit on each value. Each request names its project in the header, and the two budgets count separately. A request that sends no project fails with M205: "The request sent no project."
+**One key, two projects, two budgets.** Key A carries no `project` label and is restricted to `project: demo` and `project: other`. You add a \$20 limit on each value. Each request names its project in the header, and the two budgets count separately. A request that sends no project fails with M205: "The request sent no project."
 
-**One budget for a key, whatever the project.** You add a $20 limit on key A and no restriction. Requests on any project count toward the same $20.
+**One budget for a key, whatever the project.** You add a \$20 limit on key A and no restriction. Requests on any project count toward the same \$20.
 
 A label limit follows the label, not the key. If key B, which has no limit of its own, sends `project: demo`, the `project: demo` limit can block it. Renaming key A changes nothing to the label limits.
 

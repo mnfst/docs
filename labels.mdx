@@ -72,7 +72,7 @@ Requests sent from the **Playground** carry the Playground key's labels only: th
 
 ## Group and filter by label
 
-On **Overview**, the group-by buttons offer **By key**, then **By `<name>`** for each label name in your workspace. The chart and the tables then split requests, tokens and cost by the values of that name.
+On **Overview**, each chart tab has group-by buttons. The **Requests** tab offers **By request status**, **By key** and **By `<name>`**. The **Tokens** and **Cost** tabs offer **By provider**, **By key** and **By `<name>`**. There is one **By `<name>`** button for each label name in your workspace, and it splits the chart and the tables by the values of that name.
 
 The **Labels** filter next to the range selector keeps only the requests that carry a label: pick a name, then a value. Each active filter is a chip you can remove. Several filters combine: `project: weflayr` and `team: growth` keep only the requests that carry both. The filters live in the address, for example `?label.project=weflayr`, so a reload or a shared link shows the same view.
 
@@ -96,7 +96,7 @@ The page shows the spend, requests and tokens of the label over the selected ran
 
 A limit can target a label value instead of a key. It counts every request that carried that label, from any key.
 
-**Example.** The project Weflayr has a $20 monthly budget, and three keys work on it. On `/labels/project/weflayr`, click **Add a limit**, choose cost, $20, per month, and turn blocking on. Requests from the three keys, and from any other key that sends `project: weflayr`, now count toward the same $20. Once the project reaches $20, the next request that carries `project: weflayr` is blocked with [M200](/llm-gateway/docs/errors/M200):
+**Example.** The project Weflayr has a \$20 monthly budget, and three keys work on it. On `/labels/project/weflayr`, click **Add a limit**, choose cost, \$20, per month, and turn blocking on. Requests from the three keys, and from any other key that sends `project: weflayr`, now count toward the same \$20. Once the project reaches \$20, the next request that carries `project: weflayr` is blocked with [M200](/llm-gateway/docs/errors/M200):
 
 ```text
 [🦚 Manifest M200] Limit reached: $20.00 per month for project: weflayr. $20.07 used. Adjust it here: https://app.manifest.build/labels/project/weflayr
