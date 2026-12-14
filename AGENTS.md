@@ -17,6 +17,11 @@
 <!-- Add product-specific terms and preferred usage -->
 <!-- Example: Use "workspace" not "project", "member" not "user" -->
 
+- Say "key" for what the dashboard lists under **Keys**. The REST API, the CLI and the MCP tools call it `agent`.
+- Say "secret" for the `mnfst_...` string of a key.
+- Say "label" only for a `name: value` pair on a key or a request. The name of a provider connection is its "connection".
+- Say "tool" for the agent or app a key serves (OpenClaw, Claude Code, and others).
+
 ## Style preferences
 
 <!-- Add any project-specific style rules below -->

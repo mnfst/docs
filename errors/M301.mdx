@@ -1,0 +1,50 @@
+---
+title: "M301: Invalid labels header"
+sidebarTitle: "M301"
+description: "M301 is returned when the x-manifest-labels header of a request is malformed."
+icon: "tag"
+keywords:
+  ["M301", "Manifest M301", "invalid labels header", "x-manifest-labels", "label syntax", "400 Bad Request", "label name lowercase", "percent-encode label value"]
+canonical: "https://manifest.build/llm-gateway/docs/errors/M301"
+---
+
+## What you saw
+
+```text
+[🦚 Manifest M301] The x-manifest-labels header is invalid: the label name "Project" has uppercase letters, use lowercase. Send name=value pairs separated by commas, up to 10, with lowercase names.
+See https://manifest.build/llm-gateway/docs/errors/M301
+```
+
+The part after "invalid:" names the first problem the gateway found. SDK and tool callers receive an HTTP 400 JSON error with this message. Chat and streaming clients receive it as an HTTP 200 assistant message. The request is listed on the **Requests** page as blocked, and no provider was called.
+
+## Why it happened
+
+The request sent an [`x-manifest-labels` header](/llm-gateway/docs/reference/labels-header) the gateway could not read. The gateway never drops or rewrites a label silently, so one bad pair fails the whole request. These headers all fail:
+
+| Header | Problem |
+|---|---|
+| `x-manifest-labels: Project=weflayr` | The name has an uppercase letter |
+| `x-manifest-labels: my project=weflayr` | The name has a space |
+| `x-manifest-labels: project` | The pair has no `=` |
+| `x-manifest-labels: project=` | The value is empty |
+| `x-manifest-labels: =weflayr` | The name is empty |
+| `x-manifest-labels: project=a,project=b` | The name appears twice |
+| `x-manifest-labels: project=a=b` | The value holds an unencoded `=` |
+| 11 pairs or more | The header carries 10 labels at most |
+
+A name uses lowercase letters, digits, `-` and `_`, starts with a letter or a digit, and is at most 40 characters long. A value is 1 to 100 characters long.
+
+## How to fix it
+
+1. Send `name=value` pairs separated by commas, with lowercase names: `x-manifest-labels: project=weflayr,client=acme`.
+2. Percent-encode a comma as `%2C` and an equals sign as `%3D` inside a value. `project=a%2Cb` stores the value `a,b`.
+3. Keep the header to 10 pairs. A key carries up to 10 labels of its own, so a request can hold up to 20 in total.
+4. Retry the request.
+
+## Related
+
+- [x-manifest-labels header](/llm-gateway/docs/reference/labels-header)
+- [Labels](/llm-gateway/docs/labels)
+- [M300: Missing messages array](/llm-gateway/docs/errors/M300)
+- [M205: Label refused](/llm-gateway/docs/errors/M205)
+- [All error codes](/llm-gateway/docs/errors)

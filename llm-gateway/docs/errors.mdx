@@ -4,7 +4,7 @@ sidebarTitle: "Errors"
 description: "Reference for errors returned by the Manifest LLM Gateway, with causes and fixes."
 icon: "circle-alert"
 keywords:
-  ["Manifest error codes", "M001", "M100", "M102", "M200", "M204", "M302", "M500", "OpenAI compatible errors", "401 Unauthorized", "402 Payment Required", "429 Too Many Requests", "Bearer token error", "chat completions error", "model not available", "troubleshooting", "proxy errors"]
+  ["Manifest error codes", "M001", "M100", "M102", "M200", "M204", "M205", "M301", "M302", "M500", "OpenAI compatible errors", "401 Unauthorized", "402 Payment Required", "403 Forbidden", "429 Too Many Requests", "Bearer token error", "chat completions error", "model not available", "troubleshooting", "proxy errors"]
 canonical: "https://manifest.build/llm-gateway/docs/errors"
 ---
 
@@ -29,45 +29,41 @@ These fire when the bearer token on `/v1/chat/completions` is missing or wrong. 
 | [M002: Empty Bearer token](/llm-gateway/docs/errors/M002) | Header present, token after `Bearer ` is blank |
 | [M003: Invalid key format](/llm-gateway/docs/errors/M003) | Token doesn't start with `mnfst_` |
 | [M004: Key expired](/llm-gateway/docs/errors/M004) | Key past its expiration date |
-| [M005: Key not recognized](/llm-gateway/docs/errors/M005) | No matching harness for this key |
+| [M005: Key not recognized](/llm-gateway/docs/errors/M005) | No key matches this secret |
 
 ## Providers (M100–M102)
 
-Your harness key is fine, but provider credentials are missing or unusable. See [Routing](/llm-gateway/docs/llm-gateway), [API key providers](/llm-gateway/docs/providers/api-key-providers), and [Subscription-based providers](/llm-gateway/docs/providers/subscription-based-providers).
+Your key is fine, but provider credentials are missing or unusable. See [Routing](/llm-gateway/docs/llm-gateway), [API key providers](/llm-gateway/docs/providers/api-key-providers), and [Subscription-based providers](/llm-gateway/docs/providers/subscription-based-providers).
 
 | Code | What |
 |------|------|
 | [M100: Provider API key missing](/llm-gateway/docs/errors/M100) | Routing picked a provider you haven't connected |
-| [M101: No model to route to](/llm-gateway/docs/errors/M101) | Harness has no default model yet, or no provider connected |
+| [M101: No model to route to](/llm-gateway/docs/errors/M101) | Key has no default model yet, or no provider connected |
 | [M102: Provider subscription credentials unusable](/llm-gateway/docs/errors/M102) | Subscription OAuth/token exists but cannot be refreshed |
 
-## Limits (M200–M204)
+## Limits and policies (M200–M205)
 
-You hit a usage cap, a rate limit, or your Cloud workspace has no subscription. M200 comes back as an HTTP 200 assistant message for every client: the text rides in the assistant content, not in the HTTP status. M201-M203 surface as HTTP 429 for every client. M204 surfaces as HTTP 402 to non-chat clients because it is a billing plan restriction.
+You hit a usage cap, a rate limit, a key restriction, or your Cloud workspace has no subscription. M200 comes back as an HTTP 200 assistant message for every client: the text rides in the assistant content, not in the HTTP status. M201-M203 surface as HTTP 429 for every client. M204 surfaces as HTTP 402 to non-chat clients because it is a billing plan restriction. M205 surfaces as HTTP 403 to non-chat clients.
 
 | Code | What |
 |------|------|
-| [M200: Usage limit exceeded](/llm-gateway/docs/errors/M200) | Cost or token limit you set was crossed |
+| [M200: Usage limit exceeded](/llm-gateway/docs/errors/M200) | A cost or token limit on the key or on one of the request's labels was reached |
 | [M201: Per-user rate limit exceeded](/llm-gateway/docs/errors/M201) | More than 200 requests/minute from one user |
 | [M202: Per-IP rate limit exceeded](/llm-gateway/docs/errors/M202) | More than 500 requests/minute from one IP |
 | [M203: Concurrency limit exceeded](/llm-gateway/docs/errors/M203) | More than 10 in-flight requests at once |
 | [M204: Subscription required](/llm-gateway/docs/errors/M204) | Cloud workspace without a Pro subscription |
+| [M205: Label refused](/llm-gateway/docs/errors/M205) | The key is restricted to some label values, and the request sent another value or none |
 
 ## Request validation and model selection (M300–M303)
 
-M300 means the request body is malformed and surfaces as HTTP 400. M302 and M303 mean the gateway can't reach the model the request asked for. M302 comes back as an HTTP 200 assistant message for every client. M303 surfaces as HTTP 400 to non-chat clients.
+M300 means the request body is malformed and M301 means the `x-manifest-labels` header is malformed. Both surface as HTTP 400 to non-chat clients. M302 and M303 mean the gateway can't reach the model the request asked for. M302 comes back as an HTTP 200 assistant message for every client. M303 surfaces as HTTP 400 to non-chat clients.
 
 | Code | What |
 |------|------|
 | [M300: Missing messages array](/llm-gateway/docs/errors/M300) | Body has no `messages` array, or it's empty |
-| [M302: Model not available](/llm-gateway/docs/errors/M302) | Explicit model ID is not available for this harness |
+| [M301: Invalid labels header](/llm-gateway/docs/errors/M301) | The `x-manifest-labels` header is malformed |
+| [M302: Model not available](/llm-gateway/docs/errors/M302) | Explicit model ID is not available for this key |
 | [M303: Local provider unavailable on LLM Gateway Cloud](/llm-gateway/docs/errors/M303) | Routed to Ollama, LM Studio, or llama.cpp on Cloud |
-
-<Note>
-  M301 is missing from that list on purpose. It capped requests at 1000
-  messages, and the cap was removed. If an older self-hosted build still
-  returns it, upgrade and the limit goes away.
-</Note>
 
 ## Server (M500)
 

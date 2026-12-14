@@ -1,0 +1,47 @@
+---
+title: "M205: Label refused"
+sidebarTitle: "M205"
+description: "M205 is returned when a key restricted to some label values receives a request with another value, or with no value."
+icon: "tag"
+keywords:
+  ["M205", "Manifest M205", "label refused", "restricted key", "allowed labels", "allowed_labels", "x-manifest-labels", "403 Forbidden", "label restriction"]
+canonical: "https://manifest.build/llm-gateway/docs/errors/M205"
+---
+
+## What you saw
+
+The request sent a value the key does not accept:
+
+```text
+[🦚 Manifest M205] This key only accepts project: demo, other. The request sent project: acme.
+See https://manifest.build/llm-gateway/docs/errors/M205
+```
+
+The request sent no value for a restricted name:
+
+```text
+[🦚 Manifest M205] This key only accepts project: demo, other. The request sent no project. Add it with the x-manifest-labels header.
+See https://manifest.build/llm-gateway/docs/errors/M205
+```
+
+SDK and tool callers receive an HTTP 403 JSON error with this message. Chat and streaming clients receive it as an HTTP 200 assistant message. The request is listed on the **Requests** page as blocked, and no provider was called.
+
+## Why it happened
+
+The key is a [restricted key](/llm-gateway/docs/restricted-keys): for one label name, it accepts only some values. In the first example, the key accepts `project: demo` and `project: other`.
+
+For each restricted name, the request's effective value must exist and be in the list. The effective value is the key's own label, replaced by the value of the [`x-manifest-labels` header](/llm-gateway/docs/reference/labels-header) when the request sends one. The request above either sent a value outside the list, or carried no value for that name at all.
+
+## How to fix it
+
+1. Send one of the accepted values in the header, for example `x-manifest-labels: project=demo`.
+2. If the key always works for the same value, give the key that label in its **Settings**. Requests without the header then carry it.
+3. If the value should be accepted, add it to the key's restriction on its **Limits** tab, under **Restrict this key to some labels**. To lift the restriction, remove the name there.
+
+## Related
+
+- [Restricted keys](/llm-gateway/docs/restricted-keys)
+- [Labels](/llm-gateway/docs/labels)
+- [M301: Invalid labels header](/llm-gateway/docs/errors/M301)
+- [M200: Usage limit exceeded](/llm-gateway/docs/errors/M200)
+- [All error codes](/llm-gateway/docs/errors)

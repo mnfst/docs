@@ -18,13 +18,23 @@ The gateway exposes both OpenAI and Anthropic-format endpoints on one proxy. Poi
 
 ## Authentication
 
-Every request requires a harness key:
+Every request requires a Manifest key, sent as a Bearer token:
 
 ```http
 Authorization: Bearer mnfst_YOUR_KEY_HERE
 ```
 
-Generate a key from the dashboard's **Harnesses** page. Keys always start with `mnfst_`.
+Create a key on the dashboard's **Keys** page and copy its secret from **Settings → Secret**. A secret always starts with `mnfst_`.
+
+## Labels
+
+A request can carry [labels](/llm-gateway/docs/labels), `name: value` pairs that group and filter it in the dashboard and count it toward label budgets. It carries its key's labels, plus those of the optional `x-manifest-labels` header:
+
+```http
+x-manifest-labels: project=weflayr,user=bruno
+```
+
+See [x-manifest-labels header](/llm-gateway/docs/reference/labels-header) for the syntax.
 
 ## Endpoints
 
@@ -33,7 +43,7 @@ Generate a key from the dashboard's **Harnesses** page. Keys always start with `
 | `POST` | `/v1/chat/completions` | OpenAI | Most clients (OpenAI SDK, LangChain, Vercel AI SDK, custom HTTP) |
 | `POST` | `/v1/responses` | OpenAI Responses | Codex, `*-pro`, `o1-pro`, deep-research models |
 | `POST` | `/v1/messages` | Anthropic | Anthropic SDK, Claude Code, anything that speaks the Messages API |
-| `GET` | `/v1/models` | OpenAI | Listing the models your harness can route to |
+| `GET` | `/v1/models` | OpenAI | Listing the models your key can route to |
 
 The proxy translates between formats internally, so you can send an OpenAI-shaped request and the gateway will reshape it before forwarding to an Anthropic-only model. The reverse works too.
 
@@ -53,7 +63,7 @@ curl -X POST http://localhost:2099/v1/chat/completions \
   }'
 ```
 
-The gateway adapts the body to the provider it picked. It replaces `model` with the real model ID. It converts the body to the format that provider expects. It renames parameters the provider spells differently, like `max_tokens` and `max_completion_tokens`. And it merges the model parameters saved on your harness into every attempt. Some fields only exist at OpenAI: `stream_options`, `reasoning_effort`, `modalities`, `audio`, and `prediction`. Those reach OpenAI and OpenRouter. Every other provider gets the request without them, and nothing warns you.
+The gateway adapts the body to the provider it picked. It replaces `model` with the real model ID. It converts the body to the format that provider expects. It renames parameters the provider spells differently, like `max_tokens` and `max_completion_tokens`. And it merges the model parameters saved on your key into every attempt. Some fields only exist at OpenAI: `stream_options`, `reasoning_effort`, `modalities`, `audio`, and `prediction`. Those reach OpenAI and OpenRouter. Every other provider gets the request without them, and nothing warns you.
 
 ## Anthropic messages
 
@@ -73,7 +83,7 @@ curl -X POST http://localhost:2099/v1/messages \
 
 ## Listing models
 
-`GET /v1/models` returns the models your harness can reach, in OpenAI format. The first entry is always `auto` (routing); the rest are the real model IDs from your connected providers.
+`GET /v1/models` returns the models your key can reach, in OpenAI format. The first entry is always `auto` (routing); the rest are the real model IDs from your connected providers.
 
 ```bash
 curl http://localhost:2099/v1/models \
@@ -204,7 +214,9 @@ Errors come in two shapes, depending on the caller. A tool or SDK call gets a re
 | Status | Meaning |
 |---|---|
 | `401` | Invalid or missing `Authorization` header |
+| `400` | Malformed request: no `messages` array ([M300](/llm-gateway/docs/errors/M300)) or an invalid `x-manifest-labels` header ([M301](/llm-gateway/docs/errors/M301)) |
 | `402` | LLM Gateway Cloud workspace without a Pro subscription (`error.code = PLAN_LIMIT_REQUESTS`, [M204](/llm-gateway/docs/errors/M204)), or provider billing/quota error from the upstream |
+| `403` | The key is [restricted](/llm-gateway/docs/restricted-keys) to some label values, and the request sent another value or none ([M205](/llm-gateway/docs/errors/M205)) |
 | `429` | gateway rate limit tripped ([M201](/llm-gateway/docs/errors/M201), [M202](/llm-gateway/docs/errors/M202), [M203](/llm-gateway/docs/errors/M203)), or a rate limit the provider itself returned |
 | `5xx` | Upstream provider error (triggers [fallback](/llm-gateway/docs/llm-gateway#fallback)) |
 

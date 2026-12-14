@@ -1,6 +1,6 @@
 ---
 title: "MCP server"
-description: "Connect Claude, Cursor, VS Code, and other MCP clients to Manifest over a remote Model Context Protocol server with OAuth 2.1, then manage harnesses, providers, routing, and request logs from your AI client."
+description: "Connect Claude, Cursor, VS Code, and other MCP clients to Manifest over a remote Model Context Protocol server with OAuth 2.1, then manage keys, providers, routing, and request logs from your AI client."
 icon: "server"
 keywords:
   [
@@ -22,7 +22,7 @@ keywords:
   <button type="button" data-deploy-mode="selfhosted">Self-hosted</button>
 </div>
 
-Manifest runs a remote [Model Context Protocol](https://modelcontextprotocol.io) server. Any MCP client — Claude, Cursor, VS Code, and others — can connect to it, sign in with your Manifest account, and manage your workspace with tools: list harnesses, connect providers, change [routing](/llm-gateway/docs/llm-gateway), read the [request log](/llm-gateway/docs/request-logs), and more.
+Manifest runs a remote [Model Context Protocol](https://modelcontextprotocol.io) server. Any MCP client, such as Claude, Cursor or VS Code, can connect to it, sign in with your Manifest account, and manage your workspace with tools: list keys, connect providers, change [routing](/llm-gateway/docs/llm-gateway), read the [request log](/llm-gateway/docs/request-logs), and more.
 
 The server speaks MCP over HTTP and authenticates with **OAuth 2.1**. The client discovers Manifest's authorization server on its own, opens a browser consent screen the first time, and then holds a short-lived, revocable, workspace-scoped token.
 
@@ -66,7 +66,7 @@ The tools act on the workspace of the user who authorized the client. They are t
     The client opens a browser tab and asks you to sign in to Manifest, then shows a consent screen listing the access the client requested. Review it and select **Allow access**.
   </Step>
   <Step title="Use the tools">
-    The client now lists the Manifest tools. Ask it to run one — for example, "list my Manifest harnesses" — or call **Diagnose the workspace** to check the connection.
+    The client now lists the Manifest tools. Ask it to run one, for example "list my Manifest keys", or call **Diagnose the workspace** to check the connection.
   </Step>
 </Steps>
 
@@ -78,8 +78,8 @@ The consent screen asks for scopes, and the tools you get depend on the scopes t
 
 | Scope            | Grants                                                                                     |
 | ---------------- | ------------------------------------------------------------------------------------------ |
-| `mcp:read`       | Read harnesses, provider connections, routing, models, prices, and the request log.        |
-| `mcp:write`      | Create, update, and delete harnesses, providers, and routing, and reveal harness keys.     |
+| `mcp:read`       | Read keys, provider connections, routing, models, prices, and the request log.        |
+| `mcp:write`      | Create, update, and delete keys, providers, and routing, and reveal key secrets. |
 | `offline_access` | A refresh token, so the client stays connected after the short-lived access token expires. |
 
 A token without `mcp:write` does not merely fail on writes — the write tools are not exposed to the client at all, so a read-only connection cannot be talked into a change.
@@ -102,20 +102,23 @@ Manifest follows [RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728) for t
 
 The tool names are grouped below. Each is prefixed with `manifest_`. `read` tools are always present; `write` tools require the `mcp:write` scope.
 
-### Harnesses
+### Keys
 
 | Tool                          | Access | What it does                                                                 |
 | ----------------------------- | ------ | ---------------------------------------------------------------------------- |
-| `manifest_agent_list`         | read   | List harnesses with usage rollups.                                           |
-| `manifest_agent_get`          | read   | Fetch one harness by name.                                                   |
+| `manifest_agent_list`         | read   | List keys with usage rollups, their labels and restrictions.                 |
+| `manifest_agent_get`          | read   | Fetch one key by name, with its labels and restrictions.                     |
 | `manifest_agent_platforms`    | read   | List valid platforms and categories for create and update.                   |
 | `manifest_agent_setup`        | read   | Platform setup instructions. Pass `reveal` (needs `mcp:write`) to embed the key. |
-| `manifest_agent_create`       | write  | Create a harness and return its ingest key once.                             |
-| `manifest_agent_update`       | write  | Rename a harness or change its category or platform.                         |
-| `manifest_agent_delete`       | write  | Delete a harness and deactivate its key.                                     |
-| `manifest_agent_rotate_key`   | write  | Rotate a harness key and return the new key once.                            |
-| `manifest_agent_key_show`     | write  | Return a harness key.                                                        |
+| `manifest_agent_create`       | write  | Create a key, with optional `labels`, and return its secret once.            |
+| `manifest_agent_update`       | write  | Rename a key, change its platform, or set its `labels` and `allowed_labels`. |
+| `manifest_agent_delete`       | write  | Delete a key and deactivate its secret.                                      |
+| `manifest_agent_rotate_key`   | write  | Rotate a key's secret and return the new secret once.                      |
+| `manifest_agent_key_show`     | write  | Return a key's secret.                                                       |
+| `manifest_label_list`         | read   | List every label name of the workspace with its values.                      |
 | `manifest_agent_env`          | write  | Return the `MANIFEST_AGENT_KEY` and `MANIFEST_AGENT_URL` export lines.       |
+
+`labels` is an object of `name: value` pairs, for example `{"project": "weflayr"}`, and replaces the key's labels. `allowed_labels` maps a name to its accepted values, for example `{"project": ["demo", "other"]}`. See [Labels](/llm-gateway/docs/labels) and [Restricted keys](/llm-gateway/docs/restricted-keys).
 
 ### Providers
 
@@ -126,44 +129,46 @@ The tool names are grouped below. Each is prefixed with `manifest_`. `read` tool
 | `manifest_provider_custom_list`       | read   | List custom (OpenAI- or Anthropic-compatible) providers.              |
 | `manifest_provider_connect`           | write  | Connect a provider for the workspace and discover its models.         |
 | `manifest_provider_disconnect`        | write  | Remove a provider connection.                                         |
-| `manifest_provider_refresh`           | write  | Re-run model discovery for a provider or a harness.                   |
+| `manifest_provider_refresh`           | write  | Re-run model discovery for a provider or a key.                   |
 | `manifest_provider_custom_add`        | write  | Register a custom provider endpoint.                                  |
 | `manifest_provider_custom_remove`     | write  | Delete a custom provider registration.                                |
-| `manifest_agent_provider_enable`      | write  | Grant a provider connection to a harness.                             |
-| `manifest_agent_provider_disable`     | write  | Revoke a provider connection from a harness.                          |
+| `manifest_agent_provider_enable`      | write  | Grant a provider connection to a key.                             |
+| `manifest_agent_provider_disable`     | write  | Revoke a provider connection from a key.                          |
+
+`manifest_provider_connect`, `manifest_provider_disconnect`, `manifest_agent_provider_enable` and `manifest_agent_provider_disable` pick one of a provider's connections with `connection`, its name. `manifest_agent_configure` takes `connection` too. The former names `label` and `key_label` are still accepted. See [Provider connection names](/llm-gateway/docs/connections).
 
 ### Routing
 
 | Tool                              | Access | What it does                                                                 |
 | --------------------------------- | ------ | ---------------------------------------------------------------------------- |
-| `manifest_routing_status`         | read   | Report whether a harness can route yet, and why not.                         |
+| `manifest_routing_status`         | read   | Report whether a key can route yet, and why not.                         |
 | `manifest_routing_fallbacks_get`  | read   | Read a tier's fallback chain.                                                |
-| `manifest_routing_custom_list`    | read   | List a harness's custom (header-triggered) tiers.                            |
-| `manifest_routing_autofix_get`    | read   | Report whether [Autofix](/llm-gateway/docs/autofix) is effective for a harness.               |
-| `manifest_routing_recording_get`  | read   | Report whether request recording is on for a harness.                        |
+| `manifest_routing_custom_list`    | read   | List a key's custom (header-triggered) tiers.                            |
+| `manifest_routing_autofix_get`    | read   | Report whether [Autofix](/llm-gateway/docs/autofix) is effective for a key.               |
+| `manifest_routing_recording_get`  | read   | Report whether request recording is on for a key.                        |
 | `manifest_agent_configure`        | write  | Set the default route and fallbacks, or a custom tier, and toggle Autofix or recording. |
 | `manifest_routing_fallbacks_set`  | write  | Replace a tier's fallback chain.                                             |
 | `manifest_routing_fallbacks_clear`| write  | Clear a tier's fallback chain.                                               |
 | `manifest_routing_custom_create`  | write  | Create a custom tier, with an optional route and fallbacks.                  |
 | `manifest_routing_custom_delete`  | write  | Delete a custom tier.                                                        |
-| `manifest_routing_autofix_set`    | write  | Enable or disable Autofix for a harness.                                     |
-| `manifest_routing_recording_set`  | write  | Turn request recording on or off for a harness.                              |
-| `manifest_routing_test`           | write  | Send one real request through the harness route to prove it works.           |
+| `manifest_routing_autofix_set`    | write  | Enable or disable Autofix for a key.                                     |
+| `manifest_routing_recording_set`  | write  | Turn request recording on or off for a key.                              |
+| `manifest_routing_test`           | write  | Send one real request through the key's route to prove it works.            |
 
 ### Models, requests, and diagnostics
 
 | Tool                      | Access | What it does                                                    |
 | ------------------------- | ------ | --------------------------------------------------------------- |
-| `manifest_models_list`    | read   | List the models a harness can route to.                         |
+| `manifest_models_list`    | read   | List the models a key can route to.                         |
 | `manifest_model_prices`   | read   | Install-wide model pricing.                                     |
-| `manifest_requests_get`   | read   | List recent requests with cursor pagination.                    |
+| `manifest_requests_get`   | read   | List recent requests with cursor pagination. Pass `labels` to filter by label. |
 | `manifest_whoami`         | read   | Return the acting user, workspace, and granted scopes.          |
 | `manifest_doctor`         | read   | Run config, credential, provider, and agent checks in order.    |
 | `manifest_guide`          | read   | Return the recommended management workflow.                     |
 
 ## Revoke a client
 
-Signing out of Manifest ends the browser session, and an access token stops working when it expires. To revoke a client's access on the spot, remove its consent from your account, or rotate the harness keys it may have read. Access tokens are short-lived (15 minutes), so a revoked connection falls back to the consent screen on its next request.
+Signing out of Manifest ends the browser session, and an access token stops working when it expires. To revoke a client's access on the spot, remove its consent from your account, or rotate the secrets it may have read. Access tokens are short-lived (15 minutes), so a revoked connection falls back to the consent screen on its next request.
 
 <div data-deploy="selfhosted">
 

@@ -17,7 +17,7 @@ See https://manifest.build/llm-gateway/docs/errors/M203
 
 ## Why it happened
 
-The gateway caps in-flight requests at 10 per workspace, shared by all its harnesses. Streaming completions hold a slot until the stream ends, so an agent that fires off parallel streams can hit this fast.
+The gateway caps in-flight requests at 10 per workspace, shared by all its keys. Streaming completions hold a slot until the stream ends, so an agent that fires off parallel streams can hit this fast.
 
 ## How to fix it
 

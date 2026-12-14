@@ -14,12 +14,12 @@ Two separate things happen to data as requests flow through the gateway: what yo
 
 The gateway always keeps metadata about each request: model, provider, tier, token counts, cost, latency, and an error message. Error text is scrubbed for secrets before it lands, and the request headers the gateway stores drop credentials and IP addresses. The usage and cost views in the dashboard are built from that metadata alone. See [Observability](/llm-gateway/docs/observability) for what the record looks like in practice.
 
-Message bodies are separate, and optional. With [request logs](/llm-gateway/docs/request-logs) on for a harness, the gateway also stores the request and response bodies of each provider attempt so you can read them back in the dashboard. New harnesses have it enabled; to make sure a harness records its logs, check its **Settings → Logs**.
+Message bodies are separate, and optional. With [request logs](/llm-gateway/docs/request-logs) on for a key, the gateway also stores the request and response bodies of each provider attempt so you can read them back in the dashboard. New keys have it enabled; to make sure a key records its logs, check its **Settings → Logs**.
 
-A stored body is exactly what went over the wire: every message, system instruction, tool definition and inline image, at full length. The gateway doesn't redact or truncate it, and there is no size limit. Stored bodies are held outside the database, in the object storage your instance is configured for, and deleted on a retention schedule. With logs off for a harness, that harness's prompts and completions stay between you and the provider.
+A stored body is exactly what went over the wire: every message, system instruction, tool definition and inline image, at full length. The gateway doesn't redact or truncate it, and there is no size limit. Stored bodies are held outside the database, in the object storage your instance is configured for, and deleted on a retention schedule. With logs off for a key, that key's prompts and completions stay between you and the provider.
 
 <Note>
-  If a harness handles data you'd rather the gateway never hold onto, switch
+  If a key handles data you'd rather the gateway never hold onto, switch
   **Enable logs** off in its **Settings → Logs** section. Metadata collection
   isn't affected either way.
 </Note>
@@ -52,13 +52,13 @@ Once a day, each self-hosted install sends us a small anonymous report. That's h
 | `errors_total` <sup>†</sup> | `12` | Requests that failed |
 | `errors_by_class` <sup>†</sup> | `{"rate_limit": 8, "auth": 4}` | What kind of error. A class outside the known set collapses to `"other"`, an unclassified one to `"unknown"` |
 | `agents_total` | `4` | Configuration scale |
-| `agents_by_platform` | `{"openclaw": 3, "hermes": 1}` | Which agent clients people use. A harness whose platform is `other` is keyed by its category instead: `personal:other`, `app:other` or `coding:other` |
+| `agents_by_platform` | `{"openclaw": 3, "hermes": 1}` | Which agent clients people use. A key whose platform is `other` is keyed by its category instead: `personal:other`, `app:other` or `coding:other` |
 | `cli_keys_total`, `cli_keys_active_7d` <sup>†</sup> | `2`, `1` | CLI adoption: keys created by `mnfst login`, and those used in the last 7 days |
 | `mcp_clients_total`, `mcp_consents_total` <sup>†</sup> | `2`, `2` | Remote MCP adoption: registered clients and the consents users gave them |
 | `mcp_tokens_issued_24h`, `mcp_clients_active_24h` <sup>†</sup> | `96`, `1` | Remote MCP activity: access tokens issued in the window, and the clients that asked for them |
 | `mcp_clients_by_name` <sup>†</sup> | `{"claude-code": 1, "other": 1}` | Which MCP hosts connect. Only known hosts are named; any other name is `"other"` |
 | `deployment` <sup>‡</sup> | `docker` | Where the install runs, from the markers the platform sets: `docker`, `kubernetes`, `railway`, `render`, `fly`, `bare`… Only the platform's name, never a marker's value |
-| `users_total`, `users_active_24h` <sup>‡</sup> | `4`, `2` | Accounts on the install, and those whose harnesses routed a request in the window |
+| `users_total`, `users_active_24h` <sup>‡</sup> | `4`, `2` | Accounts on the install, and those whose keys routed a request in the window |
 | `latency_ms_p50`, `latency_ms_p95` <sup>‡</sup> | `1840`, `9120` | Median and 95th percentile duration of successful requests. `null` when none succeeded |
 | `requests_by_outcome` <sup>‡</sup> | `{"success": 90, "fallback": 6, "healed": 1, "failed": 3}` | How requests ended: served, saved by a fallback, saved by Autofix, failed |
 | `errors_by_origin` <sup>‡</sup> | `{"provider": 2, "config": 1}` | Who failed: the provider, the network, your setup, a limit you set, or the caller's request |

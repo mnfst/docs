@@ -126,7 +126,7 @@ All three paths end in the same place: a running stack at [http://localhost:2099
 
 ## First request
 
-Signing up leaves you with an empty instance. Three steps to a routed request.
+Signing up leaves you with one key named **default** and no provider yet. Three steps to a routed request.
 
 <Steps>
   <Step title="Connect a provider">
@@ -138,8 +138,8 @@ Signing up leaves you with an empty instance. Three steps to a routed request.
 
     The gateway discovers the available models as soon as the connection is saved.
   </Step>
-  <Step title="Copy your harness's key">
-    Every harness has its own key, shown when you create it and again under the harness's **Settings**. It starts with `mnfst_`.
+  <Step title="Copy your key">
+    Your account starts with a key named **default**. Open **Keys**, then **default**: the **Connect a tool** block shows the gateway address and the key's secret, which starts with `mnfst_`. Any key you create has its own secret, shown again in the **Secret** section of its **Settings**.
   </Step>
   <Step title="Send a request">
     The endpoint is OpenAI-compatible, so any SDK or agent that accepts a base URL works — point it at `http://localhost:2099/v1` with the `mnfst_` key. To check it end to end:
@@ -151,7 +151,7 @@ Signing up leaves you with an empty instance. Three steps to a routed request.
       -d '{"model": "auto", "messages": [{"role": "user", "content": "Hello"}]}'
     ```
 
-    `"model": "auto"` asks the gateway to route the request. Any other name is treated as an explicit choice: if the model isn't available to your harness, the request fails with [M302](/llm-gateway/docs/errors/M302). Send `auto` to use routing.
+    `"model": "auto"` asks the gateway to route the request. Any other name is treated as an explicit choice: if the model isn't available to your key, the request fails with [M302](/llm-gateway/docs/errors/M302). Send `auto` to use routing.
   </Step>
 </Steps>
 
@@ -164,7 +164,7 @@ You can also do all of this from the terminal. See the [CLI](/llm-gateway/docs/c
 
   | Code | Means |
   | --- | --- |
-  | `M003` | The token isn't a harness key — it doesn't start with `mnfst_` |
+  | `M003` | The token isn't a Manifest key: it doesn't start with `mnfst_` |
   | `M005` | Well-formed key, but this instance doesn't know it. Copying the literal `mnfst_YOUR_KEY_HERE` above gets you this — replace it with the real key |
   | `M101` | The key is fine; no default model is picked yet, or no provider is connected |
   | `M100` | Routing picked a provider that has no API key on file |
@@ -293,7 +293,7 @@ The stack uses two named volumes:
 
 | Volume | Mounted at | Holds |
 |---|---|---|
-| `manifest_pgdata` | `/var/lib/postgresql/data` in `postgres` | Everything: accounts, harnesses, provider credentials, the request log |
+| `manifest_pgdata` | `/var/lib/postgresql/data` in `postgres` | Everything: accounts, keys, provider credentials, the request log |
 | `manifest_request_recordings` | `/data/request-recordings` in `manifest` | Stored [request logs](/llm-gateway/docs/request-logs) bodies |
 
 The database volume is the one to back up. Losing the recordings volume costs you stored message bodies and nothing else, and those expire on a retention schedule regardless.
@@ -356,7 +356,7 @@ docker compose down -v    # Stop and delete all data
 
 ## Data and privacy
 
-The gateway always keeps metadata about each request — model, provider, tier, token counts, cost, latency. Message bodies are separate and optional: with [request logs](/llm-gateway/docs/request-logs) on for a harness, prompts and completions are stored too, in the recordings volume rather than the database. New harnesses have it enabled. See [Data and telemetry](/llm-gateway/docs/reference/telemetry).
+The gateway always keeps metadata about each request: model, provider, tier, token counts, cost, latency and labels. Message bodies are separate and optional: with [request logs](/llm-gateway/docs/request-logs) on for a key, prompts and completions are stored too, in the recordings volume rather than the database. New keys have it enabled. See [Data and telemetry](/llm-gateway/docs/reference/telemetry).
 
 ## Telemetry
 
