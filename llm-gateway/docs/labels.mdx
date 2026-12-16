@@ -20,7 +20,7 @@ A label has a name and a value. Use the name for the dimension you want to track
 | `team` | `growth`, `support`, `data` |
 | `user` | `maya`, `bruno` |
 
-The names `user`, `project`, `client` and `team` are suggested first in the dashboard, but any name works.
+The names `tool`, `user`, `project`, `client` and `team` are suggested first in the dashboard, but any name works.
 
 The rules are the same everywhere you set a label:
 
@@ -32,7 +32,7 @@ The rules are the same everywhere you set a label:
 
 ## Label a key
 
-In the dashboard, the **New key** dialog has a **Labels** field under **More options**, below the name, and each key's **Settings** has a **Labels** section. The name field suggests `user`, `project`, `client` and `team`, then the names your workspace already uses. It turns what you type into lowercase, so you see the stored name before you save. The value field suggests the values already used for that name. A new key starts with no label.
+In the dashboard, the **New key** dialog has a **Labels** field below the name, and each key's **Settings** has a **Labels** section. The name field suggests `tool`, `user`, `project`, `client` and `team`, then the names your workspace already uses. It turns what you type into lowercase, so you see the stored name before you save. For `tool`, the value field lists the known tools with their icons, and you can still type any other value. For any other name, it suggests the values already used for that name. A new key starts with no label.
 
 To label several keys at once, select them in the **Keys** list and click **Add label** or **Remove label**. If one key would end up with more than 10 labels, nothing changes and the error names that key.
 
@@ -110,7 +110,7 @@ A key can accept only some values of a label, for example only `project: demo` a
 
 ## The tool label
 
-When you pick a tool for a key (OpenClaw, Claude Code, Hermes, and others), the key gets the label `tool: <platform>`, for example `tool: claude-code`. Keys created before labels existed received it automatically. Group by **tool** on **Overview** to compare the tools you connect. Requests sent before a key got its tool label fall under **no label**.
+A key's tool (OpenClaw, Claude Code, Hermes, and others) is the label `tool: <platform>`, for example `tool: claude-code`. Give a key that label, in the New key dialog, in its **Settings**, from the CLI or from the API, and the key gets that tool and its setup steps. A value that names no known tool stays a plain label. Picking a tool in a key's **Connect a tool** block adds the label too. Removing the label keeps the key's tool. Keys created before labels existed received the label automatically. Group by **tool** on **Overview** to compare the tools you connect. Requests sent before a key got its tool label fall under **no label**.
 
 ## From the API
 
