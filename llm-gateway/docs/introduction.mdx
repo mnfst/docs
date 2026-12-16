@@ -35,11 +35,8 @@ Send `auto` to apply your routing rules and fallbacks, or name a model to send t
   <Card title="Request logs" icon="logs" href="/llm-gateway/docs/request-logs">
     Read back the full request and response body of any provider attempt, as a conversation.
   </Card>
-  <Card title="Labels" icon="tag" href="/llm-gateway/docs/labels">
-    Tag keys and requests with a project, a client or a team, then group, filter and cap spend by label.
-  </Card>
-  <Card title="Restricted keys" icon="lock" href="/llm-gateway/docs/restricted-keys">
-    Let a shared key serve only the projects or clients you allow.
+  <Card title="Tags" icon="tag" href="/llm-gateway/docs/tags">
+    Tag keys with a project, a client or a team, then group, filter and cap spend by tag.
   </Card>
   <Card title="CLI" icon="terminal" href="/llm-gateway/docs/cli">
     Create keys, connect providers, set routing, and read the request log from the terminal or a script.
@@ -69,7 +66,7 @@ Cloud is a paid service: $19/month, with unlimited routed requests and 365 days 
 
 <div data-deploy="cloud">
 
-Sign up at [app.manifest.build](https://app.manifest.build). Your account starts with a key named **default**, and a guided setup asks one thing first: connect a provider. Then test its models, give your default tier a model to route to, and connect a tool. The last step shows the gateway address and the key's secret, which starts with `mnfst_`, plus a **Send a test request** button. Any OpenAI-compatible tool works with these two values. A key you create later reuses the providers your workspace already has.
+Sign up at [app.manifest.build](https://app.manifest.build). Your account starts with a key named **default**, and a guided setup asks one thing first: connect a provider. Then test its models, give your default tier a model to route to, and connect a platform. The last step shows the gateway address and the key's secret, which starts with `mnfst_`, plus a **Send a test request** button. Any OpenAI-compatible tool works with these two values. A key you create later reuses the providers your workspace already has.
 
 ```bash
 curl -X POST https://app.manifest.build/v1/chat/completions \

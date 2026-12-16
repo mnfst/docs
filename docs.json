@@ -148,9 +148,8 @@
             "boost": 2,
             "pages": [
               "llm-gateway",
-              "labels",
-              "label-limits",
-              "restricted-keys",
+              "tags",
+              "tag-limits",
               "autofix",
               "observability",
               "request-logs"
@@ -188,7 +187,6 @@
             "pages": [
               "reference/api",
               "reference/headers",
-              "reference/labels-header",
               "reference/environment-variables",
               "reference/telemetry",
               "errors",
@@ -251,6 +249,10 @@
     {
       "source": "/set-limits",
       "destination": "/observability"
+    },
+    {
+      "source": "/errors/M301",
+      "destination": "/errors"
     },
     {
       "source": "/configuration",

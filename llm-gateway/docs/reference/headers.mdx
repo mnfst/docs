@@ -3,7 +3,7 @@ title: "Headers"
 description: "Request headers accepted by the Manifest LLM Gateway and the X-Manifest-* headers it returns."
 icon: "list"
 keywords:
-  ["x-manifest-labels", "X-Manifest-Tier", "X-Manifest-Model", "X-Manifest-Provider", "X-Manifest-Reason", "X-Manifest-Fallback-From", "x-session-key", "custom routing header"]
+  ["X-Manifest-Tier", "X-Manifest-Model", "X-Manifest-Provider", "X-Manifest-Reason", "X-Manifest-Fallback-From", "x-session-key", "custom routing header"]
 canonical: "https://manifest.build/llm-gateway/docs/reference/headers"
 ---
 
@@ -16,7 +16,6 @@ The gateway reads a few request headers, and returns a set of `X-Manifest-*` res
 | `Authorization`         | `Bearer mnfst_<key>` | **Required.** Authenticates the key.                                                                                                             |
 | `Content-Type`          | `application/json`   | **Required.**                                                                                                                                      |
 | `anthropic-version`     | `2023-06-01`         | Accepted and ignored. Anthropic SDKs send it on their own. The gateway picks the version it sends upstream.                                            |
-| `x-manifest-labels`     | `name=value,name=value` | Adds [labels](/llm-gateway/docs/labels) to the request, or overrides the key's value for a name. Up to 10 pairs, lowercase names. A malformed header fails with [M301](/llm-gateway/docs/errors/M301). Syntax: [x-manifest-labels header](/llm-gateway/docs/reference/labels-header). |
 | Your custom tier header | your value           | Routes the request to a [custom tier](/llm-gateway/docs/llm-gateway#custom-tiers). You set the key and value when you create the tier, so the exact header name is up to you. |
 | `x-session-key`         | any string           | Groups requests into a session. The gateway keeps a session on the same upstream where the provider supports it, for sticky routing and prompt caching. |
 

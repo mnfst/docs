@@ -1,0 +1,120 @@
+---
+title: "Tags"
+description: "Tag keys with name: value pairs such as project: weflayr, then group, filter and cap spend by project, client, team or user."
+icon: "tag"
+keywords:
+  ["tags", "LLM cost per project", "cost per client", "cost per team", "cost per user", "tag LLM requests", "no tag", "tag page", "budget per tag", "platform filter", "chargeback"]
+canonical: "https://manifest.build/llm-gateway/docs/tags"
+---
+
+A tag is a `name: value` pair, such as `project: weflayr`. You put tags on a key, and every request of that key carries them. The dashboard then groups and filters your spend by any tag name, gives each tag value its own page, and lets you set a limit on a tag value.
+
+Only the key decides which tags a request carries. A request cannot add or change a tag: there is no tag header. To track two projects separately, give each project its own key.
+
+## What a tag is
+
+A tag has a name and a value. Use the name for the dimension you want to track, and the value for one item of it:
+
+| Name | Values |
+|---|---|
+| `project` | `weflayr`, `website`, `mobile-app` |
+| `client` | `acme`, `Acme Corp` |
+| `team` | `growth`, `support`, `data` |
+| `user` | `maya`, `bruno` |
+
+The names `user`, `project`, `client` and `team` are suggested first in the dashboard, but any name works.
+
+The rules are the same everywhere you set a tag:
+
+- A name uses lowercase letters, digits, `-` and `_`, starts with a letter or a digit, and is at most 40 characters long.
+- A value is 1 to 100 characters long after trimming. It holds no comma, no equals sign and no control character. Spaces and capitals are fine.
+- A key holds one value per name. It can hold up to 100 tags, a technical ceiling you are unlikely to reach.
+
+**Example.** The key `website-bot` serves the Weflayr project for the growth team. You give it two tags: `project: weflayr` and `team: growth`. Every request it sends from now on is stored with those two tags.
+
+## Tag a key
+
+In the dashboard, the **New key** dialog has a **Tags** field below the name, and each key's **Settings** has a **Tags** section. The name field suggests `user`, `project`, `client` and `team`, then the names your workspace already uses. It turns what you type into lowercase, so you see the stored name before you save. The value field suggests the values already used for that name. A new key starts with no tag.
+
+To tag several keys at once, select them in the **Keys** list and click **Add tag** or **Remove tag**.
+
+From the terminal or an AI client:
+
+```bash
+mnfst agent create --name website-bot --tag project=weflayr --tag team=growth
+mnfst agent update website-bot --tag client=acme --unset-tag team
+mnfst tags list
+```
+
+The MCP tools `manifest_agent_create` and `manifest_agent_update` take the same tags as an object, and `manifest_tag_list` lists them. See [CLI](/llm-gateway/docs/cli#tags) and [MCP server](/llm-gateway/docs/integrations/mcp#keys).
+
+A change applies from the next request, on every server. Past requests keep the tags they carried: changing or removing a tag never rewrites them.
+
+## Platform
+
+The platform a key serves (OpenClaw, Claude Code, Hermes, and others) is not a tag. It is a field of its own, shown as **Platform** on the key. Pick it in the **New key** dialog, or in the **Connect a platform** block of the key, which then shows that platform's setup steps.
+
+Like a tag, the platform works as a filter and a grouping: the **Tags** filter lists **Platform** above the tag names, and **Overview** has a **By platform** button. Both read the key's current platform.
+
+## Group and filter by tag
+
+On **Overview**, each chart tab has group-by buttons. The **Requests** tab offers **By request status** and **By key**. The **Tokens** and **Cost** tabs offer **By provider** and **By key**. Every tab also offers **By platform**, and one **By `<name>`** button for each tag name in your workspace, which splits the chart and the tables by the values of that name.
+
+The **Tags** filter next to the range selector keeps only the requests that carry a tag: pick a name, then one or more values. Each active filter is a chip you can remove.
+
+- Several values of one name match any of them: `project: weflayr` and `project: website` keep the requests of either project.
+- Different names must all match: `project: weflayr` and `team: growth` keep only the requests that carry both.
+
+A filter holds at most 20 names, and 20 values per name. The filters live in the address, for example `?tag.project=weflayr`, so a reload or a shared link shows the same view.
+
+The **Requests** page has the same **Tags** filter and a **Tags** column. Each key also has a **Requests** tab with the requests of that key only. Open a request, and its drawer shows the key that sent it and its tags.
+
+### Requests with no tag
+
+When you group by a name, the requests that carried no value for that name fall under **no tag**, shown in grey. Requests sent before you tagged the key are there too.
+
+**Example.** Over the last 7 days, 10 requests went through the gateway. 6 carried `project: website`, 3 carried `project: mobile-app`, and 1 carried no `project` tag. **By project** shows three series: `website` with 6, `mobile-app` with 3, and **no tag** with 1.
+
+A request counts once per name, because it holds one value per name at most. The groups of one name therefore always add up to the total, and you never count a request twice.
+
+## The tag page
+
+Every tag value has a page at `/tags/<name>/<value>`, for example `/tags/project/weflayr`. Click any tag chip to open it: in the **Keys** list, in a key's settings, on **Overview**, on **Requests** or in a request's drawer.
+
+The page shows the spend, requests and tokens of the tag over the selected range, a chart of the keys that spent under it, its recent requests with a link to all of them on **Requests**, the keys that carry it, and its limits. It exists as soon as one key carries the tag, and stays reachable after the last key drops it.
+
+## Limits per tag
+
+A limit can target a tag value instead of a key. It counts every request that carried that tag, from any key.
+
+**Example.** The project Weflayr has a \$20 monthly budget, and three keys carry `project: weflayr`. On `/tags/project/weflayr`, click **Create rule**, choose cost, \$20, per month, and turn blocking on. Requests from the three keys now count toward the same \$20. Once the project reaches \$20, the next request of a key tagged `project: weflayr` is blocked with [M200](/llm-gateway/docs/errors/M200):
+
+```text
+[🦚 Manifest M200] Limit reached: $20.00 per month for project: weflayr. $20.07 used. Adjust it here: https://app.manifest.build/tags/project/weflayr
+```
+
+A limit on a key keeps counting every request of that key, whatever its tags. Both kinds are checked on every request. See [Budgets per tag](/llm-gateway/docs/tag-limits).
+
+## From the API
+
+The analytics endpoints take the same filters as the dashboard. Add `tag.<name>=<value>` to the query string once per value, and `platform=<id>` once per platform. `group_by=tag.<name>` or `group_by=platform` groups the per-key endpoints. These calls use the account token of the [CLI](/llm-gateway/docs/cli#sign-in) (`MANIFEST_API_KEY`), sent as `X-API-Key`, not a key's secret.
+
+```bash
+curl "https://app.manifest.build/api/v1/overview?range=7d&tag.project=weflayr&tag.project=website" \
+  -H "X-API-Key: $MANIFEST_API_KEY"
+```
+
+| Method | Path | What it does |
+|---|---|---|
+| `GET` | `/api/v1/tags` | Every tag name of the workspace, with its values, the number of keys that carry each value and when it was last seen |
+| `GET` | `/api/v1/tags/<name>/<value>` | One tag value: the keys that carry it, first and last seen |
+| `PATCH` | `/api/v1/agents/<key name>` | `{"tags": {...}}` replaces the key's tags |
+| `POST` | `/api/v1/agent-tags/bulk` | `{"agents": [...], "set": {...}, "unset": [...]}` tags several keys in one transaction |
+
+The REST API keeps the word `agent` for a key.
+
+## Related
+
+- [Budgets per tag](/llm-gateway/docs/tag-limits)
+- [Observability](/llm-gateway/docs/observability)
+- [Glossary](/llm-gateway/docs/reference/glossary)

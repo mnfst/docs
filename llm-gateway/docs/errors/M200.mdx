@@ -1,10 +1,10 @@
 ---
 title: "M200: Usage limit exceeded"
 sidebarTitle: "M200"
-description: "M200 is returned when a request reaches a cost or token limit set on its key or on one of its labels."
+description: "M200 is returned when a request reaches a cost or token limit set on its key or on one of its key's tags."
 icon: "gauge"
 keywords:
-  ["M200", "Manifest M200", "usage limit exceeded", "limit reached", "cost limit", "token limit", "spending cap", "budget cap", "budget per label", "monthly budget LLM", "Manifest limits", "HTTP 200 assistant message"]
+  ["M200", "Manifest M200", "usage limit exceeded", "limit reached", "cost limit", "token limit", "spending cap", "budget cap", "budget per tag", "monthly budget LLM", "Manifest limits", "HTTP 200 assistant message"]
 canonical: "https://manifest.build/llm-gateway/docs/errors/M200"
 ---
 
@@ -17,14 +17,14 @@ A limit on the key:
 See https://manifest.build/llm-gateway/docs/errors/M200
 ```
 
-A limit on a label value:
+A limit on a tag value:
 
 ```text
-[🦚 Manifest M200] Limit reached: $20.00 per month for project: weflayr. $20.07 used. Adjust it here: https://app.manifest.build/labels/project/weflayr
+[🦚 Manifest M200] Limit reached: $20.00 per month for project: weflayr. $20.07 used. Adjust it here: https://app.manifest.build/tags/project/weflayr
 See https://manifest.build/llm-gateway/docs/errors/M200
 ```
 
-The message names the limit (its threshold and its period), its target and the amount used in the current period. The target is `key <name>` for a limit on a key, or `<name>: <value>` for a limit on a [label](/llm-gateway/docs/labels). A token limit reads the same way, for example `1,000,000 tokens per day`.
+The message names the limit (its threshold and its period), its target and the amount used in the current period. The target is `key <name>` for a limit on a key, or `<name>: <value>` for a limit on a [tag](/llm-gateway/docs/tags). A token limit reads the same way, for example `1,000,000 tokens per day`.
 
 The response arrives as HTTP 200 with this text in the assistant message content, not as a 429. A client branching on the HTTP status sees a normal completion. The request is listed on the **Requests** page as blocked.
 
@@ -32,27 +32,26 @@ The response arrives as HTTP 200 with this text in the assistant message content
 
 A limit with blocking turned on has reached its threshold for the current period. The gateway checks every limit that targets the request before it calls a provider:
 
-- the block limits of the key that sent it, which count every request of that key, whatever its labels;
-- the block limits of each label the request carried, which count every request that carried that label, from any key.
+- the block limits of the key that sent it, which count every request of that key, whatever its tags;
+- the block limits of each tag the key carries, which count every request that carried that tag, from any key.
 
-The first limit found over its threshold blocks the request. A label limit can therefore block a key that has no limit of its own: every key that sends `project: weflayr` shares the `project: weflayr` budget.
+The first limit found over its threshold blocks the request. A tag limit can therefore block a key that has no limit of its own: every key tagged `project: weflayr` shares the `project: weflayr` budget.
 
 This is different from [M204](/llm-gateway/docs/errors/M204), which is returned by an LLM Gateway Cloud workspace without a Pro subscription, and different from provider 402 errors such as "insufficient credits" from OpenRouter.
 
 ## How to fix it
 
-1. Open the dashboard link in the error message. For a key limit it opens the key's **Limits** tab. For a label limit it opens the label page, where the label's limits are listed.
+1. Open the dashboard link in the error message. For a key limit it opens the key's **Limits** tab. For a tag limit it opens the tag page, where the tag's limits are listed.
 2. Raise the threshold, change the period, turn blocking off, or wait for the period to reset.
 3. Retry the request.
 
-If the request should not count toward that label at all, send a different value in the [`x-manifest-labels` header](/llm-gateway/docs/reference/labels-header), or remove the label from the key.
+If the key should not count toward that tag at all, remove the tag from the key, or send the request with another key. A request cannot change its key's tags.
 
 ## Related
 
-- [Budgets per label](/llm-gateway/docs/label-limits)
+- [Budgets per tag](/llm-gateway/docs/tag-limits)
 - [Spend alerts](/llm-gateway/docs/observability#spend-alerts)
 - [Hard limits](/llm-gateway/docs/llm-gateway#hard-limits)
-- [M205: Label refused](/llm-gateway/docs/errors/M205)
 - [M201: Per-user rate limit](/llm-gateway/docs/errors/M201)
 - [M202: Per-IP rate limit](/llm-gateway/docs/errors/M202)
 - [M203: Concurrency limit](/llm-gateway/docs/errors/M203)

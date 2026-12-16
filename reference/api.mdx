@@ -26,15 +26,9 @@ Authorization: Bearer mnfst_YOUR_KEY_HERE
 
 Create a key on the dashboard's **Keys** page and copy its secret from **Settings → Secret**. A secret always starts with `mnfst_`.
 
-## Labels
+## Tags
 
-A request can carry [labels](/llm-gateway/docs/labels), `name: value` pairs that group and filter it in the dashboard and count it toward label budgets. It carries its key's labels, plus those of the optional `x-manifest-labels` header:
-
-```http
-x-manifest-labels: project=weflayr,user=bruno
-```
-
-See [x-manifest-labels header](/llm-gateway/docs/reference/labels-header) for the syntax.
+Every request carries the [tags](/llm-gateway/docs/tags) of its key, `name: value` pairs that group and filter it in the dashboard and count it toward tag budgets. There is no request header for tags: to change them, change the key's tags, or use another key.
 
 ## Endpoints
 
@@ -214,9 +208,7 @@ Errors come in two shapes, depending on the caller. A tool or SDK call gets a re
 | Status | Meaning |
 |---|---|
 | `401` | Invalid or missing `Authorization` header |
-| `400` | Malformed request: no `messages` array ([M300](/llm-gateway/docs/errors/M300)) or an invalid `x-manifest-labels` header ([M301](/llm-gateway/docs/errors/M301)) |
 | `402` | LLM Gateway Cloud workspace without a Pro subscription (`error.code = PLAN_LIMIT_REQUESTS`, [M204](/llm-gateway/docs/errors/M204)), or provider billing/quota error from the upstream |
-| `403` | The key is [restricted](/llm-gateway/docs/restricted-keys) to some label values, and the request sent another value or none ([M205](/llm-gateway/docs/errors/M205)) |
 | `429` | gateway rate limit tripped ([M201](/llm-gateway/docs/errors/M201), [M202](/llm-gateway/docs/errors/M202), [M203](/llm-gateway/docs/errors/M203)), or a rate limit the provider itself returned |
 | `5xx` | Upstream provider error (triggers [fallback](/llm-gateway/docs/llm-gateway#fallback)) |
 

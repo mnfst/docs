@@ -8,7 +8,7 @@ keywords:
 canonical: "https://manifest.build/llm-gateway/docs/connections"
 ---
 
-A provider connection has a name, such as `Work` or `Personal`, which tells two connections of the same provider apart. In the `mnfst` CLI and the MCP server, you set and select that name with `connection`. The word "label" now means a [label](/llm-gateway/docs/labels) on a key or a request.
+A provider connection has a name, such as `Work` or `Personal`, which tells two connections of the same provider apart. In the `mnfst` CLI and the MCP server, you set and select that name with `connection`. A key's `name: value` pairs are [tags](/llm-gateway/docs/tags), a different thing.
 
 ## CLI
 
@@ -34,7 +34,7 @@ The former flags still work, and the CLI prints one line on stderr when you use 
 
 `mnfst agent configure` prints `--key-label is now --connection.` the same way. Update your scripts when you can. Their JSON output does not change.
 
-On `mnfst agent create` and `mnfst agent update`, `--label name=value` sets a label on the key. See [CLI](/llm-gateway/docs/cli#labels).
+On `mnfst agent create` and `mnfst agent update`, `--tag name=value` sets a tag on the key. See [CLI](/llm-gateway/docs/cli#tags).
 
 ## MCP server
 
@@ -46,7 +46,7 @@ On `mnfst agent create` and `mnfst agent update`, `--label name=value` sets a la
 | `manifest_agent_provider_disable` | `connection` | `label` |
 | `manifest_agent_configure` | `connection` | `key_label` |
 
-The tools still accept the former names, but no longer describe them, so an AI client picks `connection`. On `manifest_agent_create` and `manifest_agent_update`, `labels` sets labels on the key. See [MCP server](/llm-gateway/docs/integrations/mcp#keys).
+The tools still accept the former names, but no longer describe them, so an AI client picks `connection`. On `manifest_agent_create` and `manifest_agent_update`, `tags` sets tags on the key. See [MCP server](/llm-gateway/docs/integrations/mcp#keys).
 
 ## Dashboard and REST API
 
@@ -56,4 +56,4 @@ The dashboard shows the connection name on the provider pages, as before. The RE
 
 - [CLI](/llm-gateway/docs/cli)
 - [MCP server](/llm-gateway/docs/integrations/mcp)
-- [Labels](/llm-gateway/docs/labels)
+- [Tags](/llm-gateway/docs/tags)

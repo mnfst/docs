@@ -57,8 +57,7 @@ const CLIENT_SIDE = new Set([
 ]);
 
 // M-codes deliberately documented as retired (cited to explain absence).
-// Empty since M301 was reused for the invalid x-manifest-labels header.
-const RETIRED_CODES = new Set([]);
+const RETIRED_CODES = new Set(["M301"]);
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {

@@ -106,19 +106,19 @@ The tool names are grouped below. Each is prefixed with `manifest_`. `read` tool
 
 | Tool                          | Access | What it does                                                                 |
 | ----------------------------- | ------ | ---------------------------------------------------------------------------- |
-| `manifest_agent_list`         | read   | List keys with usage rollups, their labels and restrictions.                 |
-| `manifest_agent_get`          | read   | Fetch one key by name, with its labels and restrictions.                     |
+| `manifest_agent_list`         | read   | List keys with usage rollups and their tags.                                 |
+| `manifest_agent_get`          | read   | Fetch one key by name, with its tags.                                        |
 | `manifest_agent_platforms`    | read   | List valid platforms and categories for create and update.                   |
 | `manifest_agent_setup`        | read   | Platform setup instructions. Pass `reveal` (needs `mcp:write`) to embed the key. |
-| `manifest_agent_create`       | write  | Create a key, with optional `labels`, and return its secret once.            |
-| `manifest_agent_update`       | write  | Rename a key, change its platform, or set its `labels` and `allowed_labels`. |
+| `manifest_agent_create`       | write  | Create a key, with optional `tags`, and return its secret once.              |
+| `manifest_agent_update`       | write  | Rename a key, change its platform, or set its `tags`.                        |
 | `manifest_agent_delete`       | write  | Delete a key and deactivate its secret.                                      |
 | `manifest_agent_rotate_key`   | write  | Rotate a key's secret and return the new secret once.                      |
 | `manifest_agent_key_show`     | write  | Return a key's secret.                                                       |
-| `manifest_label_list`         | read   | List every label name of the workspace with its values.                      |
+| `manifest_tag_list`           | read   | List every tag name of the workspace with its values.                        |
 | `manifest_agent_env`          | write  | Return the `MANIFEST_AGENT_KEY` and `MANIFEST_AGENT_URL` export lines.       |
 
-`labels` is an object of `name: value` pairs, for example `{"project": "weflayr"}`, and replaces the key's labels. `allowed_labels` maps a name to its accepted values, for example `{"project": ["demo", "other"]}`. See [Labels](/llm-gateway/docs/labels) and [Restricted keys](/llm-gateway/docs/restricted-keys).
+`tags` is an object of `name: value` pairs, for example `{"project": "weflayr"}`. On `manifest_agent_update` it replaces the key's tags, and `{}` removes them. Every request of the key carries them. See [Tags](/llm-gateway/docs/tags).
 
 ### Providers
 
@@ -161,7 +161,7 @@ The tool names are grouped below. Each is prefixed with `manifest_`. `read` tool
 | ------------------------- | ------ | --------------------------------------------------------------- |
 | `manifest_models_list`    | read   | List the models a key can route to.                         |
 | `manifest_model_prices`   | read   | Install-wide model pricing.                                     |
-| `manifest_requests_get`   | read   | List recent requests with cursor pagination. Pass `labels` to filter by label. |
+| `manifest_requests_get`   | read   | List recent requests with cursor pagination. Pass `tags` to filter by tag. |
 | `manifest_whoami`         | read   | Return the acting user, workspace, and granted scopes.          |
 | `manifest_doctor`         | read   | Run config, credential, provider, and agent checks in order.    |
 | `manifest_guide`          | read   | Return the recommended management workflow.                     |

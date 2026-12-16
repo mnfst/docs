@@ -15,11 +15,11 @@ Point your client at the gateway instead of a provider, and every request goes t
   <Step title="Authentication">
     The `Authorization: Bearer mnfst_...` header resolves to one of your keys. A bad or missing key stops here with a [401](/llm-gateway/docs/errors).
   </Step>
-  <Step title="Labels">
-    The request takes the key's [labels](/llm-gateway/docs/labels), overridden by the optional `x-manifest-labels` header. A malformed header stops here with [M301](/llm-gateway/docs/errors/M301). A [restricted key](/llm-gateway/docs/restricted-keys) refuses a value outside its list with [M205](/llm-gateway/docs/errors/M205).
+  <Step title="Tags">
+    The request takes the [tags](/llm-gateway/docs/tags) of its key. Only the key decides them: a request cannot add or change a tag.
   </Step>
   <Step title="Limits">
-    If a hard limit on this key, or on one of the request's labels, is already over its threshold, the request is blocked with [M200](/llm-gateway/docs/errors/M200) before any provider is called. Nothing is spent.
+    If a hard limit on this key, or on one of its tags, is already over its threshold, the request is blocked with [M200](/llm-gateway/docs/errors/M200) before any provider is called. Nothing is spent.
   </Step>
   <Step title="Routing">
     A custom tier matches on a request header, or the request goes to your default tier. Send a real model ID instead of `auto` to skip routing. A matching custom tier header still wins.
@@ -145,7 +145,7 @@ When a fallback succeeds, the response carries `X-Manifest-Fallback-From` (the p
 
 ## Hard limits
 
-A limit rule can block requests as well as email you. A rule targets a key or a [label value](/llm-gateway/docs/label-limits). When a rule's action includes blocking and its target is over its threshold for the current period, the gateway returns [M200](/llm-gateway/docs/errors/M200) as an HTTP `200` response whose assistant message carries the block text, so your agent keeps flowing instead of throwing:
+A limit rule can block requests as well as email you. A rule targets a key or a [tag value](/llm-gateway/docs/tag-limits). When a rule's action includes blocking and its target is over its threshold for the current period, the gateway returns [M200](/llm-gateway/docs/errors/M200) as an HTTP `200` response whose assistant message carries the block text, so your agent keeps flowing instead of throwing:
 
 ```text
 [🦚 Manifest M200] Limit reached: $10.00 per day for key support-bot. $12.50 used. Adjust it here: https://app.manifest.build/keys/support-bot/guardrails
@@ -159,12 +159,12 @@ The check runs before any provider is contacted, so a blocked request costs noth
   and isn't something you configured.
 </Note>
 
-Each request is checked against the block rules of its key and the block rules of each of its labels, and the first one over its threshold blocks it. A key rule counts every request of the key. A label rule counts every request that carried the label, from any key. Rules have a metric, a threshold, and a period. See [Spend alerts](/llm-gateway/docs/observability#spend-alerts) for how to create one and how the alerting half works.
+Each request is checked against the block rules of its key and the block rules of each of its key's tags, and the first one over its threshold blocks it. A key rule counts every request of the key. A tag rule counts every request that carried the tag, from any key. Rules have a metric, a threshold, and a period. See [Spend alerts](/llm-gateway/docs/observability#spend-alerts) for how to create one and how the alerting half works.
 
 ## Related
 
 - [CLI](/llm-gateway/docs/cli) — set up routing and providers from the terminal
-- [Budgets per label](/llm-gateway/docs/label-limits)
+- [Budgets per tag](/llm-gateway/docs/tag-limits)
 - [Autofix](/llm-gateway/docs/autofix) — repair a failing request before fallback runs
 - [Observability](/llm-gateway/docs/observability) — what the gateway records, and spend alerts
 - [API reference](/llm-gateway/docs/reference/api)

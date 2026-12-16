@@ -139,7 +139,7 @@ Signing up leaves you with one key named **default** and no provider yet. Three 
     The gateway discovers the available models as soon as the connection is saved.
   </Step>
   <Step title="Copy your key">
-    Your account starts with a key named **default**. Open **Keys**, then **default**: the **Connect a tool** block shows the gateway address and the key's secret, which starts with `mnfst_`. Any key you create has its own secret, shown again in the **Secret** section of its **Settings**.
+    Your account starts with a key named **default**. Open **Keys**, then **default**: the **Connect a platform** block shows the gateway address and the key's secret, which starts with `mnfst_`. Any key you create has its own secret, shown again in the **Secret** section of its **Settings**.
   </Step>
   <Step title="Send a request">
     The endpoint is OpenAI-compatible, so any SDK or agent that accepts a base URL works — point it at `http://localhost:2099/v1` with the `mnfst_` key. To check it end to end:
@@ -356,7 +356,7 @@ docker compose down -v    # Stop and delete all data
 
 ## Data and privacy
 
-The gateway always keeps metadata about each request: model, provider, tier, token counts, cost, latency and labels. Message bodies are separate and optional: with [request logs](/llm-gateway/docs/request-logs) on for a key, prompts and completions are stored too, in the recordings volume rather than the database. New keys have it enabled. See [Data and telemetry](/llm-gateway/docs/reference/telemetry).
+The gateway always keeps metadata about each request: model, provider, tier, token counts, cost, latency and tags. Message bodies are separate and optional: with [request logs](/llm-gateway/docs/request-logs) on for a key, prompts and completions are stored too, in the recordings volume rather than the database. New keys have it enabled. See [Data and telemetry](/llm-gateway/docs/reference/telemetry).
 
 ## Telemetry
 

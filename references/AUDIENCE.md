@@ -52,7 +52,7 @@ it" is. The full grid lives in `CASE-MATRIX.md`.
    simple useful thing instead: "to make sure your logs are on, go to
    Settings → Logs". Prefer saying less over trying to say everything.
 2. **Product vocabulary**: "logs" (never "recording" in user-facing
-   text), "request", "attempt", "Autofix", "key", "label". The Requests page
+   text), "request", "attempt", "Autofix", "key", "tag". The Requests page
    URL is still `/messages`; use the visible name, not the URL.
 3. **Glossary is the home of concepts.** request, attempt, Autofix (its
    scope: it fixes the request, not the prompt) belong in the glossary,

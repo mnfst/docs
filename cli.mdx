@@ -56,7 +56,7 @@ mnfst logout          # revoke and sign out
 
 ```bash
 mnfst agent create --name support-bot --if-absent
-mnfst agent create --name website-bot --platform openai-sdk --label project=weflayr
+mnfst agent create --name website-bot --platform openai-sdk --tag project=weflayr
 mnfst agent list
 mnfst agent configure support-bot --models gpt-4o,gpt-4o-mini --provider openai
 mnfst agent setup support-bot --reveal      # the wiring snippet, with the real key
@@ -64,25 +64,24 @@ mnfst agent rotate-key support-bot --yes
 mnfst agent delete support-bot --yes
 ```
 
-`agent create` returns the key and its secret. `--platform` is optional: it records the tool the key serves, adds the label `tool: <platform>`, and makes the command return that tool's setup instructions. Without `--key-file`, the key goes to a managed store and is printed only by `agent key show`. `--if-absent` makes the command safe to re-run.
+`agent create` returns the key and its secret. `--platform` is optional: it records the platform the key serves, shown as **Platform** in the dashboard, and makes the command return that platform's setup instructions. Without `--key-file`, the key goes to a managed store and is printed only by `agent key show`. `--if-absent` makes the command safe to re-run.
 
 `mnfst agent key path <name>` prints where the key lives, and `agent key show <name> --raw` prints it. `mnfst agent env <name> >> .env` emits `MANIFEST_AGENT_KEY` and `MANIFEST_AGENT_URL` lines for an app or service.
 
-## Labels
+## Tags
 
-Keys carry [labels](/llm-gateway/docs/labels), `name: value` pairs such as `project: weflayr`. Set them when you create a key, change them later, and list the ones your workspace uses:
+Keys carry [tags](/llm-gateway/docs/tags), `name: value` pairs such as `project: weflayr`. Set them when you create a key, change them later, and list the ones your workspace uses:
 
 ```bash
-mnfst agent create --name website-bot --label project=weflayr --label team=growth
-mnfst agent update website-bot --label client=acme        # add or change one label
-mnfst agent update website-bot --unset-label team         # remove one label
-mnfst agent update website-bot --allow-label project=weflayr,acme   # restrict the key
-mnfst agent list                                          # a LABELS column per key
-mnfst labels list                                         # every name and its values
-mnfst requests get --label project=weflayr --range 7d     # requests that carried a label
+mnfst agent create --name website-bot --tag project=weflayr --tag team=growth
+mnfst agent update website-bot --tag client=acme        # add or change one tag
+mnfst agent update website-bot --unset-tag team         # remove one tag
+mnfst agent list                                        # tags_display is the TAGS column
+mnfst tags list                                         # every name and its values
+mnfst requests get --tag project=weflayr --tag project=acme --range 7d   # either project
 ```
 
-`--label` and `--unset-label` repeat, once per label. A key holds 10 labels at most, and a name uses lowercase letters, digits, `-` and `_`. `--allow-label name=value1,value2` [restricts the key](/llm-gateway/docs/restricted-keys) to those values of the name.
+`--tag` and `--unset-tag` repeat, once per tag, and a name uses lowercase letters, digits, `-` and `_`. Every request of a key carries the key's tags, so the key alone decides which tag budgets its traffic counts against. On `requests get`, a name given twice matches either value, and different names must all match.
 
 ## Connect providers
 
