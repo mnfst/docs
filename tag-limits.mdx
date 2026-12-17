@@ -19,7 +19,7 @@ The fields are the same for both targets:
 | Field | Options |
 |---|---|
 | **Metric** | Cost or tokens |
-| **Threshold** | For example \$20.00, or 1,000,000 tokens |
+| **Threshold** | For example \$20.00, or 1,000,000 tokens. A cost is at least \$0.01, tokens are a whole number of at least 1, and either is at most 1,000,000,000,000 |
 | **Period** | Hour, day, week or month |
 | **Action** | Every limit emails you. Turn on blocking to also stop requests over the threshold |
 
@@ -54,6 +54,8 @@ The message names the limit and its target:
 
 A limit on a key reads `for key support-bot`, and its link opens the key's **Limits** tab.
 
+A block limit counts its current period: an hour from the top of the hour, a day from midnight, a week from Monday, a month from the 1st. An hourly block limit therefore counts the current clock hour only, and clears at the top of the next hour.
+
 ## Two ways to set a budget
 
 **One budget for a project.** Keys A and B carry `project: demo`. You add a \$20 monthly block limit on `project: demo`. The requests of both keys count toward the same \$20, and both are blocked once the project reaches \$20. A key that does not carry `project: demo` never counts toward it.
@@ -64,7 +66,7 @@ To give two projects two budgets, give each project its own key and its own tag.
 
 ## Alerts
 
-Alerts are checked hourly. A limit that crosses its threshold sends one email per period:
+Alerts are checked hourly, at the top of the hour. For an hourly limit, that check reads the hour that just ended. A limit that crosses its threshold sends one email per period:
 
 | Event | Subject |
 |---|---|
@@ -75,7 +77,7 @@ The email says "The tag project: weflayr" for a tag limit, or "Your key support-
 
 ## From the API
 
-`POST /api/v1/notifications` creates a limit. Give exactly one target: `agent_name` for a key, or `tag_name` with `tag_value` for a tag. Both or neither answers HTTP 400. `GET /api/v1/notifications` takes `?agent_name=` or `?tag_name=&tag_value=` to list the limits of one target.
+`POST /api/v1/notifications` creates a limit. Give exactly one target: `agent_name` for a key, or `tag_name` with `tag_value` for a tag. Both or neither answers HTTP 400. So does a threshold the dashboard refuses, with the reason, for example `A token limit is a whole number of tokens.` or `A limit is at most 1,000,000,000,000.` `GET /api/v1/notifications` takes `?agent_name=` or `?tag_name=&tag_value=` to list the limits of one target.
 
 ## Related
 

@@ -64,7 +64,7 @@ mnfst agent rotate-key support-bot --yes
 mnfst agent delete support-bot --yes
 ```
 
-`agent create` returns the key and its secret. `--platform` is optional: it records the platform the key serves, shown as **Platform** in the dashboard, and makes the command return that platform's setup instructions. Without `--key-file`, the key goes to a managed store and is printed only by `agent key show`. `--if-absent` makes the command safe to re-run.
+`agent create` returns the key, the prefix of its secret and where the secret was stored. `--platform` is optional: it records the platform the key serves, shown as **Platform** in the dashboard, and makes the command return that platform's setup instructions. Without `--key-file`, the key goes to a managed store and is printed only by `agent key show`. `--if-absent` makes the command safe to re-run.
 
 `mnfst agent key path <name>` prints where the key lives, and `agent key show <name> --raw` prints it. `mnfst agent env <name> >> .env` emits `MANIFEST_AGENT_KEY` and `MANIFEST_AGENT_URL` lines for an app or service.
 
@@ -77,11 +77,11 @@ mnfst agent create --name website-bot --tag project=weflayr --tag team=growth
 mnfst agent update website-bot --tag client=acme        # add or change one tag
 mnfst agent update website-bot --unset-tag team         # remove one tag
 mnfst agent list                                        # tags_display is the TAGS column
-mnfst tags list                                         # every name and its values
+mnfst tags list                                         # every name, its values, how many keys carry each
 mnfst requests get --tag project=weflayr --tag project=acme --range 7d   # either project
 ```
 
-`--tag` and `--unset-tag` repeat, once per tag, and a name uses lowercase letters, digits, `-` and `_`. Every request of a key carries the key's tags, so the key alone decides which tag budgets its traffic counts against. On `requests get`, a name given twice matches either value, and different names must all match.
+`--tag` and `--unset-tag` repeat, once per tag, and a name uses lowercase letters, digits, `-` and `_`. A value is stored in one spelling (Unicode NFC, spaces folded, trimmed); a value with an invisible character, or a value of `.` or `..`, is refused. One call removes at most 20 tags with `--unset-tag`. When `agent update` also changes `--name`, `--category` or `--platform`, everything applies in one write, on the key's current tags: a tag another client adds at the same moment is kept, and a refused rename leaves the tags as they were. Every request of a key carries the key's tags, so the key alone decides which tag budgets its traffic counts against. On `requests get`, a name given twice matches either value, and different names must all match.
 
 ## Connect providers
 

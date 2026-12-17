@@ -111,14 +111,14 @@ The tool names are grouped below. Each is prefixed with `manifest_`. `read` tool
 | `manifest_agent_platforms`    | read   | List valid platforms and categories for create and update.                   |
 | `manifest_agent_setup`        | read   | Platform setup instructions. Pass `reveal` (needs `mcp:write`) to embed the key. |
 | `manifest_agent_create`       | write  | Create a key, with optional `tags`, and return its secret once.              |
-| `manifest_agent_update`       | write  | Rename a key, change its platform, or set its `tags`.                        |
+| `manifest_agent_update`       | write  | Rename a key, change its platform, or change its tags.                       |
 | `manifest_agent_delete`       | write  | Delete a key and deactivate its secret.                                      |
 | `manifest_agent_rotate_key`   | write  | Rotate a key's secret and return the new secret once.                      |
 | `manifest_agent_key_show`     | write  | Return a key's secret.                                                       |
 | `manifest_tag_list`           | read   | List every tag name of the workspace with its values.                        |
 | `manifest_agent_env`          | write  | Return the `MANIFEST_AGENT_KEY` and `MANIFEST_AGENT_URL` export lines.       |
 
-`tags` is an object of `name: value` pairs, for example `{"project": "weflayr"}`. On `manifest_agent_update` it replaces the key's tags, and `{}` removes them. Every request of the key carries them. See [Tags](/llm-gateway/docs/tags).
+`tags` is an object of `name: value` pairs, for example `{"project": "weflayr"}`. On `manifest_agent_update`, `set_tags` adds or changes tags and `unset_tags` removes them by name, for example `["team"]`: both leave the other tags as they are. `tags` replaces the key's tags, and `{}` removes them. The answer carries the key's `tags` and `tags_changed`. Every request of the key carries its tags. See [Tags](/llm-gateway/docs/tags).
 
 ### Providers
 

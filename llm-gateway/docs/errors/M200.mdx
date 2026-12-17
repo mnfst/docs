@@ -26,7 +26,7 @@ See https://manifest.build/llm-gateway/docs/errors/M200
 
 The message names the limit (its threshold and its period), its target and the amount used in the current period. The target is `key <name>` for a limit on a key, or `<name>: <value>` for a limit on a [tag](/llm-gateway/docs/tags). A token limit reads the same way, for example `1,000,000 tokens per day`.
 
-The response arrives as HTTP 200 with this text in the assistant message content, not as a 429. A client branching on the HTTP status sees a normal completion. The request is listed on the **Requests** page as blocked.
+The response arrives as HTTP 200 with this text in the assistant message content, not as a 429. A client branching on the HTTP status sees a normal completion. The request is listed on the **Requests** page as **Failed**, and its drawer shows the M200 message.
 
 ## Why it happened
 
