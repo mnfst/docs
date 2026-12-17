@@ -1,7 +1,7 @@
 ---
 title: "M202: Per-IP rate limit exceeded"
 sidebarTitle: "M202"
-description: "M202 is returned when one IP exceeds 500 requests per minute across all harnesses."
+description: "M202 is returned when one IP exceeds 500 requests per minute across all keys."
 icon: "timer"
 keywords:
   ["M202", "Manifest M202", "per-IP rate limit", "shared IP", "429 Too Many Requests", "Manifest limits", "abuse protection"]
@@ -17,7 +17,7 @@ See https://manifest.build/llm-gateway/docs/errors/M202
 
 ## Why it happened
 
-There's a separate per-IP cap (500 requests per minute) sitting on top of the per-user limit. It catches abuse, plus dev setups where lots of agents share one IP. You hit it because that IP fired too many requests across all harnesses in a 60-second window.
+There's a separate per-IP cap (500 requests per minute) sitting on top of the per-user limit. It catches abuse, plus dev setups where lots of agents share one IP. You hit it because that IP fired too many requests across all keys in a 60-second window.
 
 ## How to fix it
 

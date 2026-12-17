@@ -1,0 +1,59 @@
+---
+title: "Provider connection names"
+sidebarTitle: "Connection names"
+description: "In the mnfst CLI and the MCP server, the name of a provider connection is set with connection. The former label flag and parameter still work."
+icon: "plug"
+keywords:
+  ["--connection", "--label", "--key-label", "provider connection name", "mnfst provider connect", "manifest_provider_connect", "connection parameter", "CLI migration"]
+canonical: "https://manifest.build/llm-gateway/docs/connections"
+---
+
+A provider connection has a name, such as `Work` or `Personal`, which tells two connections of the same provider apart. In the `mnfst` CLI and the MCP server, you set and select that name with `connection`. A key's `name: value` pairs are [tags](/llm-gateway/docs/tags), a different thing.
+
+## CLI
+
+| Command | Flag | Former flag |
+|---|---|---|
+| `mnfst provider connect` | `--connection <name>` | `--label` |
+| `mnfst provider disconnect` | `--connection <name>` | `--label` |
+| `mnfst provider refresh` | `--connection <name>` | None, new flag |
+| `mnfst agent provider enable` | `--connection <name>` | `--label` |
+| `mnfst agent provider disable` | `--connection <name>` | `--label` |
+| `mnfst agent configure` | `--connection <name>` | `--key-label` |
+
+```bash
+mnfst provider connect openai --auth-type api_key --credential-env OPENAI_API_KEY --connection Work
+mnfst agent configure support-bot --models gpt-4o,gpt-4o-mini --provider openai --connection Work
+```
+
+The former flags still work, and the CLI prints one line on stderr when you use one:
+
+```text
+--label is now --connection.
+```
+
+`mnfst agent configure` prints `--key-label is now --connection.` the same way. Update your scripts when you can. Their JSON output does not change.
+
+On `mnfst agent create` and `mnfst agent update`, `--tag name=value` sets a tag on the key. See [CLI](/llm-gateway/docs/cli#tags).
+
+## MCP server
+
+| Tool | Parameter | Former parameter |
+|---|---|---|
+| `manifest_provider_connect` | `connection` | `label` |
+| `manifest_provider_disconnect` | `connection` | `label` |
+| `manifest_agent_provider_enable` | `connection` | `label` |
+| `manifest_agent_provider_disable` | `connection` | `label` |
+| `manifest_agent_configure` | `connection` | `key_label` |
+
+The tools still accept the former names, but no longer describe them, so an AI client picks `connection`. On `manifest_agent_create` and `manifest_agent_update`, `tags` sets tags on the key. See [MCP server](/llm-gateway/docs/integrations/mcp#keys).
+
+## Dashboard and REST API
+
+The dashboard shows the connection name on the provider pages, as before. The REST API keeps its field names, so the provider analytics endpoints still take the connection name as `label`.
+
+## Related
+
+- [CLI](/llm-gateway/docs/cli)
+- [MCP server](/llm-gateway/docs/integrations/mcp)
+- [Tags](/llm-gateway/docs/tags)

@@ -14,7 +14,7 @@ canonical: "https://manifest.build/llm-gateway/docs/request-logs"
 
 The [Requests page](/llm-gateway/docs/observability) tells you what a request cost and which model served it. Request logs tell you what was actually said: the body the gateway sent to the provider, and the body that came back. The dashboard calls this feature **Logs**.
 
-It's one toggle per harness.
+It's one toggle per key.
 
 ## What gets recorded
 
@@ -44,19 +44,19 @@ The **Messages** tab renders the exchange as a conversation, with a rail down th
 
 ## Turning it on
 
-The switch is **Enable logs**, in the **Logs** section of each harness's **Settings** page.
+The switch is **Enable logs**, in the **Logs** section of each key's **Settings** page.
 
-New harnesses have it on. To make sure a harness records its logs, check **Settings → Logs**.
+New keys have it on. To make sure a key records its logs, check **Settings → Logs**.
 
-<Frame caption="The Logs section on a harness's Settings page.">
-  <img src="/images/request-logs-settings.png" alt="A harness Settings page with the Logs section and the Enable logs switch on" />
+<Frame caption="The Logs section on a key's Settings page.">
+  <img src="/images/request-logs-settings.png" alt="A key Settings page with the Logs section and the Enable logs switch on" />
 </Frame>
 
 <Note>
   Recording stores your prompts and completions. Everything else the gateway keeps
   is metadata ([Data and telemetry](/llm-gateway/docs/reference/telemetry) covers the
-  distinction). If a harness handles data you'd rather the gateway never hold onto,
-  leave recording off for that harness.
+  distinction). If a key handles data you'd rather the gateway never hold onto,
+  leave recording off for that key.
 </Note>
 
 ## Retention

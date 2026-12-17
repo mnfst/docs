@@ -52,7 +52,7 @@ const CLIENT_SIDE = new Set([
   "MANIFEST_URL",       // mnfst CLI: server address (cli.mdx)
   "MANIFEST_API_KEY",   // mnfst CLI: account key (cli.mdx)
   "MANIFEST_AGENT_URL", // CLI and MCP client: gateway address
-  "MANIFEST_AGENT_KEY", // CLI and MCP client: harness key
+  "MANIFEST_AGENT_KEY", // CLI and MCP client: the key's secret
   "OPENAI_API_KEY",     // the user's own provider key in a CLI example
 ]);
 

@@ -1,38 +1,55 @@
 ---
 title: "M200: Usage limit exceeded"
 sidebarTitle: "M200"
-description: "M200 is returned when a harness exceeds a cost or token limit configured in the dashboard."
+description: "M200 is returned when a request reaches a cost or token limit set on its key or on one of its key's tags."
 icon: "gauge"
 keywords:
-  ["M200", "Manifest M200", "usage limit exceeded", "cost limit", "token limit", "spending cap", "budget cap", "monthly budget LLM", "Manifest limits", "HTTP 200 assistant message"]
+  ["M200", "Manifest M200", "usage limit exceeded", "limit reached", "cost limit", "token limit", "spending cap", "budget cap", "budget per tag", "monthly budget LLM", "Manifest limits", "HTTP 200 assistant message"]
 canonical: "https://manifest.build/llm-gateway/docs/errors/M200"
 ---
 
 ## What you saw
 
+A limit on the key:
+
 ```text
-[🦚 Manifest M200] You hit your cost limit: $12.50 used, $10.00/day allowed. Adjust it here: https://app.manifest.build/...
+[🦚 Manifest M200] Limit reached: $10.00 per day for key support-bot. $10.42 used. Adjust it here: https://app.manifest.build/keys/support-bot/guardrails
 See https://manifest.build/llm-gateway/docs/errors/M200
 ```
 
-The metric (cost or tokens), used amount, threshold, and period vary based on the rule you tripped.
+A limit on a tag value:
 
-The response arrives as HTTP 200 with this text in the assistant message content, not as a 429. A client branching on the HTTP status sees a normal completion.
+```text
+[🦚 Manifest M200] Limit reached: $20.00 per month for project: weflayr. $20.07 used. Adjust it here: https://app.manifest.build/tags/project/weflayr
+See https://manifest.build/llm-gateway/docs/errors/M200
+```
+
+The message names the limit (its threshold and its period), its target and the amount used in the current period. The target is `key <name>` for a limit on a key, or `<name>: <value>` for a limit on a [tag](/llm-gateway/docs/tags). A token limit reads the same way, for example `1,000,000 tokens per day`.
+
+The response arrives as HTTP 200 with this text in the assistant message content, not as a 429. A client branching on the HTTP status sees a normal completion. The request is listed on the **Requests** page as **Failed**, and its drawer shows the M200 message.
 
 ## Why it happened
 
-You set a limit on the harness's [Limits](/llm-gateway/docs/observability#spend-alerts) page (say, "$10/day" or "500k tokens/hour"), and the current period's usage just crossed it. The gateway blocks every following request until the period resets or you raise the cap.
+A limit with blocking turned on has reached its threshold for the current period. The gateway checks every limit that targets the request before it calls a provider:
+
+- the block limits of the key that sent it, which count every request of that key, whatever its tags;
+- the block limits of each tag the key carries, which count every request that carried that tag, from any key.
+
+The first limit found over its threshold blocks the request. A tag limit can therefore block a key that has no limit of its own: every key tagged `project: weflayr` shares the `project: weflayr` budget.
 
 This is different from [M204](/llm-gateway/docs/errors/M204), which is returned by an LLM Gateway Cloud workspace without a Pro subscription, and different from provider 402 errors such as "insufficient credits" from OpenRouter.
 
 ## How to fix it
 
-1. Open the dashboard link in the error message. It goes straight to the harness's **Limits** page.
-2. Raise the threshold, change the period, or wait for it to reset. The error message tells you which period was hit.
+1. Open the dashboard link in the error message. For a key limit it opens the key's **Limits** tab. For a tag limit it opens the tag page, where the tag's limits are listed.
+2. Raise the threshold, change the period, turn blocking off, or wait for the period to reset.
 3. Retry the request.
+
+If the key should not count toward that tag at all, remove the tag from the key, or send the request with another key. A request cannot change its key's tags.
 
 ## Related
 
+- [Budgets per tag](/llm-gateway/docs/tag-limits)
 - [Spend alerts](/llm-gateway/docs/observability#spend-alerts)
 - [Hard limits](/llm-gateway/docs/llm-gateway#hard-limits)
 - [M201: Per-user rate limit](/llm-gateway/docs/errors/M201)

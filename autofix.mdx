@@ -3,7 +3,7 @@ title: "Autofix"
 description: "Use Manifest Autofix through the LLM Gateway to repair a malformed request and retry it once before fallback."
 icon: "wrench"
 keywords:
-  ["auto-fix", "autofix", "self-healing", "LLM request repair", "malformed request", "400 bad request", "422 unprocessable", "model not found", "agent debugging", "harness debugging"]
+  ["auto-fix", "autofix", "self-healing", "LLM request repair", "malformed request", "400 bad request", "422 unprocessable", "model not found", "agent debugging"]
 canonical: "https://manifest.build/llm-gateway/docs/autofix"
 ---
 
@@ -55,7 +55,7 @@ Autofix covers non-streaming responses, and streaming responses that fail before
 
 ## Turning it on
 
-Autofix is a per-harness toggle, and you meet it at two moments.
+Autofix is a per-key toggle, and you meet it at two moments.
 
 <div data-deploy="selfhosted">
 
@@ -63,38 +63,32 @@ Nothing to deploy or configure: your install talks to the hosted Manifest Autofi
 
 </div>
 
-### When you create a harness
+### When you create a key
 
-The Connect Harness modal shows an Autofix toggle under the name field, pre-set to on. You decide there, and the choice is stored on the harness. This works the same on Cloud and self-hosted.
+The New key dialog shows an Autofix toggle under the name and the tags, pre-set to on. You decide there, and the choice is stored on the key. This works the same on Cloud and self-hosted.
 
-<Frame caption="The Autofix toggle in the Connect Harness modal, pre-set to on.">
-  <img src="/images/autofix-connect-harness.png" alt="The Connect Harness modal with the Autofix toggle switched on under the name field" />
+<Frame caption="The Autofix toggle in the New key dialog, pre-set to on.">
+  <img src="/images/autofix-new-key.png" alt="The New key dialog with the Autofix toggle switched on under the name and the tags" />
 </Frame>
 
-### Harnesses you already have
+### Keys you already have
 
-A harness that existed before Autofix keeps its state: the gateway never flips the toggle for you.
+A key that existed before Autofix keeps its state: the gateway never flips the toggle for you.
 
 <div data-deploy="cloud">
 
-On LLM Gateway Cloud, those harnesses are already on. You can switch any of them off on its **Settings** page.
+On LLM Gateway Cloud, Autofix is already on for those keys. You can switch it off for any of them on its **Settings** page.
 
 </div>
 
 <div data-deploy="selfhosted">
 
-Enable each one from its **Settings** page or from the sidebar card.
+Enable each one from its **Settings** page.
 
 </div>
 
-The dashboard shows a sidebar card while any harness has Autofix off. It opens a modal listing those harnesses with individual toggles, and you can dismiss it for the browser session.
-
-<Frame caption="The Autofix toggle on a harness's Settings page.">
-  <img src="/images/autofix-settings-toggle.png" alt="A harness's Settings page with the Autofix failing requests toggle switched on" />
-</Frame>
-
-<Frame caption="The modal opened by the sidebar card, one toggle per harness.">
-  <img src="/images/autofix-enable-modal.png" alt="The Enable Autofix modal listing harnesses that have Autofix off, each with its own toggle" />
+<Frame caption="The Autofix toggle on a key's Settings page.">
+  <img src="/images/autofix-settings-toggle.png" alt="A key's Settings page with the Autofix failing requests toggle switched on" />
 </Frame>
 
 ## Your data
@@ -174,7 +168,7 @@ Autofix needs no setup. Every variable below is optional and adjusts behavior:
 | `AUTOFIX_TIMEOUT_MS`          | `10000`       | Timeout per healing call, in milliseconds              |
 | `AUTOFIX_REPAIRABLE_STATUSES` | `400,404,422` | Which provider statuses are eligible for a repair      |
 | `AUTOFIX_HEALING_API_KEY`     | unset         | Sent as `x-api-key` to the healing service. Only relevant when provided by the hosted healing service |
-| `AUTOFIX_REPORT_ALL_4XX`      | `false`       | Opt-in. Also report request-side 4xx errors (except `401`/`402`/`403`/`429`) from harnesses with Autofix on, as diagnostic evidence with the secret-scrubbed request body. Bodies over 256 KB are dropped, not truncated. No fix comes back from it |
+| `AUTOFIX_REPORT_ALL_4XX`      | `false`       | Opt-in. Also report request-side 4xx errors (except `401`/`402`/`403`/`429`) from keys with Autofix on, as diagnostic evidence with the secret-scrubbed request body. Bodies over 256 KB are dropped, not truncated. No fix comes back from it |
 
 You don't need `AUTOFIX_HEALING_API_KEY`. With no key set, the install announces its anonymous install id instead. The full list of variables lives in [Environment variables](/llm-gateway/docs/reference/environment-variables).
 

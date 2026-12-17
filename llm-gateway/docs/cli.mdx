@@ -1,15 +1,15 @@
 ---
 title: "CLI"
-description: "Manage Manifest from the terminal: create harnesses, connect providers, set routing, and read request logs without the dashboard."
+description: "Manage Manifest from the terminal: create keys, connect providers, set routing, and read request logs without the dashboard."
 icon: "terminal"
 keywords:
-  ["CLI", "command line", "mnfst CLI", "manage harnesses", "mnfst login", "model routing CLI", "request logs CLI", "scripts", "automation"]
+  ["CLI", "command line", "mnfst CLI", "manage keys", "mnfst login", "model routing CLI", "request logs CLI", "scripts", "automation"]
 ---
 
-`mnfst` is the Manifest command-line tool. It does what the dashboard does — create harnesses, connect providers, set routing, read the request log — from a terminal, a script, or an agent. Every command prints JSON on stdout and human hints on stderr, and exits `0` or `1`.
+`mnfst` is the Manifest command-line tool. It does what the dashboard does from a terminal, a script, or an agent: create keys, connect providers, set routing, and read the request log. Every command prints JSON on stdout and human hints on stderr, and exits `0` or `1`.
 
 <Note>
-  One naming difference: the CLI's commands say `agent`, while the dashboard and these docs say **harness**. `mnfst agent …` manages harnesses.
+  One naming difference: the CLI's commands say `agent`, while the dashboard and these docs say **key**. `mnfst agent …` manages keys.
 </Note>
 
 ## Install
@@ -52,10 +52,11 @@ mnfst auth status     # credential, host, and expiry
 mnfst logout          # revoke and sign out
 ```
 
-## Manage harnesses
+## Manage keys
 
 ```bash
-mnfst agent create --name support-bot --platform openai-sdk --if-absent
+mnfst agent create --name support-bot --if-absent
+mnfst agent create --name website-bot --platform openai-sdk --tag project=weflayr
 mnfst agent list
 mnfst agent configure support-bot --models gpt-4o,gpt-4o-mini --provider openai
 mnfst agent setup support-bot --reveal      # the wiring snippet, with the real key
@@ -63,21 +64,37 @@ mnfst agent rotate-key support-bot --yes
 mnfst agent delete support-bot --yes
 ```
 
-`agent create` returns the harness key and the setup instructions for its platform. Without `--key-file`, the key goes to a managed store and is printed only by `agent key show`. `--if-absent` makes the command safe to re-run.
+`agent create` returns the key, the prefix of its secret and where the secret was stored. `--platform` is optional: it records the platform the key serves, shown as **Platform** in the dashboard, and makes the command return that platform's setup instructions. Without `--key-file`, the key goes to a managed store and is printed only by `agent key show`. `--if-absent` makes the command safe to re-run.
 
 `mnfst agent key path <name>` prints where the key lives, and `agent key show <name> --raw` prints it. `mnfst agent env <name> >> .env` emits `MANIFEST_AGENT_KEY` and `MANIFEST_AGENT_URL` lines for an app or service.
+
+## Tags
+
+Keys carry [tags](/llm-gateway/docs/tags), `name: value` pairs such as `project: weflayr`. Set them when you create a key, change them later, and list the ones your workspace uses:
+
+```bash
+mnfst agent create --name website-bot --tag project=weflayr --tag team=growth
+mnfst agent update website-bot --tag client=acme        # add or change one tag
+mnfst agent update website-bot --unset-tag team         # remove one tag
+mnfst agent list                                        # tags_display is the TAGS column
+mnfst tags list                                         # every name, its values, how many keys carry each
+mnfst requests get --tag project=weflayr --tag project=acme --range 7d   # either project
+```
+
+`--tag` and `--unset-tag` repeat, once per tag, and a name uses lowercase letters, digits, `-` and `_`. A value is stored in one spelling (Unicode NFC, spaces folded, trimmed); a value with an invisible character, or a value of `.` or `..`, is refused. One call removes at most 20 tags with `--unset-tag`. When `agent update` also changes `--name`, `--category` or `--platform`, everything applies in one write, on the key's current tags: a tag another client adds at the same moment is kept, and a refused rename leaves the tags as they were. Every request of a key carries the key's tags, so the key alone decides which tag budgets its traffic counts against. On `requests get`, a name given twice matches either value, and different names must all match.
 
 ## Connect providers
 
 ```bash
 mnfst provider catalog                                  # what you can connect, and its auth types
 mnfst provider connect openai --auth-type api_key --credential-env OPENAI_API_KEY
-mnfst provider list --agent support-bot                 # connections, and which are enabled per harness
+mnfst provider list --agent support-bot                 # connections, and which are enabled per key
 mnfst provider refresh openai                           # re-run model discovery
+mnfst provider connect openai --auth-type api_key --credential-env WORK_OPENAI_KEY --connection Work
 mnfst provider custom add --name gateway --endpoint https://llm.internal/v1 --credential-env GW_KEY
 ```
 
-`provider *` acts on the workspace. `agent provider enable|disable` controls which providers a single harness can use.
+`provider *` acts on the workspace. `agent provider enable|disable` controls which providers a single key can use. When a provider has several connections, `--connection <name>` picks one. It replaces the former `--label` flag (`--key-label` on `agent configure`), which still works and prints a one-line notice. See [Provider connection names](/llm-gateway/docs/connections).
 
 ## Set routing
 
@@ -87,7 +104,7 @@ mnfst agent configure support-bot --models gpt-4o,gpt-4o-mini --provider openai 
 mnfst routing test support-bot "Reply with OK" --tier batch
 ```
 
-`agent configure` sets the default tier: the first model in `--models` is the route, and the rest are fallbacks. Add `--tier <name>` to upsert a custom tier that callers select with a request header. `routing test` sends one real request through the harness's route and fails loudly when the route is broken.
+`agent configure` sets the default tier: the first model in `--models` is the route, and the rest are fallbacks. Add `--tier <name>` to upsert a custom tier that callers select with a request header. `routing test` sends one real request through the key's route and fails loudly when the route is broken.
 
 ## Read requests and models
 
@@ -100,9 +117,9 @@ mnfst model prices --provider openai
 
 `requests get` returns one page per call. Take `next_cursor` from the response and pass it back for the next page.
 
-## Run a command with a harness key
+## Run a command with a key
 
-`mnfst run` injects a harness key into a child process, so the secret never crosses stdout or your shell history:
+`mnfst run` injects a key into a child process, so the secret never crosses stdout or your shell history:
 
 ```bash
 mnfst run --agent support-bot --env OPENAI_API_KEY -- my-service
@@ -116,7 +133,7 @@ The child receives the key as `OPENAI_API_KEY` (default `MANIFEST_AGENT_KEY`) an
 mnfst doctor
 ```
 
-`doctor` checks the config, the host, the credential, the providers, and the harnesses, in that order. Run it first when a command fails: it separates "the host is unreachable" from "the key is wrong for this host".
+`doctor` checks the config, the host, the credential, the providers, and the keys, in that order. Run it first when a command fails: it separates "the host is unreachable" from "the key is wrong for this host".
 
 ## Agent skill
 

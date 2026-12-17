@@ -3,7 +3,7 @@ title: "Observability"
 description: "Track cost, latency, models, providers, and failures across requests and provider attempts."
 icon: "activity"
 keywords:
-  ["LLM observability", "AI cost tracking", "token usage", "spend alerts", "request log", "LLM analytics", "cost per agent", "cost per harness", "provider errors"]
+  ["LLM observability", "AI cost tracking", "token usage", "spend alerts", "request log", "LLM analytics", "cost per agent", "cost per key", "provider errors"]
 canonical: "https://manifest.build/llm-gateway/docs/observability"
 ---
 
@@ -31,7 +31,7 @@ This is why the request count and the provider call count don't match, and why c
 
 <CardGroup cols={2}>
   <Card title="Overview" icon="layout-dashboard">
-    Spend, tokens, and request volume over time, across all harnesses or one. Includes the provider and model mix.
+    Spend, tokens, and request volume over time, across all keys or one, grouped by key, by platform or by any [tag](/llm-gateway/docs/tags) name. Includes the provider and model mix.
   </Card>
   <Card title="Requests" icon="list">
     The full log, newest first. Filter it, then open any row for the request body, every provider attempt, and the routing decision.
@@ -40,7 +40,7 @@ This is why the request count and the provider call count don't match, and why c
     Per-provider usage, spend, and error rates. Useful for spotting one provider degrading.
   </Card>
   <Card title="Limits" icon="shield-alert">
-    Threshold rules per harness, plus email provider setup.
+    Threshold rules per key or per tag value, plus email provider setup.
   </Card>
 </CardGroup>
 
@@ -54,7 +54,7 @@ On Cloud, the Overview covers up to 365 days of history.
 
 Opening a request in the log shows the whole story: the tier that routed it, the model and provider that served it, input and output tokens, computed cost, latency, the auth type used ([API key, subscription, or local](/llm-gateway/docs/reference/glossary#auth-type)), and every fallback hop with its own status. Failures carry an error code, so a gateway rejection like [M100](/llm-gateway/docs/errors/M100) reads differently from a provider's own 500.
 
-That's all metadata. To read the messages themselves, turn on [request logs](/llm-gateway/docs/request-logs) for the harness. Open a request, pick an attempt, and its **Messages** tab shows the body sent to the provider and the body that came back.
+That's all metadata. To read the messages themselves, turn on [request logs](/llm-gateway/docs/request-logs) for the key. Open a request, pick an attempt, and its **Messages** tab shows the body sent to the provider and the body that came back.
 
 <Tip>
   Local models record `cost = 0` with real token counts and latency, since
@@ -64,7 +64,7 @@ That's all metadata. To read the messages themselves, turn on [request logs](/ll
 
 ## Spend alerts
 
-A limit rule watches one metric for one harness over a rolling period, and acts when the threshold is crossed.
+A limit rule watches one metric for one key, or for one [tag value](/llm-gateway/docs/tag-limits), over a calendar period (the current hour, day, week or month), and acts when the threshold is crossed.
 
 | Field | Options |
 |---|---|
@@ -77,7 +77,7 @@ Blocking is the gateway half of this and is covered in [hard limits](/llm-gatewa
 
 <Steps>
   <Step title="Open the Limits page">
-    Navigate to your harness's **Limits** page in the dashboard.
+    Navigate to your key's **Limits** tab in the dashboard. For a tag value, open its tag page and click **Create rule** instead.
   </Step>
   <Step title="Create a rule">
     Click **+ Create rule**.
@@ -104,7 +104,7 @@ Alerts go to your account email. Check it's current in your profile settings.
 
 On the **Limits** page, under **Configure email provider**, pick Resend, Mailgun, or SendGrid. Enter the API key. Mailgun also asks for a sending domain. **Notification email** defaults to your account email; change it to send alerts elsewhere. **Test & Connect** sends a real test email and saves nothing if it fails. The saved provider appears as a card on the same page, where you can edit or remove it.
 
-Your workspace holds one provider, shared by every harness. Removing it stops alerts for all of them.
+Your workspace holds one provider, shared by every key. Removing it stops alerts for all of them.
 
 Alerts use the saved provider first, and fall back to the [`EMAIL_*` environment variables](/llm-gateway/docs/reference/environment-variables) when no provider is saved. Those variables also send verification and password-reset email, which the saved provider never handles.
 
@@ -114,7 +114,7 @@ Without an email provider from either path, alerts are skipped. Blocking rules s
 
 ## Reading usage from your own code
 
-A harness can query its own numbers with its `mnfst_` key, which is useful for showing a budget in your own UI or stopping work before a limit blocks you.
+A key can query its own numbers with its `mnfst_` secret, which is useful for showing a budget in your own UI or stopping work before a limit blocks you.
 
 ```bash
 curl https://app.manifest.build/api/v1/agent/usage \
@@ -123,8 +123,8 @@ curl https://app.manifest.build/api/v1/agent/usage \
 
 | Endpoint | Returns |
 |---|---|
-| `GET /api/v1/agent/usage` | Token usage for the calling harness |
-| `GET /api/v1/agent/costs` | Cost data for the calling harness |
+| `GET /api/v1/agent/usage` | Token usage for the calling key |
+| `GET /api/v1/agent/costs` | Cost data for the calling key |
 
 <div data-deploy="selfhosted">
 
@@ -139,6 +139,7 @@ Separately from your dashboard, each self-hosted install sends a small daily rep
 ## Related
 
 - [LLM Gateway](/llm-gateway/docs/llm-gateway) — routing, fallback, and hard limits
+- [Tags](/llm-gateway/docs/tags)
 - [Request logs](/llm-gateway/docs/request-logs) — the request and response bodies
 - [Autofix](/llm-gateway/docs/autofix)
 - [Error codes](/llm-gateway/docs/errors)

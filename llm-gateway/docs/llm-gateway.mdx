@@ -13,10 +13,13 @@ Point your client at the gateway instead of a provider, and every request goes t
 
 <Steps>
   <Step title="Authentication">
-    The `Authorization: Bearer mnfst_...` header resolves to one of your harnesses. A bad or missing key stops here with a [401](/llm-gateway/docs/errors).
+    The `Authorization: Bearer mnfst_...` header resolves to one of your keys. A bad or missing key stops here with a [401](/llm-gateway/docs/errors).
+  </Step>
+  <Step title="Tags">
+    The request takes the [tags](/llm-gateway/docs/tags) of its key. Only the key decides them: a request cannot add or change a tag.
   </Step>
   <Step title="Limits">
-    If a hard limit for this harness is already over its threshold, the request is blocked with [M200](/llm-gateway/docs/errors/M200) before any provider is called. Nothing is spent.
+    If a hard limit on this key, or on one of its tags, is already over its threshold, the request is blocked with [M200](/llm-gateway/docs/errors/M200) before any provider is called. Nothing is spent.
   </Step>
   <Step title="Routing">
     A custom tier matches on a request header, or the request goes to your default tier. Send a real model ID instead of `auto` to skip routing. A matching custom tier header still wins.
@@ -46,7 +49,7 @@ Instead of hard-coding one model into every client, you point your client at the
 
 ### Default tier
 
-Every harness has a default tier: one model plus up to five fallbacks. You set it on the **Routing** page and can change it anytime without touching your code. Send `auto` as the model, and any request that doesn't match a custom tier goes to your default.
+Every key has a default tier: one model plus up to five fallbacks. You set it on the **Routing** page and can change it anytime without touching your code. Send `auto` as the model, and any request that doesn't match a custom tier goes to your default.
 
 ### Custom tiers
 
@@ -73,7 +76,7 @@ Create as many tiers as you need, each with its own model and parameters. This i
 
 ### Route a specific model
 
-To skip routing for a single request, send a real model ID instead of `auto`. The gateway forwards it straight to that model's provider, with no tier lookup and no fallbacks. A matching [custom tier](#custom-tiers) header is the exception. The request then runs on the tier's model and the tier's fallbacks. Call [`GET /v1/models`](/llm-gateway/docs/reference/api#listing-models) to list the model IDs your harness can reach.
+To skip routing for a single request, send a real model ID instead of `auto`. The gateway forwards it straight to that model's provider, with no tier lookup and no fallbacks. A matching [custom tier](#custom-tiers) header is the exception. The request then runs on the tier's model and the tier's fallbacks. Call [`GET /v1/models`](/llm-gateway/docs/reference/api#listing-models) to list the model IDs your key can reach.
 
 ```bash
 curl -X POST https://app.manifest.build/v1/chat/completions \
@@ -87,7 +90,7 @@ curl -X POST https://app.manifest.build/v1/chat/completions \
 
 The response comes back with `X-Manifest-Tier: direct`, so you can tell a direct call from a routed one. A direct model ID works on all three endpoints: `/v1/chat/completions`, `/v1/responses`, and the Anthropic `/v1/messages`.
 
-The model list is scoped to the harness key. A model may be missing because its provider is not connected yet, or because the provider exists in your workspace but is not enabled for this harness. If you send a model ID that has no connected provider route, the gateway returns [M302: Model not available](/llm-gateway/docs/errors/M302). Send `auto` to use routing.
+The model list is scoped to the key. A model may be missing because its provider is not connected yet, or because the provider exists in your workspace but is not enabled for this key. If you send a model ID that has no connected provider route, the gateway returns [M302: Model not available](/llm-gateway/docs/errors/M302). Send `auto` to use routing.
 
 ## Fallback
 
@@ -142,10 +145,10 @@ When a fallback succeeds, the response carries `X-Manifest-Fallback-From` (the p
 
 ## Hard limits
 
-A limit rule can block requests as well as email you. When a rule's action includes blocking and the harness is over its threshold for the current period, the gateway returns [M200](/llm-gateway/docs/errors/M200) as an HTTP `200` response whose assistant message carries the block text, so your agent keeps flowing instead of throwing:
+A limit rule can block requests as well as email you. A rule targets a key or a [tag value](/llm-gateway/docs/tag-limits). When a rule's action includes blocking and its target is over its threshold for the current period, the gateway returns [M200](/llm-gateway/docs/errors/M200) as an HTTP `200` response whose assistant message carries the block text, so your agent keeps flowing instead of throwing:
 
 ```text
-[🦚 Manifest M200] You hit your cost limit: $12.50 used, $10.00/day allowed. Adjust it here: https://app.manifest.build/...
+[🦚 Manifest M200] Limit reached: $10.00 per day for key support-bot. $12.50 used. Adjust it here: https://app.manifest.build/keys/support-bot/guardrails
 ```
 
 The check runs before any provider is contacted, so a blocked request costs nothing. The block clears on its own at the start of the next period, or immediately if you raise the threshold.
@@ -156,11 +159,12 @@ The check runs before any provider is contacted, so a blocked request costs noth
   and isn't something you configured.
 </Note>
 
-Rules are defined per harness, with a metric, a threshold, and a period. See [Spend alerts](/llm-gateway/docs/observability#spend-alerts) for how to create one and how the alerting half works.
+Each request is checked against the block rules of its key and the block rules of each of its key's tags, and the first one over its threshold blocks it. A key rule counts every request of the key. A tag rule counts every request that carried the tag, from any key. Rules have a metric, a threshold, and a period. See [Spend alerts](/llm-gateway/docs/observability#spend-alerts) for how to create one and how the alerting half works.
 
 ## Related
 
 - [CLI](/llm-gateway/docs/cli) — set up routing and providers from the terminal
+- [Budgets per tag](/llm-gateway/docs/tag-limits)
 - [Autofix](/llm-gateway/docs/autofix) — repair a failing request before fallback runs
 - [Observability](/llm-gateway/docs/observability) — what the gateway records, and spend alerts
 - [API reference](/llm-gateway/docs/reference/api)

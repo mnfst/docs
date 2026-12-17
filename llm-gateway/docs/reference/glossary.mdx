@@ -3,13 +3,29 @@ title: "Glossary"
 description: "Definitions for the concepts used by the Manifest LLM Gateway."
 icon: "book"
 keywords:
-  ["agent", "harness", "request", "attempt", "autofix", "tier", "custom tier", "default routing", "direct routing", "fallback chain", "auto", "provider", "auth type"]
+  ["agent", "key", "secret", "tag", "no tag", "platform", "request", "attempt", "autofix", "tier", "custom tier", "default routing", "direct routing", "fallback chain", "auto", "provider", "auth type"]
 canonical: "https://manifest.build/llm-gateway/docs/reference/glossary"
 ---
 
-## Harness
+## Key
 
-A configured client connection that sends requests through the gateway. Each harness has its own API key (`mnfst_...`), its own routing rules, and its own usage page. A harness typically corresponds to one tool or workflow (your IDE plugin, a Slack bot, a scheduled job), not one user.
+What the dashboard lists under **Keys**: one identity that sends requests through the gateway. Each key has a name, a secret (`mnfst_...`), its own routing rules, its own limits and its own usage page, and it can carry [tags](#tag). A key typically corresponds to one tool or workflow (your IDE plugin, a Slack bot, a scheduled job), not one user. The REST API, the CLI and the MCP tools call a key an `agent`.
+
+## Secret
+
+The `mnfst_...` string a client sends as `Authorization: Bearer` to authenticate as a key. It is shown when you create the key and in the **Secret** section of the key's **Settings**, where you can rotate it.
+
+## Tag
+
+A `name: value` pair on a key, such as `project: weflayr`. Every request of the key carries the key's tags, and stores them as they were when it passed. A request cannot add or change a tag. See [Tags](/llm-gateway/docs/tags).
+
+## No tag
+
+The group that collects, when you group by a tag name, the requests that carried no value for that name. See [Requests with no tag](/llm-gateway/docs/tags#requests-with-no-tag).
+
+## Platform
+
+The agent or app a key serves, such as OpenClaw, Claude Code or the OpenAI SDK. Picking a platform for a key is optional: pick it in the **New key** dialog or in the key's **Connect a platform** block, and the key shows that platform's setup steps. The platform is a field of the key, not a tag, and the dashboard can filter and group by it.
 
 ## Request
 
@@ -68,4 +84,4 @@ The step that decides which model handles a request. The gateway checks your cus
 
 ## Tier
 
-A routing lane with its own model and fallback chain. Every harness has a **Default** tier; you can add **Custom** tiers matched on request headers. See [Routing](/llm-gateway/docs/llm-gateway).
+A routing lane with its own model and fallback chain. Every key has a **Default** tier; you can add **Custom** tiers matched on request headers. See [Routing](/llm-gateway/docs/llm-gateway).
