@@ -158,6 +158,25 @@ The check runs before any provider is contacted, so a blocked request costs noth
 
 Rules are defined per harness, with a metric, a threshold, and a period. See [Spend alerts](/llm-gateway/docs/observability#spend-alerts) for how to create one and how the alerting half works.
 
+## Sub-agents and multiple agents
+
+Set up the gateway once, on your primary agent. In OpenClaw and Hermes, a sub-agent uses the model of the agent that started it unless you configure another one, so its requests go through the gateway with the same `mnfst_` key and the same routing.
+
+<Warning>
+  Don't run the OpenClaw setup again with a second `mnfst_` key. The setup writes one `manifest` provider and the default model for the whole OpenClaw gateway, so the second key replaces the first, and every agent that uses the gateway moves to the second key's routing. Your first key's routes aren't deleted: run the setup again with the first key to get them back.
+</Warning>
+
+To give one OpenClaw agent its own routing and spend tracking, add its key under another provider name:
+
+```bash
+openclaw config set models.providers.manifest-research '{"baseUrl":"https://app.manifest.build/v1","api":"openai-completions","apiKey":"mnfst_YOUR_SECOND_KEY","models":[{"id":"auto","name":"Manifest Auto"}]}'
+openclaw gateway restart
+```
+
+Then set that agent's model to `manifest-research/auto` in its [OpenClaw agent settings](https://docs.openclaw.ai/gateway/config-agents/entries-and-multi-agent). The other agents keep using `manifest/auto`. On a self-hosted install, replace the base URL with your own.
+
+In Hermes, each [profile](https://hermesagent.com/docs/user-guide/profiles) has its own config, so you can give each one its own `mnfst_` key. If you set `delegation.provider` in a profile, its sub-agents go to that provider instead of the gateway.
+
 ## Related
 
 - [CLI](/llm-gateway/docs/cli) — set up routing and providers from the terminal
