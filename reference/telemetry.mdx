@@ -1,14 +1,14 @@
 ---
 title: "Data and telemetry"
 sidebarTitle: "Data & telemetry"
-description: "Data saved for the dashboard and anonymous telemetry reported by self-hosted LLM Gateway instances."
+description: "Data saved for the dashboard, how provider keys are stored, and anonymous telemetry reported by self-hosted LLM Gateway instances."
 icon: "shield"
 keywords:
-  ["data privacy", "prompt storage", "message recording", "anonymous telemetry", "MANIFEST_TELEMETRY_DISABLED", "TELEMETRY_ENDPOINT", "install_id", "opt out", "self-hosted telemetry"]
+  ["data privacy", "API key encryption", "encryption at rest", "delete provider key", "prompt storage", "message recording", "anonymous telemetry", "MANIFEST_TELEMETRY_DISABLED", "TELEMETRY_ENDPOINT", "install_id", "opt out", "self-hosted telemetry"]
 canonical: "https://manifest.build/llm-gateway/docs/reference/telemetry"
 ---
 
-Two separate things happen to data as requests flow through the gateway: what your own instance records for the dashboard, and what a self-hosted install reports back to the project. This page covers both.
+Two separate things happen to data as requests flow through the gateway: what your own instance records for the dashboard, and what a self-hosted install reports back to the project. This page covers both, and how the gateway stores your provider keys.
 
 ## What the gateway stores
 
@@ -23,6 +23,24 @@ A stored body is exactly what went over the wire: every message, system instruct
   **Enable logs** off in its **Settings → Logs** section. Metadata collection
   isn't affected either way.
 </Note>
+
+## Provider credentials
+
+When you connect a provider, the gateway stores the API key or the subscription token in its database, because it needs it to call the provider for you. This applies to Cloud and to self-hosted installs.
+
+- **Encrypted at rest.** The credential is encrypted with AES-256-GCM before it is written, and the full value is never stored in plain text. Only the first eight characters are kept readable, so you can recognize a key in the dashboard. The credential is decrypted only when the gateway uses it, for example to route a request, list models, or refresh a token.
+- **The encryption key is not in the database.** On Cloud, we hold it. On a self-hosted install, it is your [`MANIFEST_ENCRYPTION_KEY`](/llm-gateway/docs/reference/environment-variables), or `BETTER_AUTH_SECRET` when you don't set one.
+- **Shared by your workspace.** A connection belongs to the workspace, so deleting a client that used it doesn't delete the credential.
+
+What happens to a credential when you remove it depends on the step you take on the connection's page, under **Manage**:
+
+| Action | Stored credential |
+|--------|-------------------|
+| **Disconnect**, with another active connection of the same type to that provider | Deleted right away |
+| **Disconnect** your last active connection of that type to the provider | Kept, still encrypted, on an inactive connection. The gateway stops using it |
+| **Delete** an inactive connection | Deleted, along with the connection's usage history |
+
+To remove a credential for good, disconnect it, then delete the inactive connection. If a key may have leaked, revoke it at the provider too.
 
 ## Anonymous telemetry
 
