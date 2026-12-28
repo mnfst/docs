@@ -118,6 +118,21 @@ If you turn a model off in the account, it stays on the key's list, greyed out, 
 
 Duplicating a key copies its limit. The Playground belongs to no key: it can use every active model.
 
+## Replace a model
+
+When a model is replaced or you stop using it, the keys that depend on it must move. On the model's page, open **Used by**, then **Replace in these keys…**. The panel lists every key that uses the model, and how:
+
+- the default model of its routing, or one of its fallbacks
+- a custom tier, or a task type
+- its own requests that ask for the model by name
+- an earlier replacement that already sends such requests to this model
+
+Each line comes with a suggestion: an active model the key may use that returns the same things, reads at least as much and has the same features, paid the same way when possible, at the closest price. No AI picks it, and one line says why it fits or what it lacks. Change it for one line, or pick one model in **Replace all with** and click **Apply**. A key that cannot use that model keeps its own choice. **No replacement** removes the model: the first fallback takes the place of a default model. The **Open** button of a key shows what the key routes to, in the same panel, and **←** brings back your choices as you left them.
+
+Nothing changes until you click **Replace**, and then every line changes at once, or none does. **Undo** puts everything back, unless someone changed the routing of a key in between. A model already in a rule is not added twice. Parameters saved for the old model stay with it, and the new model starts with its own defaults.
+
+The requests that name the old model are sent to the new one, since the name is written in your agent's code. The request log shows both: the model the request asked for, and the one that answered.
+
 ## From the CLI or an AI client
 
 ```bash
@@ -128,9 +143,12 @@ mnfst provider models get openai              # the models of a connection
 mnfst provider models set openai --add gpt-5  # or --remove, --models, --all
 mnfst agent models get website-bot            # the limit of a key
 mnfst agent models set website-bot --models gpt-5,gpt-5-mini  # or --add, --remove, --all
+mnfst models replace openai/gpt-4o --dry-run  # what each key would get instead
+mnfst models replace openai/gpt-4o --with openai/gpt-5 > replaced.json
+mnfst models undo-replace replaced.json       # puts it back
 ```
 
-On the [MCP server](/llm-gateway/docs/integrations/mcp), use `manifest_store_list`, `manifest_store_get` and `manifest_store_keys` to browse, and `manifest_provider_models_get` and `manifest_provider_models_update` to choose the models of a connection. `manifest_agent_models_get` and `manifest_agent_models_update` read and change the limit of keys.
+On the [MCP server](/llm-gateway/docs/integrations/mcp), use `manifest_store_list`, `manifest_store_get` and `manifest_store_keys` to browse, and `manifest_provider_models_get` and `manifest_provider_models_update` to choose the models of a connection. `manifest_agent_models_get` and `manifest_agent_models_update` read and change the limit of keys. `manifest_model_uses` lists where keys use a model, `manifest_model_replace` replaces it (ask it for a `dry_run` first), and `manifest_model_replace_undo` puts it back.
 
 ## Related
 

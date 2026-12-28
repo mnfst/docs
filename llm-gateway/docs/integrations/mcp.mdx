@@ -114,6 +114,9 @@ The tool names are grouped below. Each is prefixed with `manifest_`. `read` tool
 | `manifest_agent_update`       | write  | Rename a key, change its platform, or change its tags.                       |
 | `manifest_agent_models_get`   | read   | See the models keys may use, and the ones to choose from.                    |
 | `manifest_agent_models_update`| write  | Limit keys to some models, or remove the limit.                              |
+| `manifest_model_uses`         | read   | See where keys use a model, and what can take its place.                     |
+| `manifest_model_replace`      | write  | Replace a model in every key that uses it, all or nothing; `dry_run` first.  |
+| `manifest_model_replace_undo` | write  | Put back what a replacement changed.                                         |
 | `manifest_agent_delete`       | write  | Delete a key and deactivate its secret.                                      |
 | `manifest_agent_rotate_key`   | write  | Rotate a key's secret and return the new secret once.                      |
 | `manifest_agent_key_show`     | write  | Return a key's secret.                                                       |
