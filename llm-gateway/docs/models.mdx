@@ -45,11 +45,11 @@ Click a model to open it next to the list. The arrows at the top of the panel op
 Its **About** tab shows what the model reads and returns, its price, its context and its features, then:
 
 - **Get it from** has one line per provider and way to pay, with its price, what it used in the last 30 days, whether it is connected, and the same **Get** button or switch as the list. A connection you removed still shows its usage there
-- **Your last 30 days** shows what each of your connections used
+- **Your last 30 days** shows what each of your connections used. Click a line to open **Usage** for that connection
 
 Once the model is active, two more tabs follow:
 
-- **Usage** lists the keys that route to the model, and the ones that call it by name. It shows only when a key uses the model, with their number
+- **Usage** shows what your account does with the model: attempts, success rate, tokens and cost, a chart per key, and the keys that route to the model or call it by name. Pick a period, a connection or a key to narrow it. Click a key to open its routing: the rules that hold the model are highlighted for 3 seconds. The gear arranges the blocks, as on the [Overview](/llm-gateway/docs/observability#arrange-the-overview). The tab shows when a key uses the model or when the model served requests in the last 30 days
 - **Setup** shows the gateway address, your key, the model name to send and code to copy
 
 Prices come from [models.dev](https://models.dev) and OpenRouter, or from the provider's own list once it is connected. **Not published** means no source gives the value.
