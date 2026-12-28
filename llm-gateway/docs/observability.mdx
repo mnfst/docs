@@ -79,18 +79,11 @@ Opening a request in the log shows the whole story: the tier that routed it, the
 
 That's all metadata. To read the messages themselves, turn on [request logs](/llm-gateway/docs/request-logs) for the key. Open a request, pick an attempt, and its **Messages** tab shows the body sent to the provider and the body that came back.
 
-### Dollars and tokens
-
-Dollars count what you pay per use. Only [API keys](/llm-gateway/docs/reference/glossary#auth-type) spend dollars, so the two units are never added together:
-
-| Served by | Cost shown | Counts in dollar totals |
-|---|---|---|
-| API key | The amount in dollars | Yes |
-| API key, for a model with no known price | A dash | No |
-| Subscription | **Included** | No |
-| Local model | **Local** | No |
-
-Tokens and latency are recorded in every case. Charts, totals and cost limits all follow this rule. Some subscriptions report a price for each request, such as GitHub Copilot: the request shows it as a share of the plan's quota, and no total counts it.
+<Tip>
+  Local models record `cost = 0` with real token counts and latency, since
+  nothing was billed. Custom providers do the same, because the gateway can't
+  infer pricing for a model it doesn't know.
+</Tip>
 
 ### Removed connections
 
@@ -106,7 +99,7 @@ A limit rule watches one metric for one key, or for one [tag value](/llm-gateway
 
 | Field | Options |
 |---|---|
-| **Metric** | Tokens or cost. Cost counts the dollars spent on API keys, so limit a subscription or a local model in tokens |
+| **Metric** | Tokens or cost |
 | **Threshold** | The number to watch for |
 | **Period** | Hour, day, week, or month |
 | **Action** | Every rule emails you. Turn on blocking to also stop requests over the threshold |

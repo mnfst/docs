@@ -62,7 +62,7 @@ Once a day, each self-hosted install sends us a small anonymous report. That's h
 | `messages_by_auth_type` | `{"api_key": 1200, "subscription": 84}` | API key, paid subscription or local usage. Anything else collapses to `"other"`, and activity with no auth type lands in `"unknown"` |
 | `tokens_input_total` | `1_450_000` | Volume-weighted signal |
 | `tokens_output_total` | `890_000` | Same |
-| `cost_usd_total` <sup>†</sup> | `47.83` | Sum of the cost of requests served with an API key, rounded to cents. Subscriptions and local models are left out. Lets us see real dollar throughput instead of guessing from token counts. `0` for an install that only uses subscriptions, local models or free APIs |
+| `cost_usd_total` <sup>†</sup> | `47.83` | Sum of `cost_usd` the gateway computed at routing time, rounded to cents. Lets us see real dollar throughput instead of guessing from token counts. `0` for Ollama-only / free-API installs |
 | `cost_usd_by_provider` <sup>†</sup> | `{"anthropic": 30.50, "openai": 17.33}` | Per-provider split of `cost_usd_total`, rounded to cents. Same `"custom"` collapse rule as `messages_by_provider` — admin-configured BYOK pricing is never keyed by the raw provider name |
 | `requests_total` <sup>†</sup> | `1180` | Caller requests. One per call, however many provider attempts it took |
 | `errors_total` <sup>†</sup> | `12` | Requests that failed |
