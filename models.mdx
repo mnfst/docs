@@ -3,7 +3,7 @@ title: "Models"
 description: "Browse every model the gateway can serve, compare prices and providers, and see the models you use."
 icon: "boxes"
 keywords:
-  ["models", "model list", "model catalog", "find a model", "model prices", "mnfst store list", "manifest_store_list", "active models"]
+  ["models", "model list", "model catalog", "find a model", "model prices", "mnfst store list", "manifest_store_list", "active models", "my connections", "replace API key", "add a provider"]
 canonical: "https://manifest.build/llm-gateway/docs/models"
 ---
 
@@ -36,6 +36,30 @@ Click **Model**, **Price / 1M**, **Context** or **Usage (30d)** to sort the list
 Search by model, maker or provider. The filters are on the right, or behind the **Filters** button on a small screen: how it is paid, what it returns, price, features, context, provider and maker.
 
 Filters add up. Two values of one filter match either value, except **Features**, where a model must have them all. The page address holds your filters, so you can share or bookmark a filtered list.
+
+## My connections
+
+A connection is one subscription, one API key or one local server. The **My connections** list, at the top of the filters, groups them by **Subscriptions**, **Pay per use** and **Local**, with what each one used over 30 days.
+
+Click a connection to see only its models. A band above the list then shows its state and its usage, and what you can do with it:
+
+| Action | What it does |
+|---|---|
+| **Replace key** | Puts a new API key in place of the old one. The connection keeps its name, its routes and its history |
+| **Sign in again** | Renews a subscription |
+| **Edit** | Changes a custom provider or a local server |
+| **Refresh models** | Reads the provider's list of models again |
+| **Rename** | Changes the connection's name |
+| **Remove** | Removes the connection |
+| **Details** | Opens its charts, its requests, its models and its keys |
+
+A ⚠ next to a connection means it cannot serve requests: it is disconnected, the provider refused the key, or it has no model. Click it to repair it.
+
+Searching for a provider also shows your connections to it.
+
+## Add a provider
+
+Click **+ Add**, pick the provider under **Subscriptions**, **Pay per use** or **Local**, then sign in or paste a key. **Add a custom provider** connects any endpoint compatible with OpenAI or Anthropic. Every key can use the new connection.
 
 ## From the CLI or an AI client
 

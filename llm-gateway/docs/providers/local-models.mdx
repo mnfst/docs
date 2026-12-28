@@ -49,9 +49,9 @@ All three speak OpenAI-compatible `/v1/chat/completions` and accept any GGUF mod
 ## Connect to the gateway
 
 <Steps>
-  <Step title="Open the Local page">
-    In the dashboard sidebar, open **Providers → Local** and click **Connect** on
-    your runtime (Ollama, LM Studio, or llama.cpp).
+  <Step title="Pick your runtime">
+    In the dashboard sidebar, open **Models** and click **+ Add**.
+    Click Ollama, LM Studio or llama.cpp under **Local**.
   </Step>
   <Step title="Confirm the server is reachable">
     The gateway probes `http://localhost:<default-port>/v1/models`. If the probe succeeds, every loaded model appears for routing.
