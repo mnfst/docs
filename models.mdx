@@ -26,12 +26,12 @@ The page opens on **Active** once you use a model, and on **All** before that. T
 | Price / 1M | Dollars per million input and output tokens. **Included** means a subscription covers it |
 | Usage (30d) | What your account spent on this line over the last 30 days: dollars for pay per use, tokens for a subscription or a local model |
 | Context | The largest number of tokens in one request, with this provider |
-| Features | Reasoning, tools, vision, audio and video |
+| Features | An icon each for reasoning, tools, vision, audio and video. Hover one to read its name |
 | Active | **Get** when no connection serves the line, a switch once one does |
 
 A dash means no source publishes the value.
 
-Click a heading to sort by it (**Model**, **Price / 1M** and **Context**), move it left or right, or hide it. The **+** at the end of the headings brings a hidden column back. The columns are the same for everyone in your workspace. `mnfst view hide models features` does the same from the [CLI](/llm-gateway/docs/cli).
+Click a heading to sort by it, up or down (**Model**, **Price / 1M**, **Usage (30d)** and **Context**), move it left or right, or hide it. A line with nothing to compare comes last. By usage, dollars come before tokens, since the two never add up. The **+** at the end of the headings brings a hidden column back. The columns are the same for everyone in your workspace. `mnfst view hide models features` does the same from the [CLI](/llm-gateway/docs/cli).
 
 ## Turn a model on or off
 
@@ -68,11 +68,11 @@ Search by model, maker or provider. The filters are on the left, or behind the *
 
 Filters add up. Two values of one filter match either value, except **Features**, where a model must have them all. The page address holds your filters, so you can share or bookmark a filtered list.
 
-## My connections
+## My providers
 
-A connection is one subscription, one API key or one local server. The **My connections** list, at the top of the filters, groups them by **Subscriptions**, **Pay per use** and **Local**, with what each one used over 30 days.
+A connection is one subscription, one API key or one local server. The **My providers** list, at the top of the filters, groups the providers you connected under **Subscription**, **Pay per use**, **Local** and **Custom**. A group shows when you have a connection of its kind.
 
-Click a connection to see only its models. A band above the list then shows its state and its usage, and what you can do with it:
+Click a provider to see only its models. A card above the list then names each fact about the connection: its name, how it is paid, its models, its cost or its tokens over 30 days, its attempts and when it was last used. It also holds what you can do with it:
 
 | Action | What it does |
 |---|---|
@@ -91,7 +91,7 @@ Searching for a provider also shows your connections to it.
 
 ## Add a provider
 
-Click **+ Add**, pick the provider under **Subscriptions**, **Pay per use** or **Local**, then sign in or paste a key. **Add a custom provider** connects any endpoint compatible with OpenAI or Anthropic. Every key can use the new connection.
+Click **+ Add** at the top of the page, pick the provider under **Subscriptions**, **Pay per use** or **Local**, then sign in or paste a key. **Add a custom provider** connects any endpoint compatible with OpenAI or Anthropic. Every key can use the new connection.
 
 If the provider refuses the key, nothing is saved: correct the key and connect again.
 
