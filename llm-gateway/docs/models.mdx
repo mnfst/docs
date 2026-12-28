@@ -3,7 +3,7 @@ title: "Models"
 description: "Browse every model the gateway can serve, compare prices and providers, and see the models you use."
 icon: "boxes"
 keywords:
-  ["models", "model list", "model catalog", "find a model", "model prices", "mnfst store list", "manifest_store_list", "active models", "my connections", "replace API key", "add a provider"]
+  ["models", "model list", "model catalog", "find a model", "model prices", "mnfst store list", "manifest_store_list", "model page", "which keys use a model", "mnfst store keys", "active models", "my connections", "replace API key", "add a provider"]
 canonical: "https://manifest.build/llm-gateway/docs/models"
 ---
 
@@ -30,6 +30,26 @@ The page opens on **Active** once you use a model, and on **All** before that. T
 Dollars and tokens are never added together. A dash means no source publishes the value.
 
 Click **Model**, **Price / 1M**, **Context** or **Usage (30d)** to sort the list.
+
+## The page of a model
+
+Click a model to open it next to the list. The arrows at the top of the panel open the same content on a page of its own, `/models/openai/gpt-5`, with an address you can share.
+
+It shows what the model reads and returns, its price, its context and its features, then:
+
+- **Get it from** lists every provider that serves the model, with its price and how you pay
+- **Your last 30 days** shows what each of your connections used
+- **Used by** lists the keys that route to the model, and the ones that call it by name
+
+Prices come from [models.dev](https://models.dev) and OpenRouter, or from the provider's own list once it is connected. **Not published** means no source gives the value.
+
+The button at the top depends on where you stand:
+
+| Button | When | What it does |
+|---|---|---|
+| **Get** | The provider is not connected | Asks for its key or sign-in. With several providers, you choose one |
+| **Get** | The provider is connected and the model is off | Turns the model on |
+| **Use** | The model is active | Shows the gateway address, your key, the model name to send and code to copy |
 
 ## Search and filters
 
@@ -66,9 +86,10 @@ Click **+ Add**, pick the provider under **Subscriptions**, **Pay per use** or *
 ```bash
 mnfst store list --search "opus 5" --feature tools
 mnfst store show anthropic/claude-opus-5-5
+mnfst store keys anthropic/claude-opus-5-5   # which keys use it, and which can
 ```
 
-On the [MCP server](/llm-gateway/docs/integrations/mcp), use `manifest_store_list` and `manifest_store_get`.
+On the [MCP server](/llm-gateway/docs/integrations/mcp), use `manifest_store_list`, `manifest_store_get` and `manifest_store_keys`.
 
 ## Related
 
