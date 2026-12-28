@@ -119,6 +119,7 @@ mnfst provider list --agent support-bot                 # connections, and which
 mnfst provider refresh openai                           # re-run model discovery
 mnfst provider models get openai                        # its models, and which ones you use
 mnfst provider models set openai --add gpt-5            # or --remove, --models <a,b>, --all
+mnfst provider models set openai --remove gpt-4o --replace-with openai/gpt-5  # a key routes to gpt-4o
 mnfst provider connect openai --auth-type api_key --credential-env WORK_OPENAI_KEY --connection Work
 mnfst provider custom add --name gateway --endpoint https://llm.internal/v1 --credential-env GW_KEY
 ```

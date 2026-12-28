@@ -133,6 +133,14 @@ Nothing changes until you click **Replace**, and then every line changes at once
 
 The requests that name the old model are sent to the new one, since the name is written in your agent's code. The request log shows both: the model the request asked for, and the one that answered.
 
+## Turn off a model a key uses
+
+Turning a model off or limiting a key can leave a key without the model its routing names. Manifest refuses that change until you say what takes the model's place. The panel shows the change and who loses a model, for example `+0 added · −1 removed ⚠ hermes uses 1`, and **Save** gives way to **Fix 1 issue**.
+
+**Fix 1 issue** lists each use in the same panel, with the suggestion of [Replace a model](#replace-a-model) already chosen. Change it, or pick **No replacement**, then click **Done**. **Save** comes back, and saves the models and the replacements together. **Undo** turns the models back on first, then puts the routes back.
+
+The rule holds for the API, the CLI and AI clients too. A change that leaves a route without its model answers `409` with the list of uses. Send it again with `replace_with` (a model of the store, or `null` for none) or `without_replacement: true`. A route that had already lost its model does not count.
+
 ## From the CLI or an AI client
 
 ```bash
@@ -143,12 +151,13 @@ mnfst provider models get openai              # the models of a connection
 mnfst provider models set openai --add gpt-5  # or --remove, --models, --all
 mnfst agent models get website-bot            # the limit of a key
 mnfst agent models set website-bot --models gpt-5,gpt-5-mini  # or --add, --remove, --all
+mnfst provider models set openai --remove gpt-4o --replace-with openai/gpt-5  # or --no-replacement
 mnfst models replace openai/gpt-4o --dry-run  # what each key would get instead
 mnfst models replace openai/gpt-4o --with openai/gpt-5 > replaced.json
 mnfst models undo-replace replaced.json       # puts it back
 ```
 
-On the [MCP server](/llm-gateway/docs/integrations/mcp), use `manifest_store_list`, `manifest_store_get` and `manifest_store_keys` to browse, and `manifest_provider_models_get` and `manifest_provider_models_update` to choose the models of a connection. `manifest_agent_models_get` and `manifest_agent_models_update` read and change the limit of keys. `manifest_model_uses` lists where keys use a model, `manifest_model_replace` replaces it (ask it for a `dry_run` first), and `manifest_model_replace_undo` puts it back.
+On the [MCP server](/llm-gateway/docs/integrations/mcp), use `manifest_store_list`, `manifest_store_get` and `manifest_store_keys` to browse, and `manifest_provider_models_get` and `manifest_provider_models_update` to choose the models of a connection. `manifest_agent_models_get` and `manifest_agent_models_update` read and change the limit of keys. Both update tools take `replace_with` or `without_replacement` when a change takes a model away from a route. `manifest_model_uses` lists where keys use a model, `manifest_model_replace` replaces it (ask it for a `dry_run` first), and `manifest_model_replace_undo` puts it back.
 
 ## Related
 
