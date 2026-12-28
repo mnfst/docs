@@ -92,6 +92,14 @@ Dollars count what you pay per use. Only [API keys](/llm-gateway/docs/reference/
 
 Tokens and latency are recorded in every case. Charts, totals and cost limits all follow this rule. Some subscriptions report a price for each request, such as GitHub Copilot: the request shows it as a share of the plan's quota, and no total counts it.
 
+### Removed connections
+
+When you [remove a connection](/llm-gateway/docs/models#remove-a-connection), its requests stay in your history. On the **Overview**, the **Provider connections** block hides the removed connections that served requests in the period behind one line, such as **1 removed connection · 120 attempts · $12.40 · Show**. Click **Show** to list them, greyed, with the day each was removed. Click one to open its requests. A removed connection that served nothing in the period is not listed.
+
+The figures and charts of the **Overview** always count these requests, shown or not. A connection added later under the same name starts with no history: requests are counted by connection, not by name.
+
+In **Requests**, the connection filter keeps every removed connection that still has requests, marked **removed**.
+
 ## Spend alerts
 
 A limit rule watches one metric for one key, or for one [tag value](/llm-gateway/docs/tag-limits), over a calendar period (the current hour, day, week or month), and acts when the threshold is crossed.
