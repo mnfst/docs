@@ -133,6 +133,12 @@ Fallback models are configured **per tier**. Each tier holds up to **5 fallback 
   Connect at least two providers. With a single provider, fallback can only switch between that provider's models.
 </Tip>
 
+### Which connection serves each model
+
+Each model of a tier shows the [connection](/llm-gateway/docs/connections) that serves it, such as **via Work**. When several connections of the same provider can serve the model, the tier says **via first available** until you pick one: the gateway then uses the first of those connections, in their order, that serves the model. Click the connection to pin another one, or pick **First available** to take the pin off.
+
+A tier can use the same model several times, once per connection. A chain can run Claude Opus on a first subscription, then on a second subscription, then on a paid API key, in the order you set. Renaming a connection keeps every route pinned to it.
+
 ### Hung providers and the per-attempt timeout
 
 A provider that opens a connection but never returns eventually triggers a fallback via the gateway's per-attempt timeout (default 180 seconds), which surfaces as a synthetic `504 Gateway Timeout` and moves to the next model in the chain.
