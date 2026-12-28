@@ -84,7 +84,7 @@ mnfst requests get --tag project=weflayr --tag project=acme --range 7d   # eithe
 
 ## Columns and layout
 
-The **Keys** list and the **Requests** page show one column per tag name, and one for the platform. `mnfst view` reads and changes those columns for the whole workspace. A column is named by its tag name, its id (`tag:team`, `cost`) or its heading:
+The **Keys** list and the **Requests** page show one column per tag name, and one for the platform. The **Models** page (`models`) has its own columns and no tag column. `mnfst view` reads and changes those columns for the whole workspace. A column is named by its tag name, its id (`tag:team`, `cost`) or its heading:
 
 ```bash
 mnfst view show keys                          # the columns shown, in order, and the hidden ones
@@ -93,6 +93,7 @@ mnfst view unhide keys team
 mnfst view rename keys team Squad             # the heading only; without a heading, the default one comes back
 mnfst view move requests team --after status  # or --before <column>, --first, --last
 mnfst view reset keys                         # back to every tag name shown
+mnfst view hide models features               # a column of the Models page
 ```
 
 The lists are `keys` and `requests`. Hiding or renaming a column never changes the tag: it stays on its keys under its name.
