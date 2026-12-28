@@ -34,7 +34,7 @@ This is why the request count and the provider call count don't match, and why c
     Spend, tokens, and request volume over time, across all keys or one, grouped by key, by platform or by any [tag](/llm-gateway/docs/tags) name. Includes the provider and model mix.
   </Card>
   <Card title="Requests" icon="list">
-    The full log, newest first. Filter it, then open any row for the request body, every provider attempt, and the routing decision.
+    The full log, newest first, with [one column per tag](/llm-gateway/docs/tags#a-column-per-tag). Filter it, then open any row for the request body, every provider attempt, and the routing decision.
   </Card>
   <Card title="Providers" icon="layers">
     Per-provider usage, spend, and error rates. Useful for spotting one provider degrading.
@@ -49,6 +49,29 @@ This is why the request count and the provider call count don't match, and why c
 On Cloud, the Overview covers up to 365 days of history.
 
 </div>
+
+### Arrange the Overview
+
+You can choose which blocks the **Overview** shows, in which order and how wide. The global **Overview** has six blocks: **Reliability figures**, **Usage chart**, **Recent Requests**, **Model usage**, **Provider connections** and **Keys**. The **Overview** of a key has the first four.
+
+<Steps>
+  <Step title="Open the layout mode">
+    Click the gear icon in the page header, then **Edit layout**. A **Layout customization** bar appears above the blocks.
+  </Step>
+  <Step title="Arrange the blocks">
+    Drag a block by its name onto another block to take its place. Pull its right edge to make it wider or narrower. Each block also has a toolbar to move it, change its width and hide it. A page is 12 columns wide, and each block has a narrowest width.
+  </Step>
+  <Step title="Bring a block back">
+    Hidden blocks are listed in the bar, after **Add a block**. Click one to show it again.
+  </Step>
+  <Step title="Save">
+    Click **Save** to keep the layout, **Cancel** to drop your changes, or **Reset layout** to go back to the default. **Save** stays off until something changed.
+  </Step>
+</Steps>
+
+The layout is saved for the whole workspace. The **Overview** of a key has one layout, shared by every key. The gear only shows once there is a dashboard to arrange: an account without a key or a provider, or a key that has no request yet, does not see it.
+
+The [CLI](/llm-gateway/docs/cli#columns-and-layout) (`mnfst layout`) and the [MCP server](/llm-gateway/docs/integrations/mcp#columns-and-layout) make the same changes. From the API, `/api/v1/page-layouts/<page>` takes `GET` to read a layout, `PUT` to replace it, `PATCH` to apply one change and `DELETE` to reset it, with the account token of the CLI sent as `X-API-Key`.
 
 ### What's on each request
 

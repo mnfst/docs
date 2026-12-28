@@ -78,8 +78,8 @@ The consent screen asks for scopes, and the tools you get depend on the scopes t
 
 | Scope            | Grants                                                                                     |
 | ---------------- | ------------------------------------------------------------------------------------------ |
-| `mcp:read`       | Read keys, provider connections, routing, models, prices, and the request log.        |
-| `mcp:write`      | Create, update, and delete keys, providers, and routing, and reveal key secrets. |
+| `mcp:read`       | Read keys, provider connections, routing, models, prices, the request log, and the dashboard's columns and layout. |
+| `mcp:write`      | Create, update, and delete keys, providers, and routing, arrange the dashboard's columns and layout, and reveal key secrets. |
 | `offline_access` | A refresh token, so the client stays connected after the short-lived access token expires. |
 
 A token without `mcp:write` does not merely fail on writes — the write tools are not exposed to the client at all, so a read-only connection cannot be talked into a change.
@@ -154,6 +154,17 @@ The tool names are grouped below. Each is prefixed with `manifest_`. `read` tool
 | `manifest_routing_autofix_set`    | write  | Enable or disable Autofix for a key.                                     |
 | `manifest_routing_recording_set`  | write  | Turn request recording on or off for a key.                              |
 | `manifest_routing_test`           | write  | Send one real request through the key's route to prove it works.            |
+
+### Columns and layout
+
+| Tool                          | Access | What it does                                                                 |
+| ----------------------------- | ------ | ---------------------------------------------------------------------------- |
+| `manifest_list_view_get`      | read   | The columns the **Keys** list or the **Requests** page shows, in order, and the hidden ones. Every tag name is a column (`tag:<name>`) unless hidden, and so is the platform. |
+| `manifest_list_view_update`   | write  | Hide, show, rename or move one column of a list, or reset the list. It never changes a tag. |
+| `manifest_page_layout_get`    | read   | The blocks an **Overview** page shows, in order, each with its width out of 12, and the hidden ones. |
+| `manifest_page_layout_update` | write  | Hide, show, move or resize one block of an **Overview** page, or reset the page. |
+
+The lists are `keys` and `requests`. The pages are `overview`, the global **Overview**, and `key_overview`, the **Overview** of a key, shared by every key. A change applies to the whole workspace. See [A column per tag](/llm-gateway/docs/tags#a-column-per-tag) and [Arrange the Overview](/llm-gateway/docs/observability#arrange-the-overview).
 
 ### Models, requests, and diagnostics
 

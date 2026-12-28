@@ -65,11 +65,7 @@ Nothing to deploy or configure: your install talks to the hosted Manifest Autofi
 
 ### When you create a key
 
-The New key dialog shows an Autofix toggle under the name and the tags, pre-set to on. You decide there, and the choice is stored on the key. This works the same on Cloud and self-hosted.
-
-<Frame caption="The Autofix toggle in the New key dialog, pre-set to on.">
-  <img src="/images/autofix-new-key.png" alt="The New key dialog with the Autofix toggle switched on under the name and the tags" />
-</Frame>
+The **New key** dialog has an **Autofix** toggle under **Advanced settings**, a section that starts closed. The toggle is pre-set to on, and a line under the section says so while it stays on. You decide there, and the choice is stored on the key. This works the same on Cloud and self-hosted.
 
 ### Keys you already have
 
@@ -134,10 +130,6 @@ Autofix is built to stay out of the way when it isn't working:
 ## Seeing what it did
 
 Open any request in the dashboard's request log. Requests that went through Autofix carry a panel showing what changed and whether the retry succeeded. Only a successful patched retry counts as recovered by Autofix.
-
-<Frame caption="A repaired request: the failed attempt, the provider's error, and the Autofix panel showing the patch.">
-  <img src="/images/autofix-request-panel.png" alt="The request drawer on a repaired request, with the failed and patched attempts listed and the Autofix panel showing what changed" />
-</Frame>
 
 The failed original and its patched retry are separate [provider attempts](/llm-gateway/docs/observability#requests-and-provider-attempts), so with [request logs](/llm-gateway/docs/request-logs) on you can read both bodies side by side and see exactly which field was rewritten.
 

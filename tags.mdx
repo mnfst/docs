@@ -35,7 +35,7 @@ The rules are the same everywhere you set a tag:
 
 ## Tag a key
 
-In the dashboard, the **New key** dialog has a **Tags** field below the name, and each key's **Settings** has a **Tags** section. The name field suggests `user`, `project`, `client` and `team`, then the names your workspace already uses. It turns what you type into lowercase, so you see the stored name before you save. The value field suggests the values already used for that name. A new key starts with no tag.
+In the dashboard, the **New key** dialog has a **Tags** field under **Advanced settings**, a section that starts closed. Each key's **Settings** has a **Tags** section. The name field suggests `user`, `project`, `client` and `team`, then the names your workspace already uses. It turns what you type into lowercase, so you see the stored name before you save. The value field suggests the values already used for that name. A new key starts with no tag.
 
 To tag several keys at once, select them in the **Keys** list and click **Add tag** or **Remove tag**.
 
@@ -55,22 +55,22 @@ A change applies from the next request, on every server. Past requests keep the 
 
 The platform a key serves (OpenClaw, Claude Code, Hermes, and others) is not a tag. It is a field of its own, shown as **Platform** on the key. Pick it in the **New key** dialog, or in the **Connect a platform** block of the key, which then shows that platform's setup steps.
 
-Like a tag, the platform works as a filter and a grouping: the **Tags** filter lists **Platform** above the tag names, and **Overview** has a **By platform** button. Both read the key's current platform.
+Like a tag, the platform works as a filter, a grouping and a column. The **Tags** filter on **Overview** lists **Platform** above the tag names, and **Overview** has a **By platform** button. The **Keys** list and the **Requests** page show a **Platform** column once a key has a platform. All of them read the key's current platform.
 
 ## Group and filter by tag
 
-On **Overview**, each chart tab has group-by buttons. The **Requests** tab offers **By request status** and **By key**. The **Tokens** and **Cost** tabs offer **By provider** and **By key**. Every tab also offers **By platform**, and one **By `<name>`** button for each tag name in your workspace, which splits the chart and the tables by the values of that name.
+On **Overview**, each chart tab has group-by buttons. The **Requests** tab offers **By request status** and **By key**. The **Tokens** and **Cost** tabs offer **By provider** and **By key**. Every tab also offers **By platform** and a **By tag** dropdown that lists your tag names. Pick a name, and the chart and the tables split by the values of that name. The dropdown then reads **By `<name>`**.
 
 A grouping by tag shows at most 20 values: the 20 largest over the range, each tab ranked by its own metric. The other values add up in one grey series, **Other**, which has no tag page. **no tag** is always shown on its own.
 
-The **Tags** filter next to the range selector keeps only the requests that carry a tag: pick a name, then one or more values. The filter is one dropdown: its button shows the pair you picked, or **Tags: N selected** when you picked several. To remove a filter, untick its value, or click **Clear all**.
+On **Overview**, the **Tags** filter next to the range selector keeps only the requests that carry a tag: pick a name, then one or more values. The filter is one dropdown: its button shows the pair you picked, or **Tags: N selected** when you picked several. To remove a filter, untick its value, or click **Clear all**.
 
 - Several values of one name match any of them: `project: weflayr` and `project: website` keep the requests of either project.
 - Different names must all match: `project: weflayr` and `team: growth` keep only the requests that carry both.
 
 A filter holds at most 20 names, and 20 values per name. The platform does not count toward the 20 names. The filters live in the address, for example `?tag.project=weflayr`, so a reload or a shared link shows the same view.
 
-The **Requests** page has the same **Tags** filter and a **Tags** column. Each key also has a **Requests** tab with the requests of that key only. Open a request, and its drawer shows the key that sent it and its tags.
+Each key also has a **Requests** tab with the requests of that key only. Open a request, and its drawer shows the key that sent it and its tags.
 
 ### Requests with no tag
 
@@ -79,6 +79,18 @@ When you group by a name, the requests that carried no value for that name fall 
 **Example.** Over the last 7 days, 10 requests went through the gateway. 6 carried `project: website`, 3 carried `project: mobile-app`, and 1 carried no `project` tag. **By project** shows three series: `website` with 6, `mobile-app` with 3, and **no tag** with 1.
 
 A request counts once per name, because it holds one value per name at most. The groups of one name therefore always add up to the total, and you never count a request twice.
+
+## A column per tag
+
+The **Keys** list, in its table view, and the **Requests** page show one column per tag name, with the value each key or request carries. The platform has a column too, once a key has one. A new tag name gets its column by itself.
+
+Click a column heading to open its menu: **Move left**, **Move right** and **Hide**. The **Key** column of the **Keys** list and the **Status** column of the **Requests** page cannot be hidden. The last heading is a **+**. It lists the hidden columns, with a search box, and brings the one you pick back as the last column. Hiding a column leaves the tag on its keys.
+
+Each tag column and the **Platform** column have their own filter above the list. These filters combine like the **Tags** filter: several values of one name match any of them, and different names must all match. On the **Requests** page, the **Tags** filter lists only the tag names whose column is hidden. On the **Keys** list, a key that a filter hides leaves the selection, so **Add tag** and **Remove tag** act only on the keys you see.
+
+The arrangement is saved for the whole workspace, one per list. The table scrolls sideways when the columns do not fit. The [CLI](/llm-gateway/docs/cli#columns-and-layout) and the [MCP server](/llm-gateway/docs/integrations/mcp#columns-and-layout) can also hide, show and move a column, rename a heading or reset a list. Renaming a heading never renames the tag.
+
+The **Requests** tab of a key keeps its fixed columns.
 
 ## The tag page
 
@@ -113,6 +125,9 @@ curl "https://app.manifest.build/api/v1/overview?range=7d&tag.project=weflayr&ta
 | `GET` | `/api/v1/tags/<name>/<value>` | One tag value: the keys that carry it, and when a key was first and last given it |
 | `PATCH` | `/api/v1/agents/<key name>` | `{"tags": {...}}` replaces the key's tags. `{"set_tags": {...}, "unset_tags": [...]}` changes them and leaves the others |
 | `POST` | `/api/v1/agent-tags/bulk` | `{"agents": [...], "set": {...}, "unset": [...]}` tags several keys in one transaction |
+| `GET` | `/api/v1/list-views/<list>` | The columns of the `keys` or `requests` list: the ones shown, in order, and the hidden ones |
+| `PATCH` | `/api/v1/list-views/<list>` | `{"action": "hide", "column": "team"}` applies one change: `hide`, `show`, `rename` (with `label`) or `move` (with `before`, `after` or `position`) |
+| `DELETE` | `/api/v1/list-views/<list>` | Resets the list: every tag name shown |
 
 To add or remove a tag without touching the others, send `set_tags` and `unset_tags` instead of `tags`. The gateway applies them to the key's current tags, `set_tags` first, so two clients that each add a tag at the same moment both keep theirs. Sending `tags` with either answers HTTP 400. When the body has a tag field, the answer carries the key's `tags` and `tags_changed`.
 

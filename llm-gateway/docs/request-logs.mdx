@@ -30,17 +30,9 @@ A request blocked by the gateway, on a [hard limit](/llm-gateway/docs/llm-gatewa
 
 ## Reading it back
 
-Open a request in the dashboard's **Requests** page and pick an attempt in the **Attempts** list. The initial call, each fallback, and an [Autofix](/llm-gateway/docs/autofix) retry are separate attempts, and each one shows its own conversation. The **Messages**, **Tools**, and **Raw** tabs appear when that attempt has a recording.
-
-<Frame caption="A request with two attempts: the failed call and its Autofix retry, each with its own tabs.">
-  <img src="/images/request-logs-drawer.png" alt="A request opened on the Requests page, showing the Attempts list and the per-attempt tabs" />
-</Frame>
+To find a request, filter the **Requests** page by key, status or tag: each tag has its own column and filter there (see [A column per tag](/llm-gateway/docs/tags#a-column-per-tag)). Open the request and pick an attempt in the **Attempts** list. The initial call, each fallback, and an [Autofix](/llm-gateway/docs/autofix) retry are separate attempts, and each one shows its own conversation. The **Messages**, **Tools**, and **Raw** tabs appear when that attempt has a recording.
 
 The **Messages** tab renders the exchange as a conversation, with a rail down the side listing every turn. Search the rail or filter it by role, and click any row to jump to that turn in the main pane. Assistant turns show the tool calls the model actually made, not the tool definitions your client offered it.
-
-<Frame caption="The Messages tab: the turn rail with its role filters, and the conversation in the main pane.">
-  <img src="/images/request-logs-messages.png" alt="A request's Messages tab showing the turn rail with role filter pills and the conversation cards, including a tool call and its result" />
-</Frame>
 
 ## Turning it on
 

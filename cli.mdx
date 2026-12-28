@@ -14,15 +14,10 @@ keywords:
 
 ## Install
 
-The CLI ships in the Manifest repository. It is not published to npm yet, so build it from source and link it onto your `PATH`:
+The CLI is the npm package `mnfst-gateway-cli`. It installs the `mnfst` command and needs Node.js 20 or later:
 
 ```bash
-git clone https://github.com/mnfst/llm-gateway.git
-cd llm-gateway
-npm install
-npm run build --workspace=packages/shared
-npm run build --workspace=packages/cli
-npm link --workspace=packages/cli
+npm install -g mnfst-gateway-cli
 mnfst --help
 ```
 
@@ -82,6 +77,34 @@ mnfst requests get --tag project=weflayr --tag project=acme --range 7d   # eithe
 ```
 
 `--tag` and `--unset-tag` repeat, once per tag, and a name uses lowercase letters, digits, `-` and `_`. A value is stored in one spelling (Unicode NFC, spaces folded, trimmed); a value with an invisible character, or a value of `.` or `..`, is refused. One call removes at most 20 tags with `--unset-tag`. When `agent update` also changes `--name`, `--category` or `--platform`, everything applies in one write, on the key's current tags: a tag another client adds at the same moment is kept, and a refused rename leaves the tags as they were. Every request of a key carries the key's tags, so the key alone decides which tag budgets its traffic counts against. On `requests get`, a name given twice matches either value, and different names must all match.
+
+## Columns and layout
+
+The **Keys** list and the **Requests** page show one column per tag name, and one for the platform. `mnfst view` reads and changes those columns for the whole workspace. A column is named by its tag name, its id (`tag:team`, `cost`) or its heading:
+
+```bash
+mnfst view show keys                          # the columns shown, in order, and the hidden ones
+mnfst view hide keys team
+mnfst view unhide keys team
+mnfst view rename keys team Squad             # the heading only; without a heading, the default one comes back
+mnfst view move requests team --after status  # or --before <column>, --first, --last
+mnfst view reset keys                         # back to every tag name shown
+```
+
+The lists are `keys` and `requests`. Hiding or renaming a column never changes the tag: it stays on its keys under its name.
+
+`mnfst layout` reads and changes the blocks of the **Overview** pages for the whole workspace. A page is a grid of 12 columns, and each block has a width out of 12. A block is named by its id (`model_usage`) or its name (`"Model usage"`):
+
+```bash
+mnfst layout show overview                        # the blocks shown, in order, with their width, and the hidden ones
+mnfst layout hide overview providers
+mnfst layout unhide overview providers
+mnfst layout resize overview chart 8              # the width in columns, out of 12
+mnfst layout move overview keys --after stats     # or --before <block>, --first, --last
+mnfst layout reset overview                       # back to the default layout
+```
+
+The pages are `overview`, the global **Overview**, and `key_overview`, the **Overview** of a key, which shares one layout across every key. A hidden block keeps its place and its width. Each block has a narrowest width, and a resize below it is refused with a message that gives the range. See [Arrange the Overview](/llm-gateway/docs/observability#arrange-the-overview).
 
 ## Connect providers
 
