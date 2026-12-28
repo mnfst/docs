@@ -95,13 +95,13 @@ Storage and retention for [request logs](/llm-gateway/docs/request-logs). The bu
 | `AUTOFIX_TIMEOUT_MS` | `10000` | Timeout per healing call, in milliseconds |
 | `AUTOFIX_REPAIRABLE_STATUSES` | `400,404,422` | Which provider statuses are eligible for a repair |
 | `AUTOFIX_HEALING_API_KEY` | unset | Sent as `x-api-key` to the healing service. Self-hosted installs don't need it; with no key set, the install announces its anonymous install id instead. Only relevant when provided by the hosted healing service |
-| `AUTOFIX_REPORT_ALL_4XX` | `false` | Opt-in. Also report request-side 4xx errors (except `401`/`402`/`403`/`429`) from harnesses with Autofix on, as diagnostic evidence with the secret-scrubbed request body. Bodies over 256 KB are dropped, not truncated. No fix comes back from it |
+| `AUTOFIX_REPORT_ALL_4XX` | `false` | Opt-in. Also report request-side 4xx errors (except `401`/`402`/`403`/`429`) from keys with Autofix on, as diagnostic evidence with the secret-scrubbed request body. Bodies over 256 KB are dropped, not truncated. No fix comes back from it |
 
 ## Email
 
 Used for both Better Auth transactional emails (signup verification, password reset) **and** [threshold alerts](/llm-gateway/docs/observability#spend-alerts). Set one provider block.
 
-A provider saved on a harness's [Limits page](/llm-gateway/docs/observability#email-delivery) takes precedence for threshold alerts. These variables stay the only path for verification and password-reset email.
+A provider saved on a key's [Limits page](/llm-gateway/docs/observability#email-delivery) takes precedence for threshold alerts. These variables stay the only path for verification and password-reset email.
 
 | Variable | Description |
 |---|---|
@@ -111,7 +111,7 @@ A provider saved on a harness's [Limits page](/llm-gateway/docs/observability#em
 | `EMAIL_FROM` | From-address for outbound mail |
 
 <Note>
-  Without an email provider, signup verification is waived (users are created as unverified-but-usable) and password reset silently no-ops. Hard-limit blocks still work, and alerts still email if a provider is saved on a harness's **Limits** page.
+  Without an email provider, signup verification is waived (users are created as unverified-but-usable) and password reset silently no-ops. Hard-limit blocks still work, and alerts still email if a provider is saved on a key's **Limits** page.
 </Note>
 
 ### Legacy Mailgun-only

@@ -1,7 +1,7 @@
 ---
 title: "M001: Missing Authorization header"
 sidebarTitle: "M001"
-description: "M001 is returned when a request has no Authorization header. Send a Bearer harness key."
+description: "M001 is returned when a request has no Authorization header. Send a Manifest key as a Bearer token."
 icon: "key-round"
 keywords:
   ["M001", "Manifest M001", "Authorization header missing", "Bearer token", "401 Unauthorized", "OpenAI compatible 401", "Manifest auth error", "chat completions authorization"]
@@ -17,11 +17,11 @@ See https://manifest.build/llm-gateway/docs/errors/M001
 
 ## Why it happened
 
-Your client called `/v1/chat/completions` without an `Authorization` header. The gateway checks a harness API key on every request, so the header has to be there.
+Your client called `/v1/chat/completions` without an `Authorization` header. The gateway checks a Manifest key on every request, so the header has to be there.
 
 ## How to fix it
 
-1. Grab your harness's key from the [dashboard](https://app.manifest.build) (Workspace, harness, key).
+1. Copy your key's secret from the [dashboard](https://app.manifest.build): open **Keys**, then your key, then **Settings → Secret**.
 2. Add the header to every request: `Authorization: Bearer mnfst_<your-key>`.
 3. If you're using an SDK, set the API key in its config instead of building the header by hand.
 

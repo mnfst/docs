@@ -13,7 +13,7 @@ The gateway reads a few request headers, and returns a set of `X-Manifest-*` res
 
 | Header                  | Value                | Effect                                                                                                                                              |
 | ----------------------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Authorization`         | `Bearer mnfst_<key>` | **Required.** Authenticates the harness.                                                                                                             |
+| `Authorization`         | `Bearer mnfst_<key>` | **Required.** Authenticates the key.                                                                                                             |
 | `Content-Type`          | `application/json`   | **Required.**                                                                                                                                      |
 | `anthropic-version`     | `2023-06-01`         | Accepted and ignored. Anthropic SDKs send it on their own. The gateway picks the version it sends upstream.                                            |
 | Your custom tier header | your value           | Routes the request to a [custom tier](/llm-gateway/docs/llm-gateway#custom-tiers). You set the key and value when you create the tier, so the exact header name is up to you. |

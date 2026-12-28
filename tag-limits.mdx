@@ -1,0 +1,87 @@
+---
+title: "Budgets per tag"
+description: "Set a cost or token limit on a tag value, such as $20 per month for project: weflayr, that counts every request of the keys carrying it."
+icon: "wallet"
+keywords:
+  ["budget per tag", "budget per project", "budget per client", "LLM spend limit", "cost limit", "token limit", "tag limit", "M200", "spend alerts", "chargeback"]
+canonical: "https://manifest.build/llm-gateway/docs/tag-limits"
+---
+
+A limit watches one metric over one period, and emails you, blocks requests, or both, once its threshold is reached. It targets either a key or a tag value.
+
+| Target | What it counts | Example |
+|---|---|---|
+| A key | Every request of that key, whatever its tags | \$10 per day for key `support-bot` |
+| A tag value | Every request that carried that tag, from any key | \$20 per month for `project: weflayr` |
+
+The fields are the same for both targets:
+
+| Field | Options |
+|---|---|
+| **Metric** | Cost or tokens |
+| **Threshold** | For example \$20.00, or 1,000,000 tokens. A cost is at least \$0.01, tokens are a whole number of at least 1, and either is at most 1,000,000,000,000 |
+| **Period** | Hour, day, week or month |
+| **Action** | Every limit emails you. Turn on blocking to also stop requests over the threshold |
+
+## Add a limit on a tag
+
+<Steps>
+  <Step title="Open the tag page">
+    Click a tag chip anywhere in the dashboard, or open `/tags/<name>/<value>`, for example `/tags/project/weflayr`.
+  </Step>
+  <Step title="Click Create rule">
+    The dialog opens with **per month** and **Alert** selected.
+  </Step>
+  <Step title="Set it">
+    Pick the metric and the threshold. Turn on blocking if requests over the threshold should stop.
+  </Step>
+  <Step title="Save">
+    The limit appears in the tag page's limits table and applies from the next request.
+  </Step>
+</Steps>
+
+A key's limits stay on its **Limits** tab. That tab also lists, read-only under **Tag limits**, the limits on the key's own tags, each with a link to its tag page.
+
+## Which limits a request meets
+
+Before it calls a provider, the gateway checks the block limits of the key that sent the request, and the block limits of each tag that key carries. The key alone decides which tags, and so which tag budgets, its requests count against: a request cannot add or change a tag. The first limit found over its threshold blocks the request with [M200](/llm-gateway/docs/errors/M200). Nothing is sent to a provider and nothing is spent.
+
+The message names the limit and its target:
+
+```text
+[🦚 Manifest M200] Limit reached: $20.00 per month for project: weflayr. $20.07 used. Adjust it here: https://app.manifest.build/tags/project/weflayr
+```
+
+A limit on a key reads `for key support-bot`, and its link opens the key's **Limits** tab.
+
+A block limit counts its current period: an hour from the top of the hour, a day from midnight, a week from Monday, a month from the 1st. An hourly block limit therefore counts the current clock hour only, and clears at the top of the next hour.
+
+## Two ways to set a budget
+
+**One budget for a project.** Keys A and B carry `project: demo`. You add a \$20 monthly block limit on `project: demo`. The requests of both keys count toward the same \$20, and both are blocked once the project reaches \$20. A key that does not carry `project: demo` never counts toward it.
+
+**One budget for a key, whatever its tags.** You add a \$20 limit on key A. Every request of key A counts toward it.
+
+To give two projects two budgets, give each project its own key and its own tag. A tag limit follows the tag, not the key name: renaming key A changes nothing to the tag limits, and removing the tag from key A stops its next requests from counting.
+
+## Alerts
+
+Alerts are checked hourly, at the top of the hour. For an hourly limit, that check reads the hour that just ended. A limit that crosses its threshold sends one email per period:
+
+| Event | Subject |
+|---|---|
+| A limit passes its threshold | `Warning: project: weflayr exceeded cost threshold` |
+| A block limit stops requests | `Blocked: project: weflayr reached cost limit` |
+
+The email says "The tag project: weflayr" for a tag limit, or "Your key support-bot" for a key limit, and links to the tag page or to the key. Email delivery is set up as described in [Spend alerts](/llm-gateway/docs/observability#email-delivery).
+
+## From the API
+
+`POST /api/v1/notifications` creates a limit. Give exactly one target: `agent_name` for a key, or `tag_name` with `tag_value` for a tag. Both or neither answers HTTP 400. So does a threshold the dashboard refuses, with the reason, for example `A token limit is a whole number of tokens.` or `A limit is at most 1,000,000,000,000.` `GET /api/v1/notifications` takes `?agent_name=` or `?tag_name=&tag_value=` to list the limits of one target.
+
+## Related
+
+- [Tags](/llm-gateway/docs/tags)
+- [Hard limits](/llm-gateway/docs/llm-gateway#hard-limits)
+- [Spend alerts](/llm-gateway/docs/observability#spend-alerts)
+- [M200: Usage limit exceeded](/llm-gateway/docs/errors/M200)

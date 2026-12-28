@@ -112,7 +112,7 @@ Element by element:
    a collapsed block the human can ignore:
    `<details><summary>Evidence (for the agent)</summary>...</details>`
    When the behavior can be reproduced with one cheap API request
-   (a harness key is available on Seb's machines and the VM), DO it
+   (a gateway key is available on Seb's machines and the VM), DO it
    and put the request + verbatim response in the evidence:
    reproduction beats code citation.
 
