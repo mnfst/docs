@@ -172,6 +172,8 @@ The lists are `keys` and `requests`. The pages are `overview`, the global **Over
 | ------------------------- | ------ | --------------------------------------------------------------- |
 | `manifest_models_list`    | read   | List the models a key can route to.                         |
 | `manifest_model_prices`   | read   | Install-wide model pricing.                                     |
+| `manifest_store_list`     | read   | Find a model among all those the gateway can serve.             |
+| `manifest_store_get`      | read   | One model: who serves it, at what price, through which connections. |
 | `manifest_requests_get`   | read   | List recent requests with cursor pagination. Pass `tags` to filter by tag. |
 | `manifest_whoami`         | read   | Return the acting user, workspace, and granted scopes.          |
 | `manifest_doctor`         | read   | Run config, credential, provider, and agent checks in order.    |

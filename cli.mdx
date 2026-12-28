@@ -136,6 +136,7 @@ mnfst requests get --agent support-bot --range 7d --status failed
 mnfst requests get --agent support-bot --cursor "$NEXT"   # one page per call
 mnfst models support-bot --cost --capabilities
 mnfst model prices --provider openai
+mnfst store list --search "opus 5"
 ```
 
 `requests get` returns one page per call. Take `next_cursor` from the response and pass it back for the next page.

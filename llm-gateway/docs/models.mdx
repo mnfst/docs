@@ -1,0 +1,53 @@
+---
+title: "Models"
+description: "Browse every model the gateway can serve, compare prices and providers, and see the models you use."
+icon: "boxes"
+keywords:
+  ["models", "model list", "model catalog", "find a model", "model prices", "mnfst store list", "manifest_store_list", "active models"]
+canonical: "https://manifest.build/llm-gateway/docs/models"
+---
+
+The **Models** page lists every model the gateway can serve. A model has one line, even when several providers serve it.
+
+## The two tabs
+
+- **Active** shows the models you use through your connections
+- **All** shows every model, connected or not
+
+The page opens on **Active** once you use a model, and on **All** before that. The number next to each tab counts the models that match your search and filters.
+
+## What a line shows
+
+| Column | Meaning |
+|---|---|
+| Model | The model and the company that makes it |
+| Served by | The providers you can get it from |
+| Features | Reasoning, tools, vision, audio and video |
+| Price / 1M | Dollars per million input and output tokens. **Included** means your subscription covers it |
+| Context | The largest number of tokens in one request |
+| Usage (30d) | Your last 30 days: dollars for an API key, tokens for a subscription or a local model |
+
+Dollars and tokens are never added together. A dash means no source publishes the value.
+
+Click **Model**, **Price / 1M**, **Context** or **Usage (30d)** to sort the list.
+
+## Search and filters
+
+Search by model, maker or provider. The filters are on the right, or behind the **Filters** button on a small screen: how it is paid, what it returns, price, features, context, provider and maker.
+
+Filters add up. Two values of one filter match either value, except **Features**, where a model must have them all. The page address holds your filters, so you can share or bookmark a filtered list.
+
+## From the CLI or an AI client
+
+```bash
+mnfst store list --search "opus 5" --feature tools
+mnfst store show anthropic/claude-opus-5-5
+```
+
+On the [MCP server](/llm-gateway/docs/integrations/mcp), use `manifest_store_list` and `manifest_store_get`.
+
+## Related
+
+- [API key providers](/llm-gateway/docs/providers/api-key-providers)
+- [Subscription-based providers](/llm-gateway/docs/providers/subscription-based-providers)
+- [CLI](/llm-gateway/docs/cli)
