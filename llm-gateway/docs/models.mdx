@@ -3,7 +3,7 @@ title: "Models"
 description: "Browse every model the gateway can serve, compare prices and providers, and see the models you use."
 icon: "boxes"
 keywords:
-  ["models", "model list", "model catalog", "find a model", "model prices", "mnfst store list", "manifest_store_list", "model page", "which keys use a model", "mnfst store keys", "active models", "my connections", "replace API key", "add a provider", "choose models", "activate all", "mnfst provider models", "manifest_provider_models_update"]
+  ["models", "model list", "model catalog", "find a model", "model prices", "mnfst store list", "manifest_store_list", "model page", "which keys use a model", "mnfst store keys", "active models", "my connections", "replace API key", "add a provider", "choose models", "activate all", "mnfst provider models", "manifest_provider_models_update", "limit models", "restrict a key", "allowed models", "mnfst agent models", "manifest_agent_models_update"]
 canonical: "https://manifest.build/llm-gateway/docs/models"
 ---
 
@@ -101,6 +101,23 @@ Nothing changes before you save, and the message that confirms it has an **Undo*
 
 When every model is on, the models the provider adds later turn on by themselves. Otherwise they stay off and carry a **New** badge.
 
+## Limit the models of a key
+
+A key can use every active model until you limit it. In **Keys**, select one or several keys and click **Limit models**, then choose:
+
+- **Every active model**: the key also gets the models you turn on later
+- **Only the models I pick**: the key uses these models and no other
+
+The list starts with the models the key's routing uses, already ticked. Several keys selected together get the same list. A key with a limit shows its number of models next to its name.
+
+A limit covers every way to reach a model: the model named in the request, the default model, fallbacks, custom tiers and Autofix. A request for another model gets [M304](/llm-gateway/docs/errors/M304), and `/v1/models` lists only the models of the key.
+
+A limited key never gets a new model by itself. When you turn a model on, a message says how many limited keys do not have it, and **Add…** gives it to the ones you choose.
+
+If you turn a model off in the account, it stays on the key's list, greyed out, and works again when you turn it back on.
+
+Duplicating a key copies its limit. The Playground belongs to no key: it can use every active model.
+
 ## From the CLI or an AI client
 
 ```bash
@@ -109,9 +126,11 @@ mnfst store show anthropic/claude-opus-5-5
 mnfst store keys anthropic/claude-opus-5-5   # which keys use it, and which can
 mnfst provider models get openai              # the models of a connection
 mnfst provider models set openai --add gpt-5  # or --remove, --models, --all
+mnfst agent models get website-bot            # the limit of a key
+mnfst agent models set website-bot --models gpt-5,gpt-5-mini  # or --add, --remove, --all
 ```
 
-On the [MCP server](/llm-gateway/docs/integrations/mcp), use `manifest_store_list`, `manifest_store_get` and `manifest_store_keys` to browse, and `manifest_provider_models_get` and `manifest_provider_models_update` to choose the models of a connection.
+On the [MCP server](/llm-gateway/docs/integrations/mcp), use `manifest_store_list`, `manifest_store_get` and `manifest_store_keys` to browse, and `manifest_provider_models_get` and `manifest_provider_models_update` to choose the models of a connection. `manifest_agent_models_get` and `manifest_agent_models_update` read and change the limit of keys.
 
 ## Related
 
