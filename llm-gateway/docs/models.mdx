@@ -71,7 +71,7 @@ Click a connection to see only its models. A band above the list then shows its 
 | **Choose models** | Turns its models on and off |
 | **Refresh models** | Reads the provider's list of models again |
 | **Rename** | Changes the connection's name |
-| **Remove** | Removes the connection |
+| **Remove** | Erases its key and keeps its history. See [Remove a connection](#remove-a-connection) |
 | **Details** | Opens its charts, its requests, its models and its keys |
 
 A ⚠ next to a connection means it cannot serve requests: it is disconnected, the provider refused the key, or it has no model. Click it to repair it.
@@ -132,6 +132,12 @@ Each line comes with a suggestion: an active model the key may use that returns 
 Nothing changes until you click **Replace**, and then every line changes at once, or none does. **Undo** puts everything back, unless someone changed the routing of a key in between. A model already in a rule is not added twice. Parameters saved for the old model stay with it, and the new model starts with its own defaults.
 
 The requests that name the old model are sent to the new one, since the name is written in your agent's code. The request log shows both: the model the request asked for, and the one that answered.
+
+## Remove a connection
+
+Click a connection, then **Remove**. A panel says what goes and what stays: the key is erased from Manifest, its requests and their costs stay in your history, and a new connection can take its name. It works the same for every connection: an API key, a subscription, a local model or a custom provider.
+
+If keys still route to the connection, **Remove** gives way to **Fix N issues**, which lists each use with a replacement, as below. Click **Done**, then **Remove**: the connection goes and its uses move in the same step.
 
 ## Turn off a model a key uses
 

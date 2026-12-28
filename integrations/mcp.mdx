@@ -135,7 +135,7 @@ The tool names are grouped below. Each is prefixed with `manifest_`. `read` tool
 | `manifest_provider_connect`           | write  | Connect a provider for the workspace, with all its models or the ones in `models`. |
 | `manifest_provider_models_get`        | read   | List the models of a connection, and which ones the workspace uses.   |
 | `manifest_provider_models_update`     | write  | Choose the models of a connection. Says what replaces a model a route loses. |
-| `manifest_provider_disconnect`        | write  | Remove a provider connection.                                         |
+| `manifest_provider_disconnect`        | write  | Remove a provider connection: its key is erased, its history stays. Says what replaces a model a route loses. |
 | `manifest_provider_refresh`           | write  | Re-run model discovery for a provider or a key.                   |
 | `manifest_provider_custom_add`        | write  | Register a custom provider endpoint.                                  |
 | `manifest_provider_custom_remove`     | write  | Delete a custom provider registration.                                |

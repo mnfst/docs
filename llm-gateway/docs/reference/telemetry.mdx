@@ -32,15 +32,13 @@ When you connect a provider, the gateway stores the API key or the subscription 
 - **The encryption key is not in the database.** On Cloud, we hold it. On a self-hosted install, it is your [`MANIFEST_ENCRYPTION_KEY`](/llm-gateway/docs/reference/environment-variables), or `BETTER_AUTH_SECRET` when you don't set one.
 - **Shared by your workspace.** A connection belongs to the workspace, so deleting a client that used it doesn't delete the credential.
 
-What happens to a credential when you remove it depends on the step you take on the connection's page, under **Manage**:
+Removing a connection deletes its credential right away, whatever the connection is: the last key of a provider or one of several, a subscription, a local model or a custom provider. The connection keeps its name and its usage history, so past requests and their costs stay in your dashboards, and no key can use it again. A new connection can take its name.
 
-| Action | Stored credential |
-|--------|-------------------|
-| **Disconnect**, with another active connection of the same type to that provider | Deleted right away |
-| **Disconnect** your last active connection of that type to the provider | Kept, still encrypted, on an inactive connection. The gateway stops using it |
-| **Delete** an inactive connection | Deleted, along with the connection's usage history |
+An agent cannot bring back a subscription you removed: only you can connect it again.
 
-To remove a credential for good, disconnect it, then delete the inactive connection. If a key may have leaked, revoke it at the provider too.
+Erasing the usage history of a removed connection is a separate step, which cannot be undone. Through the API, send `DELETE /api/v1/providers/connections/<id>/history?confirm=true`.
+
+If a key may have leaked, revoke it at the provider too.
 
 ## Anonymous telemetry
 
