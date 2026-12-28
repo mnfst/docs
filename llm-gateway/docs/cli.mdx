@@ -113,11 +113,13 @@ mnfst provider catalog                                  # what you can connect, 
 mnfst provider connect openai --auth-type api_key --credential-env OPENAI_API_KEY
 mnfst provider list --agent support-bot                 # connections, and which are enabled per key
 mnfst provider refresh openai                           # re-run model discovery
+mnfst provider models get openai                        # its models, and which ones you use
+mnfst provider models set openai --add gpt-5            # or --remove, --models <a,b>, --all
 mnfst provider connect openai --auth-type api_key --credential-env WORK_OPENAI_KEY --connection Work
 mnfst provider custom add --name gateway --endpoint https://llm.internal/v1 --credential-env GW_KEY
 ```
 
-`provider *` acts on the workspace. `agent provider enable|disable` controls which providers a single key can use. When a provider has several connections, `--connection <name>` picks one. It replaces the former `--label` flag (`--key-label` on `agent configure`), which still works and prints a one-line notice. See [Provider connection names](/llm-gateway/docs/connections).
+`provider *` acts on the workspace. `provider connect --models <a,b>` connects a provider with these models only; without it, every model is on. `agent provider enable|disable` controls which providers a single key can use. When a provider has several connections, `--connection <name>` picks one. It replaces the former `--label` flag (`--key-label` on `agent configure`), which still works and prints a one-line notice. See [Provider connection names](/llm-gateway/docs/connections).
 
 ## Set routing
 

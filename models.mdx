@@ -3,7 +3,7 @@ title: "Models"
 description: "Browse every model the gateway can serve, compare prices and providers, and see the models you use."
 icon: "boxes"
 keywords:
-  ["models", "model list", "model catalog", "find a model", "model prices", "mnfst store list", "manifest_store_list", "model page", "which keys use a model", "mnfst store keys", "active models", "my connections", "replace API key", "add a provider"]
+  ["models", "model list", "model catalog", "find a model", "model prices", "mnfst store list", "manifest_store_list", "model page", "which keys use a model", "mnfst store keys", "active models", "my connections", "replace API key", "add a provider", "choose models", "activate all", "mnfst provider models", "manifest_provider_models_update"]
 canonical: "https://manifest.build/llm-gateway/docs/models"
 ---
 
@@ -47,7 +47,7 @@ The button at the top depends on where you stand:
 
 | Button | When | What it does |
 |---|---|---|
-| **Get** | The provider is not connected | Asks for its key or sign-in. With several providers, you choose one |
+| **Get** | The provider is not connected | Asks for its key or sign-in, then turns on this model only. With several providers, you choose one |
 | **Get** | The provider is connected and the model is off | Turns the model on |
 | **Use** | The model is active | Shows the gateway address, your key, the model name to send and code to copy |
 
@@ -68,6 +68,7 @@ Click a connection to see only its models. A band above the list then shows its 
 | **Replace key** | Puts a new API key in place of the old one. The connection keeps its name, its routes and its history |
 | **Sign in again** | Renews a subscription |
 | **Edit** | Changes a custom provider or a local server |
+| **Choose models** | Turns its models on and off |
 | **Refresh models** | Reads the provider's list of models again |
 | **Rename** | Changes the connection's name |
 | **Remove** | Removes the connection |
@@ -81,15 +82,36 @@ Searching for a provider also shows your connections to it.
 
 Click **+ Add**, pick the provider under **Subscriptions**, **Pay per use** or **Local**, then sign in or paste a key. **Add a custom provider** connects any endpoint compatible with OpenAI or Anthropic. Every key can use the new connection.
 
+If the provider refuses the key, nothing is saved: correct the key and connect again.
+
+A provider added this way starts with every model on. A provider connected from the **Get** button of a model starts with that model only. In both cases, the list of its models opens next.
+
+## Choose the models of a connection
+
+Click a connection, then **Choose models**. Tick the models you want, and click **Save**.
+
+- **Search and filters** narrow the list and never untick anything, so you can add models in several passes
+- **Select the N results** ticks everything the filters show
+- **Selected** shows only the ticked models
+- **Activate all** and **Deactivate all** change every model at once
+- **Reset** goes back to your first choice for this connection
+- **Undo** takes back the last action
+
+Nothing changes before you save, and the message that confirms it has an **Undo** button.
+
+When every model is on, the models the provider adds later turn on by themselves. Otherwise they stay off and carry a **New** badge.
+
 ## From the CLI or an AI client
 
 ```bash
 mnfst store list --search "opus 5" --feature tools
 mnfst store show anthropic/claude-opus-5-5
 mnfst store keys anthropic/claude-opus-5-5   # which keys use it, and which can
+mnfst provider models get openai              # the models of a connection
+mnfst provider models set openai --add gpt-5  # or --remove, --models, --all
 ```
 
-On the [MCP server](/llm-gateway/docs/integrations/mcp), use `manifest_store_list`, `manifest_store_get` and `manifest_store_keys`.
+On the [MCP server](/llm-gateway/docs/integrations/mcp), use `manifest_store_list`, `manifest_store_get` and `manifest_store_keys` to browse, and `manifest_provider_models_get` and `manifest_provider_models_update` to choose the models of a connection.
 
 ## Related
 
