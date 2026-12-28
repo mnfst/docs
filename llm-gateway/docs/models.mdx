@@ -42,11 +42,15 @@ When a key routes to the model, turning it off saves nothing yet. The models of 
 
 Click a model to open it next to the list. The arrows at the top of the panel open the same content on a page of its own, `/models/openai/gpt-5`, with an address you can share.
 
-It shows what the model reads and returns, its price, its context and its features, then:
+Its **About** tab shows what the model reads and returns, its price, its context and its features, then:
 
-- **Get it from** lists every provider that serves the model, with its price and how you pay
+- **Get it from** has one line per provider and way to pay, with its price, what it used in the last 30 days, whether it is connected, and the same **Get** button or switch as the list. A connection you removed still shows its usage there
 - **Your last 30 days** shows what each of your connections used
-- **Used by** lists the keys that route to the model, and the ones that call it by name
+
+Once the model is active, two more tabs follow:
+
+- **Usage** lists the keys that route to the model, and the ones that call it by name. It shows only when a key uses the model, with their number
+- **Setup** shows the gateway address, your key, the model name to send and code to copy
 
 Prices come from [models.dev](https://models.dev) and OpenRouter, or from the provider's own list once it is connected. **Not published** means no source gives the value.
 
@@ -54,9 +58,10 @@ The button at the top depends on where you stand:
 
 | Button | When | What it does |
 |---|---|---|
-| **Get** | The provider is not connected | Asks for its key or sign-in, then turns on this model only. With several providers, you choose one |
-| **Get** | The provider is connected and the model is off | Turns the model on |
-| **Use** | The model is active | Shows the gateway address, your key, the model name to send and code to copy |
+| **Get** | No connection serves the model | Asks for the key or sign-in of the model's own maker, or of the cheapest provider, then turns on this model only. To pick another provider, use its line in **Get it from** |
+| **Get** | A connection serves the model and it is off | Turns the model on |
+| **Use** | The model is active and no key uses it | Asks which key, which provider when several serve it, and whether the model is the main model of the key or its last fallback. The message that confirms it has **Undo** |
+| None | A key uses the model | |
 
 ## Search and filters
 
@@ -127,7 +132,7 @@ Duplicating a key copies its limit. The Playground belongs to no key: it can use
 
 ## Replace a model
 
-When a model is replaced or you stop using it, the keys that depend on it must move. On the model's page, open **Used by**, then **Replace in these keys…**. The panel lists every key that uses the model, and how:
+When a model is replaced or you stop using it, the keys that depend on it must move. On the model's page, open **Usage**, then **Replace in these keys…**. The panel lists every key that uses the model, and how:
 
 - the default model of its routing, or one of its fallbacks
 - a custom tier, or a task type
