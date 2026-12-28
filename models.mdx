@@ -7,29 +7,36 @@ keywords:
 canonical: "https://manifest.build/llm-gateway/docs/models"
 ---
 
-The **Models** page lists every model the gateway can serve. A model has one line, even when several providers serve it.
+The **Models** page lists every model the gateway can serve. A model has one line per provider that serves it, and one per way to pay that provider.
 
 ## The two tabs
 
-- **Active** shows the models you use through your connections
-- **All** shows every model, connected or not
+- **Active** shows the lines you use through your connections
+- **All** shows every line, connected or not
 
-The page opens on **Active** once you use a model, and on **All** before that. The number next to each tab counts the models that match your search and filters.
+The page opens on **Active** once you use a model, and on **All** before that. The number next to each tab counts the lines that match your search and filters.
 
 ## What a line shows
 
 | Column | Meaning |
 |---|---|
-| Model | The model and the company that makes it |
-| Served by | The providers you can get it from |
+| Model | The model, with the logo of the company that makes it |
+| Provider | The provider of this line |
+| Paid by | **Pay per use**, **Subscription** or **Local** |
+| Price / 1M | Dollars per million input and output tokens. **Included** means a subscription covers it |
+| Context | The largest number of tokens in one request, with this provider |
 | Features | Reasoning, tools, vision, audio and video |
-| Price / 1M | Dollars per million input and output tokens. **Included** means your subscription covers it |
-| Context | The largest number of tokens in one request |
-| Usage (30d) | Your last 30 days: dollars for an API key, tokens for a subscription or a local model |
+| Active | **Get** when no connection serves the line, a switch once one does |
 
-Dollars and tokens are never added together. A dash means no source publishes the value.
+A dash means no source publishes the value.
 
-Click **Model**, **Price / 1M**, **Context** or **Usage (30d)** to sort the list.
+Click a heading to sort by it (**Model**, **Price / 1M** and **Context**), move it left or right, or hide it. The **+** at the end of the headings brings a hidden column back. The columns are the same for everyone in your workspace. `mnfst view hide models features` does the same from the [CLI](/llm-gateway/docs/cli).
+
+## Turn a model on or off
+
+The switch turns the model on or off for this provider, on every connection you have with it. A message offers **Undo**.
+
+When a key routes to the model, turning it off saves nothing yet. The models of that connection open with the model unticked, and **Fix 1 issue** asks what takes its place in each route.
 
 ## The page of a model
 
