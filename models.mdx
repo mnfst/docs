@@ -110,7 +110,7 @@ A key can use every active model until you limit it. In **Keys**, select one or 
 
 The list starts with the models the key's routing uses, already ticked. Several keys selected together get the same list. A key with a limit shows its number of models next to its name.
 
-A limit covers every way to reach a model: the model named in the request, the default model, fallbacks, custom tiers and Autofix. A request for another model gets [M304](/llm-gateway/docs/errors/M304), and `/v1/models` lists only the models of the key.
+A limit covers every way to reach a model: the model named in the request, the default model, fallbacks, custom tiers, Autofix, and the other models a request can name for the provider to run, such as OpenRouter's `models` list or the model of a tool. A request for another model gets [M304](/llm-gateway/docs/errors/M304), and `/v1/models` lists only the models of the key.
 
 A limited key never gets a new model by itself. When you turn a model on, a message says how many limited keys do not have it, and **Add…** gives it to the ones you choose.
 
