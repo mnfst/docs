@@ -5,14 +5,14 @@ description: "M001 is returned when a request has no Authorization header. Send 
 icon: "key-round"
 keywords:
   ["M001", "Manifest M001", "Authorization header missing", "Bearer token", "401 Unauthorized", "OpenAI compatible 401", "Manifest auth error", "chat completions authorization"]
-canonical: "https://manifest.build/llm-gateway/docs/errors/M001"
+canonical: "https://manifest.build/docs/errors/M001"
 ---
 
 ## What you saw
 
 ```text
 [🦚 Manifest M001] Missing the Authorization header. Set it to "Bearer mnfst_<your-key>".
-See https://manifest.build/llm-gateway/docs/errors/M001
+See https://manifest.build/docs/errors/M001
 ```
 
 ## Why it happened
@@ -27,8 +27,8 @@ Your client called `/v1/chat/completions` without an `Authorization` header. The
 
 ## Related
 
-- [M002: Empty Bearer token](/llm-gateway/docs/errors/M002)
-- [M003: Invalid key format](/llm-gateway/docs/errors/M003)
-- [M004: Key expired](/llm-gateway/docs/errors/M004)
-- [M005: Key not recognized](/llm-gateway/docs/errors/M005)
-- [All error codes](/llm-gateway/docs/errors)
+- [M002: Empty Bearer token](/errors/M002)
+- [M003: Invalid key format](/errors/M003)
+- [M004: Key expired](/errors/M004)
+- [M005: Key not recognized](/errors/M005)
+- [All error codes](/errors)

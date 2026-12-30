@@ -4,7 +4,7 @@ description: "Set a cost or token limit on a tag value, such as $20 per month fo
 icon: "wallet"
 keywords:
   ["budget per tag", "budget per project", "budget per client", "LLM spend limit", "cost limit", "token limit", "tag limit", "M200", "spend alerts", "chargeback"]
-canonical: "https://manifest.build/llm-gateway/docs/tag-limits"
+canonical: "https://manifest.build/docs/tag-limits"
 ---
 
 A limit watches one metric over one period, and emails you, blocks requests, or both, once its threshold is reached. It targets either a key or a tag value.
@@ -44,7 +44,7 @@ A key's limits stay on its **Limits** tab. That tab also lists, read-only under 
 
 ## Which limits a request meets
 
-Before it calls a provider, the gateway checks the block limits of the key that sent the request, and the block limits of each tag that key carries. The key alone decides which tags, and so which tag budgets, its requests count against: a request cannot add or change a tag. The first limit found over its threshold blocks the request with [M200](/llm-gateway/docs/errors/M200). Nothing is sent to a provider and nothing is spent.
+Before it calls a provider, the gateway checks the block limits of the key that sent the request, and the block limits of each tag that key carries. The key alone decides which tags, and so which tag budgets, its requests count against: a request cannot add or change a tag. The first limit found over its threshold blocks the request with [M200](/errors/M200). Nothing is sent to a provider and nothing is spent.
 
 The message names the limit and its target:
 
@@ -73,7 +73,7 @@ Alerts are checked hourly, at the top of the hour. For an hourly limit, that che
 | A limit passes its threshold | `Warning: project: weflayr exceeded cost threshold` |
 | A block limit stops requests | `Blocked: project: weflayr reached cost limit` |
 
-The email says "The tag project: weflayr" for a tag limit, or "Your key support-bot" for a key limit, and links to the tag page or to the key. Email delivery is set up as described in [Spend alerts](/llm-gateway/docs/observability#email-delivery).
+The email says "The tag project: weflayr" for a tag limit, or "Your key support-bot" for a key limit, and links to the tag page or to the key. Email delivery is set up as described in [Spend alerts](/observability#email-delivery).
 
 ## From the API
 
@@ -81,7 +81,7 @@ The email says "The tag project: weflayr" for a tag limit, or "Your key support-
 
 ## Related
 
-- [Tags](/llm-gateway/docs/tags)
-- [Hard limits](/llm-gateway/docs/llm-gateway#hard-limits)
-- [Spend alerts](/llm-gateway/docs/observability#spend-alerts)
-- [M200: Usage limit exceeded](/llm-gateway/docs/errors/M200)
+- [Tags](/tags)
+- [Hard limits](/llm-gateway#hard-limits)
+- [Spend alerts](/observability#spend-alerts)
+- [M200: Usage limit exceeded](/errors/M200)

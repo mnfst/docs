@@ -5,7 +5,7 @@ description: "Connect any OpenAI- or Anthropic-compatible endpoint, including vL
 icon: "plug"
 keywords:
   ["vLLM", "TGI", "text-generation-inference", "LocalAI", "Xinference", "OpenLLM", "OpenAI-compatible", "Anthropic-compatible", "custom provider"]
-canonical: "https://manifest.build/llm-gateway/docs/providers/custom-providers"
+canonical: "https://manifest.build/docs/providers/custom-providers"
 ---
 
 If your endpoint speaks OpenAI or Anthropic, the gateway can route to it. Useful for self-hosted inference servers (vLLM, TGI, LocalAI), internal endpoints behind your VPN, or providers that aren't on the built-in list yet.
@@ -53,7 +53,7 @@ The gateway discovers models by hitting `GET <base_url>/v1/models` and reading t
 
 ## Security
 
-User-supplied URLs are revalidated on every request to defend against SSRF. On LLM Gateway Cloud, the gateway blocks resolution to private IP ranges (`10.x`, `192.168.x`, `127.x`, link-local): a custom provider must use a public `https://` URL. Self-hosted deployments accept private addresses and plain `http://`, so they can reach a server inside your own network.
+User-supplied URLs are revalidated on every request to defend against SSRF. On Manifest Cloud, the gateway blocks resolution to private IP ranges (`10.x`, `192.168.x`, `127.x`, link-local): a custom provider must use a public `https://` URL. Self-hosted deployments accept private addresses and plain `http://`, so they can reach a server inside your own network.
 
 <Warning>
   Custom providers run with your gateway instance's network access. If you
@@ -63,4 +63,4 @@ User-supplied URLs are revalidated on every request to defend against SSRF. On L
 
 ## Cost tracking
 
-The gateway can't infer pricing for unknown models. Custom-provider requests show up in the dashboard with `cost = 0` and `model = <your-id>`. Token counts and latency are still recorded, so [hard limits](/llm-gateway/docs/llm-gateway#hard-limits) on token volume still work.
+The gateway can't infer pricing for unknown models. Custom-provider requests show up in the dashboard with `cost = 0` and `model = <your-id>`. Token counts and latency are still recorded, so [hard limits](/llm-gateway#hard-limits) on token volume still work.

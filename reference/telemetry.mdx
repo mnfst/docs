@@ -1,20 +1,20 @@
 ---
 title: "Data and telemetry"
 sidebarTitle: "Data & telemetry"
-description: "Data saved for the dashboard, how provider keys are stored, and anonymous telemetry reported by self-hosted LLM Gateway instances."
+description: "Data saved for the dashboard, how provider keys are stored, and anonymous telemetry reported by self-hosted Manifest instances."
 icon: "shield"
 keywords:
   ["data privacy", "API key encryption", "encryption at rest", "delete provider key", "prompt storage", "message recording", "anonymous telemetry", "MANIFEST_TELEMETRY_DISABLED", "TELEMETRY_ENDPOINT", "install_id", "opt out", "self-hosted telemetry"]
-canonical: "https://manifest.build/llm-gateway/docs/reference/telemetry"
+canonical: "https://manifest.build/docs/reference/telemetry"
 ---
 
 Two separate things happen to data as requests flow through the gateway: what your own instance records for the dashboard, and what a self-hosted install reports back to the project. This page covers both, and how the gateway stores your provider keys.
 
 ## What the gateway stores
 
-The gateway always keeps metadata about each request: model, provider, tier, token counts, cost, latency, and an error message. Error text is scrubbed for secrets before it lands, and the request headers the gateway stores drop credentials and IP addresses. The usage and cost views in the dashboard are built from that metadata alone. See [Observability](/llm-gateway/docs/observability) for what the record looks like in practice.
+The gateway always keeps metadata about each request: model, provider, tier, token counts, cost, latency, and an error message. Error text is scrubbed for secrets before it lands, and the request headers the gateway stores drop credentials and IP addresses. The usage and cost views in the dashboard are built from that metadata alone. See [Observability](/observability) for what the record looks like in practice.
 
-Message bodies are separate, and optional. With [request logs](/llm-gateway/docs/request-logs) on for a key, the gateway also stores the request and response bodies of each provider attempt so you can read them back in the dashboard. New keys have it enabled; to make sure a key records its logs, check its **Settings → Logs**.
+Message bodies are separate, and optional. With [request logs](/request-logs) on for a key, the gateway also stores the request and response bodies of each provider attempt so you can read them back in the dashboard. New keys have it enabled; to make sure a key records its logs, check its **Settings → Logs**.
 
 A stored body is exactly what went over the wire: every message, system instruction, tool definition and inline image, at full length. The gateway doesn't redact or truncate it, and there is no size limit. Stored bodies are held outside the database, in the object storage your instance is configured for, and deleted on a retention schedule. With logs off for a key, that key's prompts and completions stay between you and the provider.
 
@@ -29,7 +29,7 @@ A stored body is exactly what went over the wire: every message, system instruct
 When you connect a provider, the gateway stores the API key or the subscription token in its database, because it needs it to call the provider for you. This applies to Cloud and to self-hosted installs.
 
 - **Encrypted at rest.** The credential is encrypted with AES-256-GCM before it is written, and the full value is never stored in plain text. Only the first eight characters are kept readable, so you can recognize a key in the dashboard. The credential is decrypted only when the gateway uses it, for example to route a request, list models, or refresh a token.
-- **The encryption key is not in the database.** On Cloud, we hold it. On a self-hosted install, it is your [`MANIFEST_ENCRYPTION_KEY`](/llm-gateway/docs/reference/environment-variables), or `BETTER_AUTH_SECRET` when you don't set one.
+- **The encryption key is not in the database.** On Cloud, we hold it. On a self-hosted install, it is your [`MANIFEST_ENCRYPTION_KEY`](/reference/environment-variables), or `BETTER_AUTH_SECRET` when you don't set one.
 - **Shared by your workspace.** A connection belongs to the workspace, so deleting a client that used it doesn't delete the credential.
 
 What happens to a credential when you remove it depends on the step you take on the connection's page, under **Manage**:
@@ -47,7 +47,7 @@ To remove a credential for good, disconnect it, then delete the inactive connect
 Once a day, each self-hosted install sends us a small anonymous report. That's how we know whether anyone's actually using the thing, and which providers are popular enough to deserve more work. It's aggregates, never content: no prompts, no messages, no keys, nothing tied to a user.
 
 <Note>
-  This section applies to self-hosted installs only. LLM Gateway Cloud has no
+  This section applies to self-hosted installs only. Manifest Cloud has no
   separate telemetry report — your usage is already in your own dashboard.
 </Note>
 
@@ -118,7 +118,7 @@ If you want no report at all, the flag has to be set before the install starts: 
 - **Quick installer**: it creates `.env` and starts the stack in one go, so pass the flag on the command line. The installer writes it into `~/manifest/.env`, so later restarts keep it.
 
   ```bash
-  MANIFEST_TELEMETRY_DISABLED=1 bash <(curl -sSL https://raw.githubusercontent.com/mnfst/llm-gateway/main/docker/install.sh)
+  MANIFEST_TELEMETRY_DISABLED=1 bash <(curl -sSL https://raw.githubusercontent.com/mnfst/manifest/main/docker/install.sh)
   ```
 
 - **Docker Compose by hand**: uncomment the line in `.env` before the first `docker compose up -d`.
@@ -140,6 +140,6 @@ Your collector receives the same payload documented above, and nothing is sent t
 
 ## Related
 
-- [Observability](/llm-gateway/docs/observability) — what the recorded metadata gets you
-- [Environment variables](/llm-gateway/docs/reference/environment-variables) — `MANIFEST_TELEMETRY_DISABLED` and `TELEMETRY_ENDPOINT` in context
-- [Self-hosting with Docker](/llm-gateway/docs/self-hosted) — where to put these variables
+- [Observability](/observability) — what the recorded metadata gets you
+- [Environment variables](/reference/environment-variables) — `MANIFEST_TELEMETRY_DISABLED` and `TELEMETRY_ENDPOINT` in context
+- [Self-hosting with Docker](/self-hosted) — where to put these variables

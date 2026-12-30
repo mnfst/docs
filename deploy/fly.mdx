@@ -1,7 +1,7 @@
 ---
-title: "Deploy the LLM Gateway on Fly.io"
+title: "Deploy Manifest on Fly.io"
 sidebarTitle: "Fly.io"
-description: "Deploy the Manifest LLM Gateway from the public Docker image with Fly Postgres, generated secrets, and HTTPS."
+description: "Deploy Manifest from the public Docker image with Fly Postgres, generated secrets, and HTTPS."
 icon: "/icons/deploy/fly.svg"
 keywords:
   [
@@ -11,7 +11,7 @@ keywords:
     "PostgreSQL",
     "Docker",
   ]
-canonical: "https://manifest.build/llm-gateway/docs/deploy/fly"
+canonical: "https://manifest.build/docs/deploy/fly"
 ---
 
 <Card
@@ -73,7 +73,7 @@ fly logs --app <your-fly-app>
 - The template keeps one Machine running so the gateway is always available for agents.
 - For production, choose a larger Postgres configuration or Fly Managed Postgres instead of the small script default.
 - Add a custom domain before configuring OAuth callback URLs.
-- The deploy script creates a private Tigris bucket, stores its credentials as Fly secrets, and sets `REQUEST_RECORDING_STORAGE=s3` with the Tigris endpoint. [Request logs](/llm-gateway/docs/request-logs) persist across deploys and across scaled Machines. Nothing to attach manually.
+- The deploy script creates a private Tigris bucket, stores its credentials as Fly secrets, and sets `REQUEST_RECORDING_STORAGE=s3` with the Tigris endpoint. [Request logs](/request-logs) persist across deploys and across scaled Machines. Nothing to attach manually.
 - Set `MANIFEST_TELEMETRY_DISABLED=1` as a Fly secret if you want to disable anonymous self-hosted telemetry.
 - Destroy both the app and database when testing is done.
 

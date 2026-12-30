@@ -19,7 +19,7 @@
       "lastAuditedAt": "2026-08-19"
     },
     {
-      "topic": "llm gateway (routing, tiers, fallbacks)",
+      "topic": "routing and fallbacks (routing, tiers, fallbacks)",
       "pages": [
         "llm-gateway.mdx"
       ],

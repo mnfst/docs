@@ -5,14 +5,14 @@ description: "M005 is returned when no key matches a correctly shaped mnfst_ sec
 icon: "key-round"
 keywords:
   ["M005", "Manifest M005", "invalid API key", "rotated key", "deleted agent", "deleted key", "401 Unauthorized", "key not found", "Manifest auth error"]
-canonical: "https://manifest.build/llm-gateway/docs/errors/M005"
+canonical: "https://manifest.build/docs/errors/M005"
 ---
 
 ## What you saw
 
 ```text
 [🦚 Manifest M005] I don't recognize this key. It might have been rotated or deleted. Grab the current one from the dashboard.
-See https://manifest.build/llm-gateway/docs/errors/M005
+See https://manifest.build/docs/errors/M005
 ```
 
 ## Why it happened
@@ -27,8 +27,8 @@ The token shape is right (`mnfst_...`) but no matching key exists. Usually that 
 
 ## Related
 
-- [M003: Invalid key format](/llm-gateway/docs/errors/M003)
-- [M004: Key expired](/llm-gateway/docs/errors/M004)
-- [M001: Missing Authorization header](/llm-gateway/docs/errors/M001)
-- [Self-hosted setup](/llm-gateway/docs/self-hosted)
-- [All error codes](/llm-gateway/docs/errors)
+- [M003: Invalid key format](/errors/M003)
+- [M004: Key expired](/errors/M004)
+- [M001: Missing Authorization header](/errors/M001)
+- [Self-hosted setup](/self-hosted)
+- [All error codes](/errors)

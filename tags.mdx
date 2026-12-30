@@ -4,7 +4,7 @@ description: "Tag keys with name: value pairs such as project: weflayr, then gro
 icon: "tag"
 keywords:
   ["tags", "LLM cost per project", "cost per client", "cost per team", "cost per user", "tag LLM requests", "no tag", "tag page", "budget per tag", "platform filter", "chargeback"]
-canonical: "https://manifest.build/llm-gateway/docs/tags"
+canonical: "https://manifest.build/docs/tags"
 ---
 
 A tag is a `name: value` pair, such as `project: weflayr`. You put tags on a key, and every request of that key carries them. The dashboard then groups and filters your spend by any tag name, gives each tag value its own page, and lets you set a limit on a tag value.
@@ -47,7 +47,7 @@ mnfst agent update website-bot --tag client=acme --unset-tag team
 mnfst tags list
 ```
 
-The MCP tools `manifest_agent_create` and `manifest_agent_update` take the same tags as an object, and `manifest_tag_list` lists them. On `manifest_agent_update`, `set_tags` adds or changes tags and `unset_tags` removes them by name, leaving the other tags as they are; `tags` replaces them all. See [CLI](/llm-gateway/docs/cli#tags) and [MCP server](/llm-gateway/docs/integrations/mcp#keys).
+The MCP tools `manifest_agent_create` and `manifest_agent_update` take the same tags as an object, and `manifest_tag_list` lists them. On `manifest_agent_update`, `set_tags` adds or changes tags and `unset_tags` removes them by name, leaving the other tags as they are; `tags` replaces them all. See [CLI](/cli#tags) and [MCP server](/integrations/mcp#keys).
 
 A change applies from the next request, on every server. Past requests keep the tags they carried: changing or removing a tag never rewrites them.
 
@@ -88,7 +88,7 @@ Click a column heading to open its menu: **Move left**, **Move right** and **Hid
 
 Each tag column and the **Platform** column have their own filter above the list. These filters combine like the **Tags** filter: several values of one name match any of them, and different names must all match. On the **Requests** page, the **Tags** filter lists only the tag names whose column is hidden. On the **Keys** list, a key that a filter hides leaves the selection, so **Add tag** and **Remove tag** act only on the keys you see.
 
-The arrangement is saved for the whole workspace, one per list. The table scrolls sideways when the columns do not fit. The [CLI](/llm-gateway/docs/cli#columns-and-layout) and the [MCP server](/llm-gateway/docs/integrations/mcp#columns-and-layout) can also hide, show and move a column, rename a heading or reset a list. Renaming a heading never renames the tag.
+The arrangement is saved for the whole workspace, one per list. The table scrolls sideways when the columns do not fit. The [CLI](/cli#columns-and-layout) and the [MCP server](/integrations/mcp#columns-and-layout) can also hide, show and move a column, rename a heading or reset a list. Renaming a heading never renames the tag.
 
 The **Requests** tab of a key keeps its fixed columns.
 
@@ -102,17 +102,17 @@ The page shows the spend, requests and tokens of the tag over the selected range
 
 A limit can target a tag value instead of a key. It counts every request that carried that tag, from any key.
 
-**Example.** The project Weflayr has a \$20 monthly budget, and three keys carry `project: weflayr`. On `/tags/project/weflayr`, click **Create rule**, choose cost, \$20, per month, and turn blocking on. Requests from the three keys now count toward the same \$20. Once the project reaches \$20, the next request of a key tagged `project: weflayr` is blocked with [M200](/llm-gateway/docs/errors/M200):
+**Example.** The project Weflayr has a \$20 monthly budget, and three keys carry `project: weflayr`. On `/tags/project/weflayr`, click **Create rule**, choose cost, \$20, per month, and turn blocking on. Requests from the three keys now count toward the same \$20. Once the project reaches \$20, the next request of a key tagged `project: weflayr` is blocked with [M200](/errors/M200):
 
 ```text
 [🦚 Manifest M200] Limit reached: $20.00 per month for project: weflayr. $20.07 used. Adjust it here: https://app.manifest.build/tags/project/weflayr
 ```
 
-A limit on a key keeps counting every request of that key, whatever its tags. Both kinds are checked on every request. See [Budgets per tag](/llm-gateway/docs/tag-limits).
+A limit on a key keeps counting every request of that key, whatever its tags. Both kinds are checked on every request. See [Budgets per tag](/tag-limits).
 
 ## From the API
 
-These analytics endpoints take the same filters as the dashboard: `/api/v1/overview`, `/api/v1/overview/details`, `/api/v1/overview/model-usage`, `/api/v1/overview/per-agent-*`, `/api/v1/overview/per-provider-*`, `/api/v1/overview/agents/usage`, `/api/v1/overview/providers/usage`, `/api/v1/overview/autofix-*` and `/api/v1/messages`. Add `tag.<name>=<value>` to the query string once per value, and `platform=<id>` once per platform. `group_by=tag.<name>` or `group_by=platform` groups `/api/v1/overview/per-agent-*` and `/api/v1/overview/agents/usage`. Grouped by a tag, they return the 20 largest values, `__none__` for the requests with no value, and `__other__` for the sum of the rest. These calls use the account token of the [CLI](/llm-gateway/docs/cli#sign-in) (`MANIFEST_API_KEY`), sent as `X-API-Key`, not a key's secret.
+These analytics endpoints take the same filters as the dashboard: `/api/v1/overview`, `/api/v1/overview/details`, `/api/v1/overview/model-usage`, `/api/v1/overview/per-agent-*`, `/api/v1/overview/per-provider-*`, `/api/v1/overview/agents/usage`, `/api/v1/overview/providers/usage`, `/api/v1/overview/autofix-*` and `/api/v1/messages`. Add `tag.<name>=<value>` to the query string once per value, and `platform=<id>` once per platform. `group_by=tag.<name>` or `group_by=platform` groups `/api/v1/overview/per-agent-*` and `/api/v1/overview/agents/usage`. Grouped by a tag, they return the 20 largest values, `__none__` for the requests with no value, and `__other__` for the sum of the rest. These calls use the account token of the [CLI](/cli#sign-in) (`MANIFEST_API_KEY`), sent as `X-API-Key`, not a key's secret.
 
 ```bash
 curl "https://app.manifest.build/api/v1/overview?range=7d&tag.project=weflayr&tag.project=website" \
@@ -147,6 +147,6 @@ The REST API keeps the word `agent` for a key.
 
 ## Related
 
-- [Budgets per tag](/llm-gateway/docs/tag-limits)
-- [Observability](/llm-gateway/docs/observability)
-- [Glossary](/llm-gateway/docs/reference/glossary)
+- [Budgets per tag](/tag-limits)
+- [Observability](/observability)
+- [Glossary](/reference/glossary)

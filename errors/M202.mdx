@@ -5,14 +5,14 @@ description: "M202 is returned when one IP exceeds 500 requests per minute acros
 icon: "timer"
 keywords:
   ["M202", "Manifest M202", "per-IP rate limit", "shared IP", "429 Too Many Requests", "Manifest limits", "abuse protection"]
-canonical: "https://manifest.build/llm-gateway/docs/errors/M202"
+canonical: "https://manifest.build/docs/errors/M202"
 ---
 
 ## What you saw
 
 ```text
 [🦚 Manifest M202] Too many requests from this IP — wait a few seconds and retry.
-See https://manifest.build/llm-gateway/docs/errors/M202
+See https://manifest.build/docs/errors/M202
 ```
 
 ## Why it happened
@@ -23,12 +23,12 @@ There's a separate per-IP cap (500 requests per minute) sitting on top of the pe
 
 1. Back off and retry. The window resets after a minute.
 2. Running many agents from one machine in dev? Stagger their startup so they don't all hammer the proxy at once.
-3. On Cloud, the 500 requests/minute per-IP cap is fixed. Stagger workers as in step 2. Self-hosted, raise it with `MANIFEST_IP_RATE_MAX_REQUESTS` in your `.env` and restart. See [Environment variables](/llm-gateway/docs/reference/environment-variables#llm-proxy).
+3. On Cloud, the 500 requests/minute per-IP cap is fixed. Stagger workers as in step 2. Self-hosted, raise it with `MANIFEST_IP_RATE_MAX_REQUESTS` in your `.env` and restart. See [Environment variables](/reference/environment-variables#llm-proxy).
 
 ## Related
 
-- [M201: Per-user rate limit](/llm-gateway/docs/errors/M201)
-- [M203: Concurrency limit](/llm-gateway/docs/errors/M203)
-- [M200: Usage limit exceeded](/llm-gateway/docs/errors/M200)
-- [Self-hosted setup](/llm-gateway/docs/self-hosted)
-- [All error codes](/llm-gateway/docs/errors)
+- [M201: Per-user rate limit](/errors/M201)
+- [M203: Concurrency limit](/errors/M203)
+- [M200: Usage limit exceeded](/errors/M200)
+- [Self-hosted setup](/self-hosted)
+- [All error codes](/errors)
