@@ -147,6 +147,8 @@
             "group": "Features",
             "boost": 2,
             "pages": [
+              "models",
+              "find-a-model",
               "llm-gateway",
               "tags",
               "tag-limits",

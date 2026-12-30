@@ -36,8 +36,8 @@ This is why the request count and the provider call count don't match, and why c
   <Card title="Requests" icon="list">
     The full log, newest first, with [one column per tag](/llm-gateway/docs/tags#a-column-per-tag). Filter it, then open any row for the request body, every provider attempt, and the routing decision.
   </Card>
-  <Card title="Providers" icon="layers">
-    Per-provider usage, spend, and error rates. Useful for spotting one provider degrading.
+  <Card title="Models" icon="layers">
+    The models you use and what each of your [connections](/llm-gateway/docs/models#your-connections) used over 30 days. The **Details** page of a connection has its charts and its success rate.
   </Card>
   <Card title="Limits" icon="shield-alert">
     Threshold rules per key or per tag value, plus email provider setup.
@@ -84,6 +84,16 @@ That's all metadata. To read the messages themselves, turn on [request logs](/ll
   nothing was billed. Custom providers do the same, because the gateway can't
   infer pricing for a model it doesn't know.
 </Tip>
+
+### Removed connections
+
+When you [remove a connection](/llm-gateway/docs/models#remove-a-connection), its requests stay in your history. On the **Overview**, the **Provider connections** block hides the removed connections that served requests in the period behind one line, such as **1 removed connection · 120 attempts · $12.40 · Show**. Click **Show** to list them, greyed, with the day each was removed. Click one to open its requests. A removed connection that served nothing in the period is not listed.
+
+The figures and charts of the **Overview** always count these requests, shown or not. A connection added later under the same name starts with no history: requests are counted by connection, not by name.
+
+In **Requests**, the connection filter keeps every removed connection that still has requests, marked **removed**.
+
+To delete what a removed connection served, click **Erase history** on its line, then confirm. Its requests, their tokens and their costs leave **Requests**, the **Overview** and every other figure. This cannot be undone.
 
 ## Spend alerts
 

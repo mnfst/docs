@@ -1,0 +1,49 @@
+---
+title: "Find a model"
+description: "Browse the models Manifest can serve without an account, then open one in your dashboard."
+icon: "search"
+keywords:
+  ["find a model", "model store", "public model list", "get a model", "browse models", "model catalogue", "store api", "public store api", "/get/model"]
+canonical: "https://manifest.build/llm-gateway/docs/find-a-model"
+---
+
+You can look at every model Manifest can serve before you have an account. A model has one line, even when several providers serve it.
+
+## On the site
+
+`manifest.build/store/models/` lists every model, with a search box and filters by maker and by way to pay. Each model has a page of its own with what it reads and returns, its context, its features and every provider that serves it, with its price.
+
+A price shows **Not published** when no source gives it. A subscription offer shows **Included in the plan**.
+
+## Get a model
+
+The **Get** button of a model page opens the same model in your dashboard:
+
+- **Manifest Cloud**: the button opens `app.manifest.build/get/model/<maker>/<model>`. Without an account, you sign up or sign in first. Once you reach the dashboard, the page of the model opens, even after the welcome steps
+- **Self-hosted**: install Manifest, then open `http://localhost:2099/get/model/<maker>/<model>`. Use your own address if the install runs elsewhere
+
+The page of the model then asks for the provider's key or sign-in and turns on this model only. See [Models](/llm-gateway/docs/models#the-page-of-a-model).
+
+The address is kept for a day in the browser that opened it.
+
+## From the API
+
+The same list is public:
+
+```bash
+curl https://app.manifest.build/api/v1/public/store/models
+curl https://app.manifest.build/api/v1/public/store/models/anthropic/claude-opus-4-6
+```
+
+It needs no key and carries nothing about an account: no connection, no key, no usage. An answer is the same for every caller and can be cached for 5 minutes.
+
+The list takes the filters of `GET /api/v1/models` that are not about an account: `search`, `maker`, `provider`, `auth_type`, `feature`, `output`, `min_context` and `max_input_price`. `active` and `connection` answer 400 here.
+
+```bash
+curl "https://app.manifest.build/api/v1/public/store/models?maker=anthropic&feature=tools"
+```
+
+## Related
+
+- [Models](/llm-gateway/docs/models): the list of your account, with the models you use
+- [Connections](/llm-gateway/docs/connections): add a provider from the CLI or an AI client

@@ -53,7 +53,7 @@ You hit a usage cap, a rate limit, or your Cloud workspace has no subscription. 
 | [M203: Concurrency limit exceeded](/llm-gateway/docs/errors/M203) | More than 10 in-flight requests at once |
 | [M204: Subscription required](/llm-gateway/docs/errors/M204) | Cloud workspace without a Pro subscription |
 
-## Request validation and model selection (M300–M303)
+## Request validation and model selection (M300–M304)
 
 M300 means the request body is malformed and surfaces as HTTP 400. M302 and M303 mean the gateway can't reach the model the request asked for. M302 comes back as an HTTP 200 assistant message for every client. M303 surfaces as HTTP 400 to non-chat clients.
 
@@ -62,6 +62,7 @@ M300 means the request body is malformed and surfaces as HTTP 400. M302 and M303
 | [M300: Missing messages array](/llm-gateway/docs/errors/M300) | Body has no `messages` array, or it's empty |
 | [M302: Model not available](/llm-gateway/docs/errors/M302) | Explicit model ID is not available for this key |
 | [M303: Local provider unavailable on LLM Gateway Cloud](/llm-gateway/docs/errors/M303) | Routed to Ollama, LM Studio, or llama.cpp on Cloud |
+| [M304: Model turned off](/llm-gateway/docs/errors/M304) | The model is off for this key or in the account |
 
 <Note>
   M301 is missing from that list on purpose. It capped requests at 1000

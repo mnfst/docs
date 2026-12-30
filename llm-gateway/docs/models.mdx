@@ -1,0 +1,183 @@
+---
+title: "Models"
+description: "Browse every model the gateway can serve, compare prices and providers, and see the models you use."
+icon: "boxes"
+keywords:
+  ["models", "model list", "model catalog", "find a model", "model prices", "mnfst store list", "manifest_store_list", "model page", "which keys use a model", "mnfst store keys", "active models", "my connections", "replace API key", "add a provider", "choose models", "activate all", "mnfst provider models", "manifest_provider_models_update", "limit models", "restrict a key", "allowed models", "mnfst agent models", "manifest_agent_models_update"]
+canonical: "https://manifest.build/llm-gateway/docs/models"
+---
+
+The **Models** page lists every model the gateway can serve. A model has one line per provider that serves it, and one per way to pay that provider.
+
+## The two tabs
+
+- **Active** shows the lines you use through your connections
+- **All** shows every line, connected or not
+
+The page opens on **Active** once you use a model, and on **All** before that. The number next to each tab counts the lines that match your search and filters.
+
+## What a line shows
+
+| Column | Meaning |
+|---|---|
+| Model | The model, with the logo of the company that makes it |
+| Provider | The provider of this line |
+| Paid by | **Pay per use**, **Subscription** or **Local** |
+| Price / 1M | Dollars per million input and output tokens. **Included** means a subscription covers it |
+| Usage (30d) | What your account spent on this line over the last 30 days: dollars for pay per use, tokens for a subscription or a local model |
+| Context | The largest number of tokens in one request, with this provider |
+| Features | An icon each for reasoning, tools, vision, audio and video. Hover one to read its name |
+| Active | **Get** when no connection serves the line, a switch once one does |
+
+A dash means no source publishes the value.
+
+Click a heading to sort by it, up or down (**Model**, **Price / 1M**, **Usage (30d)** and **Context**), move it left or right, or hide it. A line with nothing to compare comes last. By usage, dollars come before tokens, since the two never add up. The **+** at the end of the headings brings a hidden column back. The columns are the same for everyone in your workspace. `mnfst view hide models features` does the same from the [CLI](/llm-gateway/docs/cli).
+
+## Turn a model on or off
+
+The switch turns the model on or off for this provider, on every connection you have with it. A message offers **Undo**.
+
+When a key routes to the model, turning it off saves nothing yet. The models of that connection open with the model unticked, and **Fix 1 issue** asks what takes its place in each route.
+
+## The page of a model
+
+Click a line to open the model from the provider of that line, next to the list. The arrows at the top of the panel open the same content on a page of its own, with an address you can share.
+
+The panel opens with a card: the logo of the model, its name, what it reads and returns, and the button. Under the card, its price and context with this provider, what it returns and its features stand side by side. Then:
+
+- **Provider** has the line of this provider: how it is paid, whether it is connected, and the same **Get** button or switch as the list. Once the provider is connected, the **Name to send** follows: what an agent that asks for this model by name writes in `model`, with a button to copy it
+- **Other providers with this model** lists the other ways to get it. Click one to open its page
+
+The **Usage** tab follows once a key uses the model with this provider, or once it served requests in the last 30 days. It shows what your account does with it: attempts, success rate, tokens and cost, a chart per key, and the keys that route to the model or call it by name. Pick a period, a connection or a key to narrow it. **Manage** on a key's line opens its routing: the rules that hold the model are highlighted for 3 seconds. The gear arranges the blocks, as on the [Overview](/llm-gateway/docs/observability#arrange-the-overview). The tab shows when a key uses the model or when the model served requests in the last 30 days
+
+Prices come from [models.dev](https://models.dev) and OpenRouter, or from the provider's own list once it is connected. **Not published** means no source gives the value.
+
+The button of the card depends on where you stand:
+
+| Button | When | What it does |
+|---|---|---|
+| **Get this model** | You have no connection with this provider | Asks for the key or sign-in of this provider, then turns on this model only. To get it elsewhere, open a line of **Other providers with this model** |
+| **Get this model** | You are connected to this provider and the model is off | Turns the model on |
+| **Use this model** | The model is active and no key uses it | Asks which key, which provider when several serve it, and whether the model is the main model of the key or its last fallback. The message that confirms it has **Undo** |
+| None | A key uses the model | |
+
+## Search and filters
+
+Search by model, maker or provider. The filters are on the left, or behind the **Filters** button on a small screen: provider, how it is paid, what it returns, price, features and context.
+
+Filters add up. Two values of one filter match either value, except **Features**, where a model must have them all. Every filter in use shows as a chip above the list, with a cross that takes it off. On the **Active** tab, the first chip says the list only holds the models you use: its cross opens **All**. The page address holds your filters, so you can share or bookmark a filtered list.
+
+## Your connections
+
+A connection is one subscription, one API key or one local server. The **Providers** filter, at the top of the filters, lists the providers you are connected to first, each marked **Connected**.
+
+Tick one to see only its models. A card above the list then names each fact about its connection, one card per connection when the provider has several: its name, how it is paid, its models, its cost or its tokens over 30 days, its attempts and when it was last used. It also holds what you can do with it:
+
+| Action | What it does |
+|---|---|
+| **Replace key** | Puts a new API key in place of the old one. The connection keeps its name, its routes and its history |
+| **Sign in again** | Renews a subscription |
+| **Edit** | Changes a custom provider or a local server |
+| **Choose models** | Turns its models on and off |
+| **Refresh models** | Reads the provider's list of models again |
+| **Rename** | Changes the connection's name |
+| **Remove** | Erases its key and keeps its history. See [Remove a connection](#remove-a-connection) |
+| **Details** | Opens its charts, its requests, its models and its keys |
+
+A ⚠ next to a connection means it cannot serve requests: it is disconnected, the provider refused the key, or it has no model. Click it to repair it.
+
+Searching for a provider also shows your connections to it.
+
+## Add a provider
+
+Click **+ Add** at the top of the page, pick the provider under **Subscriptions**, **Pay per use** or **Local**, then sign in or paste a key. **Add a custom provider** connects any endpoint compatible with OpenAI or Anthropic. Every key can use the new connection.
+
+If the provider refuses the key, nothing is saved: correct the key and connect again.
+
+A provider added this way starts with every model on. A provider connected from the **Get** button of a model starts with that model only. In both cases, the list of its models opens next.
+
+## Choose the models of a connection
+
+Click a connection, then **Choose models**. Tick the models you want, and click **Save**.
+
+- **Search and filters** narrow the list and never untick anything, so you can add models in several passes
+- **Select the N results** ticks everything the filters show
+- **Selected** shows only the ticked models
+- **Activate all** and **Deactivate all** change every model at once
+- **Reset** goes back to your first choice for this connection
+- **Undo** takes back the last action
+
+Nothing changes before you save, and the message that confirms it has an **Undo** button.
+
+When every model is on, the models the provider adds later turn on by themselves. Otherwise they stay off and carry a **New** badge.
+
+## Limit the models of a key
+
+A key can use every active model until you limit it. In **Keys**, select one or several keys and click **Limit models**, then choose:
+
+- **Every active model**: the key also gets the models you turn on later
+- **Only the models I pick**: the key uses these models and no other
+
+The list starts with the models the key's routing uses, already ticked. Several keys selected together get the same list. A key with a limit shows its number of models next to its name.
+
+A limit covers every way to reach a model: the model named in the request, the default model, fallbacks, custom tiers, Autofix, and the other models a request can name for the provider to run, such as OpenRouter's `models` list or the model of a tool. A request for another model gets [M304](/llm-gateway/docs/errors/M304), and `/v1/models` lists only the models of the key.
+
+A limited key never gets a new model by itself. When you turn a model on, a message says how many limited keys do not have it, and **Add…** gives it to the ones you choose.
+
+If you turn a model off in the account, it stays on the key's list, greyed out, and works again when you turn it back on.
+
+Duplicating a key copies its limit. The Playground belongs to no key: it can use every active model.
+
+## Replace a model
+
+When a model is replaced or you stop using it, the keys that depend on it must move. On the model's page, open **Usage**, then **Replace it with another model…**. The panel lists every key that uses the model, and how:
+
+- the default model of its routing, or one of its fallbacks
+- a custom tier, or a task type
+- its own requests that ask for the model by name
+- an earlier replacement that already sends such requests to this model
+
+Each line comes with a suggestion: an active model the key may use that returns the same things, reads at least as much and has the same features, paid the same way when possible, at the closest price. No AI picks it, and one line says why it fits or what it lacks. Change it for one line, or pick one model in **Replace all with** and click **Apply**. A key that cannot use that model keeps its own choice. **No replacement** removes the model: the first fallback takes the place of a default model. The **Open** button of a key shows what the key routes to, in the same panel, and **←** brings back your choices as you left them.
+
+Nothing changes until you click **Replace**, and then every line changes at once, or none does. **Undo** puts everything back, unless someone changed the routing of a key in between. A model already in a rule is not added twice. Parameters saved for the old model stay with it, and the new model starts with its own defaults.
+
+The requests that name the old model are sent to the new one, since the name is written in your agent's code. The request log shows both: the model the request asked for, and the one that answered.
+
+## Remove a connection
+
+Click a connection, then **Remove**. A panel says what goes and what stays: the key is erased from Manifest, its requests and their costs stay in your history, and a new connection can take its name. It works the same for every connection: an API key, a subscription, a local model or a custom provider.
+
+If keys still route to the connection, **Remove** gives way to **Fix N issues**, which lists each use with a replacement, as below. Click **Done**, then **Remove**: the connection goes and its uses move in the same step.
+
+## Turn off a model a key uses
+
+Turning a model off or limiting a key can leave a key without the model its routing names. Manifest refuses that change until you say what takes the model's place. The panel shows the change and who loses a model, for example `+0 added · −1 removed ⚠ hermes uses 1`, and **Save** gives way to **Fix 1 issue**.
+
+**Fix 1 issue** lists each use in the same panel, with the suggestion of [Replace a model](#replace-a-model) already chosen. Change it, or pick **No replacement**, then click **Done**. **Save** comes back, and saves the models and the replacements together. **Undo** turns the models back on first, then puts the routes back.
+
+The rule holds for the API, the CLI and AI clients too. A change that leaves a route without its model answers `409` with the list of uses. Send it again with `replace_with` (a model of the store, or `null` for none) or `without_replacement: true`. A route that had already lost its model does not count.
+
+## From the CLI or an AI client
+
+```bash
+mnfst store list --search "opus 5" --feature tools
+mnfst store show anthropic/claude-opus-5-5
+mnfst store keys anthropic/claude-opus-5-5   # which keys use it, and which can
+mnfst provider models get openai              # the models of a connection
+mnfst provider models set openai --add gpt-5  # or --remove, --models, --all
+mnfst agent models get website-bot            # the limit of a key
+mnfst agent models set website-bot --models gpt-5,gpt-5-mini  # or --add, --remove, --all
+mnfst provider models set openai --remove gpt-4o --replace-with openai/gpt-5  # or --no-replacement
+mnfst models replace openai/gpt-4o --dry-run  # what each key would get instead
+mnfst models replace openai/gpt-4o --with openai/gpt-5 > replaced.json
+mnfst models undo-replace replaced.json       # puts it back
+```
+
+On the [MCP server](/llm-gateway/docs/integrations/mcp), use `manifest_store_list`, `manifest_store_get` and `manifest_store_keys` to browse, and `manifest_provider_models_get` and `manifest_provider_models_update` to choose the models of a connection. `manifest_agent_models_get` and `manifest_agent_models_update` read and change the limit of keys. Both update tools take `replace_with` or `without_replacement` when a change takes a model away from a route. `manifest_model_uses` lists where keys use a model, `manifest_model_replace` replaces it (ask it for a `dry_run` first), and `manifest_model_replace_undo` puts it back.
+
+## Related
+
+- [Find a model](/llm-gateway/docs/find-a-model)
+- [API key providers](/llm-gateway/docs/providers/api-key-providers)
+- [Subscription-based providers](/llm-gateway/docs/providers/subscription-based-providers)
+- [CLI](/llm-gateway/docs/cli)

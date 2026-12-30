@@ -73,6 +73,10 @@ Keys carry [tags](/llm-gateway/docs/tags), `name: value` pairs such as `project:
 mnfst agent create --name website-bot --tag project=weflayr --tag team=growth
 mnfst agent update website-bot --tag client=acme        # add or change one tag
 mnfst agent update website-bot --unset-tag team         # remove one tag
+mnfst agent models get website-bot                      # the models the key may use
+mnfst agent models set website-bot --models gpt-5       # only these; or --add, --remove, --all
+mnfst models replace openai/gpt-4o --dry-run            # what each key would get instead; --with <model>|none, --agent, --except
+mnfst models undo-replace replaced.json                 # puts back a replacement from its saved output
 mnfst agent list                                        # tags_display is the TAGS column
 mnfst tags list                                         # every name, its values, how many keys carry each
 mnfst requests get --tag project=weflayr --tag project=acme --range 7d   # either project
@@ -82,7 +86,7 @@ mnfst requests get --tag project=weflayr --tag project=acme --range 7d   # eithe
 
 ## Columns and layout
 
-The **Keys** list and the **Requests** page show one column per tag name, and one for the platform. `mnfst view` reads and changes those columns for the whole workspace. A column is named by its tag name, its id (`tag:team`, `cost`) or its heading:
+The **Keys** list and the **Requests** page show one column per tag name, and one for the platform. The **Models** page (`models`) has its own columns and no tag column. `mnfst view` reads and changes those columns for the whole workspace. A column is named by its tag name, its id (`tag:team`, `cost`) or its heading:
 
 ```bash
 mnfst view show keys                          # the columns shown, in order, and the hidden ones
@@ -91,6 +95,7 @@ mnfst view unhide keys team
 mnfst view rename keys team Squad             # the heading only; without a heading, the default one comes back
 mnfst view move requests team --after status  # or --before <column>, --first, --last
 mnfst view reset keys                         # back to every tag name shown
+mnfst view hide models features               # a column of the Models page
 ```
 
 The lists are `keys` and `requests`. Hiding or renaming a column never changes the tag: it stays on its keys under its name.
@@ -106,7 +111,7 @@ mnfst layout move overview keys --after stats     # or --before <block>, --first
 mnfst layout reset overview                       # back to the default layout
 ```
 
-The pages are `overview`, the global **Overview**, and `key_overview`, the **Overview** of a key, which shares one layout across every key. A hidden block keeps its place and its width. Each block has a narrowest width, and a resize below it is refused with a message that gives the range. See [Arrange the Overview](/llm-gateway/docs/observability#arrange-the-overview).
+The pages are `overview`, the global **Overview**, `key_overview`, the **Overview** of a key, which shares one layout across every key, and `model_overview`, the **Usage** tab of a model, which shares one layout across every model. A hidden block keeps its place and its width. Each block has a narrowest width, and a resize below it is refused with a message that gives the range. See [Arrange the Overview](/llm-gateway/docs/observability#arrange-the-overview).
 
 ## Connect providers
 
@@ -115,11 +120,14 @@ mnfst provider catalog                                  # what you can connect, 
 mnfst provider connect openai --auth-type api_key --credential-env OPENAI_API_KEY
 mnfst provider list --agent support-bot                 # connections, and which are enabled per key
 mnfst provider refresh openai                           # re-run model discovery
+mnfst provider models get openai                        # its models, and which ones you use
+mnfst provider models set openai --add gpt-5            # or --remove, --models <a,b>, --all
+mnfst provider models set openai --remove gpt-4o --replace-with openai/gpt-5  # a key routes to gpt-4o
 mnfst provider connect openai --auth-type api_key --credential-env WORK_OPENAI_KEY --connection Work
 mnfst provider custom add --name gateway --endpoint https://llm.internal/v1 --credential-env GW_KEY
 ```
 
-`provider *` acts on the workspace. `agent provider enable|disable` controls which providers a single key can use. When a provider has several connections, `--connection <name>` picks one. It replaces the former `--label` flag (`--key-label` on `agent configure`), which still works and prints a one-line notice. See [Provider connection names](/llm-gateway/docs/connections).
+`provider *` acts on the workspace. `provider connect --models <a,b>` connects a provider with these models only; without it, every model is on. `agent provider enable|disable` controls which providers a single key can use. When a provider has several connections, `--connection <name>` picks one. It replaces the former `--label` flag (`--key-label` on `agent configure`), which still works and prints a one-line notice. See [Provider connection names](/llm-gateway/docs/connections).
 
 ## Set routing
 
@@ -138,6 +146,8 @@ mnfst requests get --agent support-bot --range 7d --status failed
 mnfst requests get --agent support-bot --cursor "$NEXT"   # one page per call
 mnfst models support-bot --cost --capabilities
 mnfst model prices --provider openai
+mnfst store list --search "opus 5"
+mnfst store keys anthropic/claude-opus-5-5
 ```
 
 `requests get` returns one page per call. Take `next_cursor` from the response and pass it back for the next page.

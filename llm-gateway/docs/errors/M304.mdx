@@ -1,0 +1,57 @@
+---
+title: "M304: Model turned off"
+sidebarTitle: "M304"
+description: "M304 is returned when a request reaches a model that your account turned off, or that the key is not allowed to use."
+icon: "ban"
+keywords:
+  ["M304", "Manifest M304", "model turned off", "model not allowed", "limit models", "restrict models", "allowed models", "key limit"]
+canonical: "https://manifest.build/llm-gateway/docs/errors/M304"
+---
+
+## What you saw
+
+```text
+[🦚 Manifest M304] Model "openai/gpt-5" is turned off for this key. Turn it on here: https://app.manifest.build/keys?panel=limit:website-bot
+See https://manifest.build/llm-gateway/docs/errors/M304
+```
+
+The message ends with **in this account** instead of **for this key** when nobody in the account can use the model.
+
+## Why it happened
+
+A provider you connected serves the model, but someone turned it off. There are two places to do that:
+
+- **For the key**: the key is limited to a list of models, and this one is not on it
+- **For the account**: no connection has the model turned on
+
+The provider was not contacted, so the request cost nothing. It is in your [request log](/llm-gateway/docs/request-logs) with the code `M304`.
+
+A fallback that is turned off is skipped, and the next one is tried. You only see M304 when no model of the route can be used.
+
+## How to fix it
+
+<Tabs>
+  <Tab title="For the key">
+    Open **Keys**, select the key, and click **Limit models**. Tick the model, or
+    pick **Every active model**.
+
+    ```bash
+    mnfst agent models set website-bot --add gpt-5
+    ```
+  </Tab>
+  <Tab title="For the account">
+    Open **Models**, find the model under **All**, and click **Get**.
+
+    ```bash
+    mnfst provider models set openai --add gpt-5
+    ```
+  </Tab>
+</Tabs>
+
+You can also change the model your code asks for, or send `auto` to let the key's routing choose.
+
+## Related
+
+- [Models](/llm-gateway/docs/models)
+- [M302: Model not available](/llm-gateway/docs/errors/M302)
+- [All error codes](/llm-gateway/docs/errors)
