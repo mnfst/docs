@@ -1,6 +1,6 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "name": "Manifest LLM Gateway",
+  "name": "Manifest",
   "theme": "maple",
   "logo": {
     "light": "/logo/light.svg",
@@ -38,7 +38,7 @@
   "seo": {
     "metatags": {
       "canonical": "https://manifest.build",
-      "og:site_name": "Manifest LLM Gateway",
+      "og:site_name": "Manifest",
       "og:type": "website",
       "twitter:card": "summary_large_image",
       "twitter:site": "@Manifestforai",
@@ -79,7 +79,7 @@
       },
       {
         "type": "github",
-        "href": "https://github.com/mnfst/llm-gateway"
+        "href": "https://github.com/mnfst/manifest"
       },
       {
         "type": "discord",
@@ -95,7 +95,7 @@
   "navigation": {
     "tabs": [
       {
-        "tab": "LLM Gateway",
+        "tab": "Manifest",
         "groups": [
           {
             "group": "Getting Started",
@@ -260,11 +260,15 @@
     },
     {
       "source": "/contributing",
-      "destination": "https://github.com/mnfst/llm-gateway"
+      "destination": "https://github.com/mnfst/manifest"
     },
     {
       "source": "/message-recording",
       "destination": "/request-logs"
+    },
+    {
+      "source": "/llm-gateway/docs/:slug*",
+      "destination": "/:slug*"
     }
   ]
 }

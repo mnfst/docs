@@ -5,14 +5,14 @@ description: "M203 is returned when a workspace has more than 10 requests in fli
 icon: "timer"
 keywords:
   ["M203", "Manifest M203", "concurrency limit", "in-flight requests", "429 Too Many Requests", "parallel streams", "Manifest limits"]
-canonical: "https://manifest.build/llm-gateway/docs/errors/M203"
+canonical: "https://manifest.build/docs/errors/M203"
 ---
 
 ## What you saw
 
 ```text
 [🦚 Manifest M203] Too many concurrent requests. Give it a moment.
-See https://manifest.build/llm-gateway/docs/errors/M203
+See https://manifest.build/docs/errors/M203
 ```
 
 ## Why it happened
@@ -23,12 +23,12 @@ The gateway caps in-flight requests at 10 per workspace, shared by all its keys.
 
 1. Let in-flight requests finish, then retry. Most SDKs handle this automatically with backoff on `429`.
 2. Reduce parallelism on the client side. Most agents only need one or two concurrent calls.
-3. On Cloud, the 10 concurrent-request cap is fixed. Reduce parallelism as in step 2. Self-hosted, raise it with `MANIFEST_CONCURRENCY_MAX` in your `.env` and restart. Each gateway instance counts its own in-flight requests, so on a multi-replica deploy the cap applies per replica. See [Environment variables](/llm-gateway/docs/reference/environment-variables#llm-proxy).
+3. On Cloud, the 10 concurrent-request cap is fixed. Reduce parallelism as in step 2. Self-hosted, raise it with `MANIFEST_CONCURRENCY_MAX` in your `.env` and restart. Each gateway instance counts its own in-flight requests, so on a multi-replica deploy the cap applies per replica. See [Environment variables](/reference/environment-variables#llm-proxy).
 
 ## Related
 
-- [M201: Per-user rate limit](/llm-gateway/docs/errors/M201)
-- [M202: Per-IP rate limit](/llm-gateway/docs/errors/M202)
-- [M200: Usage limit exceeded](/llm-gateway/docs/errors/M200)
-- [Self-hosted setup](/llm-gateway/docs/self-hosted)
-- [All error codes](/llm-gateway/docs/errors)
+- [M201: Per-user rate limit](/errors/M201)
+- [M202: Per-IP rate limit](/errors/M202)
+- [M200: Usage limit exceeded](/errors/M200)
+- [Self-hosted setup](/self-hosted)
+- [All error codes](/errors)

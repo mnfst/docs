@@ -4,7 +4,7 @@ description: "Track cost, latency, models, providers, and failures across reques
 icon: "activity"
 keywords:
   ["LLM observability", "AI cost tracking", "token usage", "spend alerts", "request log", "LLM analytics", "cost per agent", "cost per key", "provider errors"]
-canonical: "https://manifest.build/llm-gateway/docs/observability"
+canonical: "https://manifest.build/docs/observability"
 ---
 
 <div className="deploy-mode-toggle" role="group" aria-label="Deployment mode">
@@ -21,9 +21,9 @@ The gateway tracks two things, and the difference matters once fallback is invol
 | | What it is | When you get more than one |
 |---|---|---|
 | **Request** | One call from your agent to the gateway | Never. One call in, one Request. |
-| **Provider attempt** | One call from the gateway to a provider | Every fallback step and every [Autofix](/llm-gateway/docs/autofix) retry adds another |
+| **Provider attempt** | One call from the gateway to a provider | Every fallback step and every [Autofix](/autofix) retry adds another |
 
-A request that succeeds on the first try is one Request with one attempt. A request that fails twice before succeeding is still one Request, with three attempts. A request blocked by the gateway, like a [hard limit](/llm-gateway/docs/llm-gateway#hard-limits) or a malformed body, is one Request with one attempt that never reached a provider. That attempt is listed under the model you asked for, or **No provider** when the request named none, and carries the error that stopped it.
+A request that succeeds on the first try is one Request with one attempt. A request that fails twice before succeeding is still one Request, with three attempts. A request blocked by the gateway, like a [hard limit](/llm-gateway#hard-limits) or a malformed body, is one Request with one attempt that never reached a provider. That attempt is listed under the model you asked for, or **No provider** when the request named none, and carries the error that stopped it.
 
 This is why the request count and the provider call count don't match, and why cost is attributed to attempts: a failed attempt can still burn tokens.
 
@@ -31,10 +31,10 @@ This is why the request count and the provider call count don't match, and why c
 
 <CardGroup cols={2}>
   <Card title="Overview" icon="layout-dashboard">
-    Spend, tokens, and request volume over time, across all keys or one, grouped by key, by platform or by any [tag](/llm-gateway/docs/tags) name. Includes the provider and model mix.
+    Spend, tokens, and request volume over time, across all keys or one, grouped by key, by platform or by any [tag](/tags) name. Includes the provider and model mix.
   </Card>
   <Card title="Requests" icon="list">
-    The full log, newest first, with [one column per tag](/llm-gateway/docs/tags#a-column-per-tag). Filter it, then open any row for the request body, every provider attempt, and the routing decision.
+    The full log, newest first, with [one column per tag](/tags#a-column-per-tag). Filter it, then open any row for the request body, every provider attempt, and the routing decision.
   </Card>
   <Card title="Providers" icon="layers">
     Per-provider usage, spend, and error rates. Useful for spotting one provider degrading.
@@ -71,13 +71,13 @@ You can choose which blocks the **Overview** shows, in which order and how wide.
 
 The layout is saved for the whole workspace. The **Overview** of a key has one layout, shared by every key. The gear only shows once there is a dashboard to arrange: an account without a key or a provider, or a key that has no request yet, does not see it.
 
-The [CLI](/llm-gateway/docs/cli#columns-and-layout) (`mnfst layout`) and the [MCP server](/llm-gateway/docs/integrations/mcp#columns-and-layout) make the same changes. From the API, `/api/v1/page-layouts/<page>` takes `GET` to read a layout, `PUT` to replace it, `PATCH` to apply one change and `DELETE` to reset it, with the account token of the CLI sent as `X-API-Key`.
+The [CLI](/cli#columns-and-layout) (`mnfst layout`) and the [MCP server](/integrations/mcp#columns-and-layout) make the same changes. From the API, `/api/v1/page-layouts/<page>` takes `GET` to read a layout, `PUT` to replace it, `PATCH` to apply one change and `DELETE` to reset it, with the account token of the CLI sent as `X-API-Key`.
 
 ### What's on each request
 
-Opening a request in the log shows the whole story: the tier that routed it, the model and provider that served it, input and output tokens, computed cost, latency, the auth type used ([API key, subscription, or local](/llm-gateway/docs/reference/glossary#auth-type)), and every fallback hop with its own status. Failures carry an error code, so a gateway rejection like [M100](/llm-gateway/docs/errors/M100) reads differently from a provider's own 500.
+Opening a request in the log shows the whole story: the tier that routed it, the model and provider that served it, input and output tokens, computed cost, latency, the auth type used ([API key, subscription, or local](/reference/glossary#auth-type)), and every fallback hop with its own status. Failures carry an error code, so a gateway rejection like [M100](/errors/M100) reads differently from a provider's own 500.
 
-That's all metadata. To read the messages themselves, turn on [request logs](/llm-gateway/docs/request-logs) for the key. Open a request, pick an attempt, and its **Messages** tab shows the body sent to the provider and the body that came back.
+That's all metadata. To read the messages themselves, turn on [request logs](/request-logs) for the key. Open a request, pick an attempt, and its **Messages** tab shows the body sent to the provider and the body that came back.
 
 <Tip>
   Local models record `cost = 0` with real token counts and latency, since
@@ -87,7 +87,7 @@ That's all metadata. To read the messages themselves, turn on [request logs](/ll
 
 ## Spend alerts
 
-A limit rule watches one metric for one key, or for one [tag value](/llm-gateway/docs/tag-limits), over a calendar period (the current hour, day, week or month), and acts when the threshold is crossed.
+A limit rule watches one metric for one key, or for one [tag value](/tag-limits), over a calendar period (the current hour, day, week or month), and acts when the threshold is crossed.
 
 | Field | Options |
 |---|---|
@@ -96,7 +96,7 @@ A limit rule watches one metric for one key, or for one [tag value](/llm-gateway
 | **Period** | Hour, day, week, or month |
 | **Action** | Every rule emails you. Turn on blocking to also stop requests over the threshold |
 
-Blocking is the gateway half of this and is covered in [hard limits](/llm-gateway/docs/llm-gateway#hard-limits). The rest of this section is the alerting half.
+Blocking is the gateway half of this and is covered in [hard limits](/llm-gateway#hard-limits). The rest of this section is the alerting half.
 
 <Steps>
   <Step title="Open the Limits page">
@@ -129,7 +129,7 @@ On the **Limits** page, under **Configure email provider**, pick Resend, Mailgun
 
 Your workspace holds one provider, shared by every key. Removing it stops alerts for all of them.
 
-Alerts use the saved provider first, and fall back to the [`EMAIL_*` environment variables](/llm-gateway/docs/reference/environment-variables) when no provider is saved. Those variables also send verification and password-reset email, which the saved provider never handles.
+Alerts use the saved provider first, and fall back to the [`EMAIL_*` environment variables](/reference/environment-variables) when no provider is saved. Those variables also send verification and password-reset email, which the saved provider never handles.
 
 Without an email provider from either path, alerts are skipped. Blocking rules still work, since they don't need to send anything.
 
@@ -155,15 +155,15 @@ Self-hosted installs swap the base URL for their own host.
 
 ## Anonymous telemetry
 
-Separately from your dashboard, each self-hosted install sends a small daily report so the project can see version adoption and which providers deserve attention. It's aggregates only, never prompts or content, and one environment variable turns it off. Full field list and opt-out: [Data and telemetry](/llm-gateway/docs/reference/telemetry).
+Separately from your dashboard, each self-hosted install sends a small daily report so the project can see version adoption and which providers deserve attention. It's aggregates only, never prompts or content, and one environment variable turns it off. Full field list and opt-out: [Data and telemetry](/reference/telemetry).
 
 </div>
 
 ## Related
 
-- [LLM Gateway](/llm-gateway/docs/llm-gateway) — routing, fallback, and hard limits
-- [Tags](/llm-gateway/docs/tags)
-- [Request logs](/llm-gateway/docs/request-logs) — the request and response bodies
-- [Autofix](/llm-gateway/docs/autofix)
-- [Error codes](/llm-gateway/docs/errors)
-- [Glossary](/llm-gateway/docs/reference/glossary)
+- [Routing and fallbacks](/llm-gateway) — routing, fallback, and hard limits
+- [Tags](/tags)
+- [Request logs](/request-logs) — the request and response bodies
+- [Autofix](/autofix)
+- [Error codes](/errors)
+- [Glossary](/reference/glossary)

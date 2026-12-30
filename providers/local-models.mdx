@@ -1,16 +1,16 @@
 ---
 title: "Local models"
-description: "Connect a self-hosted LLM Gateway to Ollama, LM Studio, or llama.cpp on your own hardware."
+description: "Connect a self-hosted Manifest instance to Ollama, LM Studio, or llama.cpp on your own hardware."
 icon: "server"
 keywords:
   ["Ollama", "LM Studio", "llama.cpp", "GGUF", "local LLM", "self-hosted inference", "host.docker.internal"]
-canonical: "https://manifest.build/llm-gateway/docs/providers/local-models"
+canonical: "https://manifest.build/docs/providers/local-models"
 ---
 
 Local model providers run entirely on your own hardware. The gateway detects the running server, fetches the model list, and routes requests to `http://localhost:<port>` like any other provider. No API key, no network egress, no per-token cost.
 
 <Note>
-  The built-in Ollama, LM Studio, and llama.cpp connections are self-hosted only. To reach a local model from [LLM Gateway Cloud](https://app.manifest.build), expose the runtime on a public URL or tunnel and add it as a [custom provider](/llm-gateway/docs/providers/custom-providers).
+  The built-in Ollama, LM Studio, and llama.cpp connections are self-hosted only. To reach a local model from [Manifest Cloud](https://app.manifest.build), expose the runtime on a public URL or tunnel and add it as a [custom provider](/providers/custom-providers).
 </Note>
 
 ## Supported runtimes

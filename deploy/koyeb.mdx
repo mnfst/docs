@@ -1,7 +1,7 @@
 ---
-title: "Deploy the LLM Gateway on Koyeb"
+title: "Deploy Manifest on Koyeb"
 sidebarTitle: "Koyeb"
-description: "Deploy the Manifest LLM Gateway from the public Docker image with a Koyeb web service and PostgreSQL."
+description: "Deploy Manifest from the public Docker image with a Koyeb web service and PostgreSQL."
 icon: "/icons/deploy/koyeb.svg"
 keywords:
   [
@@ -11,7 +11,7 @@ keywords:
     "PostgreSQL",
     "Docker",
   ]
-canonical: "https://manifest.build/llm-gateway/docs/deploy/koyeb"
+canonical: "https://manifest.build/docs/deploy/koyeb"
 ---
 
 <Card
@@ -76,7 +76,7 @@ curl -fsS https://<your-koyeb-domain>/api/v1/health
 
 ## Notes
 
-- Koyeb instances have an ephemeral filesystem, which is why the deploy link collects S3-compatible storage for [request logs](/llm-gateway/docs/request-logs). Recordings live in your bucket, not on the instance.
+- Koyeb instances have an ephemeral filesystem, which is why the deploy link collects S3-compatible storage for [request logs](/request-logs). Recordings live in your bucket, not on the instance.
 
 ## Tearing it down
 

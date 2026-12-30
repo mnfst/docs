@@ -1,7 +1,7 @@
 ---
-title: "Deploy the LLM Gateway on Render"
+title: "Deploy Manifest on Render"
 sidebarTitle: "Render"
-description: "Deploy the Manifest LLM Gateway with a repository Blueprint, a web service, and Render PostgreSQL."
+description: "Deploy Manifest with a repository Blueprint, a web service, and Render PostgreSQL."
 icon: "/icons/deploy/render.svg"
 keywords:
   [
@@ -11,13 +11,13 @@ keywords:
     "PostgreSQL",
     "Docker",
   ]
-canonical: "https://manifest.build/llm-gateway/docs/deploy/render"
+canonical: "https://manifest.build/docs/deploy/render"
 ---
 
 <Card
   title="Open Render deploy"
   icon="external-link"
-  href="https://render.com/deploy?repo=https://github.com/mnfst/llm-gateway"
+  href="https://render.com/deploy?repo=https://github.com/mnfst/manifest"
 >
   Blueprint-based deploy using the public Docker image, generated secrets, and
   Render PostgreSQL.
@@ -35,7 +35,7 @@ Render can deploy the gateway from the repository Blueprint. The Blueprint creat
 
 ## Deploy
 
-1. Open the [Render deploy link](https://render.com/deploy?repo=https://github.com/mnfst/llm-gateway).
+1. Open the [Render deploy link](https://render.com/deploy?repo=https://github.com/mnfst/manifest).
 2. Review the Blueprint resources.
 3. Choose the region and plans that fit your deployment.
 4. Deploy the Blueprint.
@@ -64,7 +64,7 @@ curl -fsS https://<your-render-service>.onrender.com/api/v1/health
 
 - Render PostgreSQL connection strings are wired by the Blueprint.
 - Use a custom domain before configuring production OAuth callbacks.
-- The Blueprint mounts a 1 GB persistent disk `manifest-recordings` at `/data/request-recordings` and sets `REQUEST_RECORDING_STORAGE=filesystem`, so [request logs](/llm-gateway/docs/request-logs) survive redeploys. This disk is single-instance. Point recording at S3-compatible storage before you scale to more than one instance.
+- The Blueprint mounts a 1 GB persistent disk `manifest-recordings` at `/data/request-recordings` and sets `REQUEST_RECORDING_STORAGE=filesystem`, so [request logs](/request-logs) survive redeploys. This disk is single-instance. Point recording at S3-compatible storage before you scale to more than one instance.
 
 Relevant Render docs:
 

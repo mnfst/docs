@@ -1,11 +1,11 @@
 ---
-title: "Deploy the LLM Gateway on Google Cloud"
+title: "Deploy Manifest on Google Cloud"
 sidebarTitle: "GCP"
-description: "Deploy the Manifest LLM Gateway with Cloud Run, Cloud SQL for PostgreSQL, Secret Manager, and Cloud Shell."
+description: "Deploy Manifest with Cloud Run, Cloud SQL for PostgreSQL, Secret Manager, and Cloud Shell."
 icon: "/icons/deploy/gcp.svg"
 keywords:
   ["Manifest deployment", "GCP", "self-hosted gateway", "PostgreSQL", "Docker"]
-canonical: "https://manifest.build/llm-gateway/docs/deploy/gcp"
+canonical: "https://manifest.build/docs/deploy/gcp"
 ---
 
 <Card
@@ -38,7 +38,7 @@ The walkthrough prompts for:
 - Google Cloud project.
 - Region.
 - Cloud Run service name.
-- Gateway image URL.
+- Manifest image URL.
 - Cloud SQL machine tier.
 - Maximum Cloud Run instances.
 - Cloud SQL deletion protection.
@@ -79,7 +79,7 @@ curl -fsS "$(terraform output -raw health_check_url)"
 
 ## Request logs
 
-The stack provisions a private Cloud Storage bucket for [request logs](/llm-gateway/docs/request-logs). The deploy prints its name as the `recording_bucket` output.
+The stack provisions a private Cloud Storage bucket for [request logs](/request-logs). The deploy prints its name as the `recording_bucket` output.
 
 ## Production notes
 

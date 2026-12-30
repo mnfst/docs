@@ -5,14 +5,14 @@ description: "M002 is returned when the Bearer token is empty, often because an 
 icon: "key-round"
 keywords:
   ["M002", "Manifest M002", "empty Bearer token", "blank token", "401 Unauthorized", "MNFST_KEY env var", "Manifest auth error", "OpenAI compatible 401"]
-canonical: "https://manifest.build/llm-gateway/docs/errors/M002"
+canonical: "https://manifest.build/docs/errors/M002"
 ---
 
 ## What you saw
 
 ```text
 [🦚 Manifest M002] The Bearer token is empty. Paste your Manifest key into it.
-See https://manifest.build/llm-gateway/docs/errors/M002
+See https://manifest.build/docs/errors/M002
 ```
 
 ## Why it happened
@@ -27,7 +27,7 @@ The `Authorization` header is there, but the token after `Bearer ` is blank. The
 
 ## Related
 
-- [M001: Missing Authorization header](/llm-gateway/docs/errors/M001)
-- [M003: Invalid key format](/llm-gateway/docs/errors/M003)
-- [M005: Key not recognized](/llm-gateway/docs/errors/M005)
-- [All error codes](/llm-gateway/docs/errors)
+- [M001: Missing Authorization header](/errors/M001)
+- [M003: Invalid key format](/errors/M003)
+- [M005: Key not recognized](/errors/M005)
+- [All error codes](/errors)

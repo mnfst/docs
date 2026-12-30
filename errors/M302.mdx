@@ -5,14 +5,14 @@ description: "M302 is returned when the requested model is unavailable to the au
 icon: "message-square-warning"
 keywords:
   ["M302", "Manifest M302", "model not available", "model not found", "GET /v1/models", "direct model routing", "provider not connected", "provider not enabled", "agent-visible models", "key-visible models", "Manifest validation"]
-canonical: "https://manifest.build/llm-gateway/docs/errors/M302"
+canonical: "https://manifest.build/docs/errors/M302"
 ---
 
 ## What you saw
 
 ```text
 [🦚 Manifest M302] Model "openai/gpt-4o" is not available for this key. Use GET /v1/models to list available model IDs, or make the provider available for this key here: https://app.manifest.build/...
-See https://manifest.build/llm-gateway/docs/errors/M302
+See https://manifest.build/docs/errors/M302
 ```
 
 The model name varies based on the `model` value your client sent.
@@ -37,8 +37,8 @@ This can happen when:
 
 ## Related
 
-- [Routing: Route a specific model](/llm-gateway/docs/llm-gateway#route-a-specific-model)
-- [API reference: Listing models](/llm-gateway/docs/reference/api#listing-models)
-- [M300: Missing messages array](/llm-gateway/docs/errors/M300)
-- [M303: Local provider unavailable on LLM Gateway Cloud](/llm-gateway/docs/errors/M303)
-- [All error codes](/llm-gateway/docs/errors)
+- [Routing: Route a specific model](/llm-gateway#route-a-specific-model)
+- [API reference: Listing models](/reference/api#listing-models)
+- [M300: Missing messages array](/errors/M300)
+- [M303: Local provider unavailable on Manifest Cloud](/errors/M303)
+- [All error codes](/errors)

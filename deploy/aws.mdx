@@ -1,11 +1,11 @@
 ---
-title: "Deploy the LLM Gateway on AWS"
+title: "Deploy Manifest on AWS"
 sidebarTitle: "AWS"
-description: "Deploy the Manifest LLM Gateway with CloudFormation, ECS Fargate, RDS PostgreSQL, Secrets Manager, and an Application Load Balancer."
+description: "Deploy Manifest with CloudFormation, ECS Fargate, RDS PostgreSQL, Secrets Manager, and an Application Load Balancer."
 icon: "/icons/deploy/aws.svg"
 keywords:
   ["Manifest deployment", "AWS", "self-hosted gateway", "PostgreSQL", "Docker"]
-canonical: "https://manifest.build/llm-gateway/docs/deploy/aws"
+canonical: "https://manifest.build/docs/deploy/aws"
 ---
 
 <Card
@@ -34,8 +34,8 @@ This stack creates paid resources, including an Application Load Balancer, ECS F
 Open [AWS CloudShell](https://console.aws.amazon.com/cloudshell/home), choose the region you want to deploy into, then run:
 
 ```bash
-git clone https://github.com/mnfst/llm-gateway.git
-cd llm-gateway
+git clone https://github.com/mnfst/manifest.git
+cd manifest
 AWS_REGION=us-east-1 ./deploy/aws/deploy.sh
 ```
 
@@ -67,7 +67,7 @@ The CloudFormation template generates:
 
 The gateway runs with `PORT=2099`, `BIND_ADDRESS=0.0.0.0`, and `MANIFEST_MODE=selfhosted`.
 
-The template also creates an S3 bucket for [request logs](/llm-gateway/docs/request-logs). It is retained by design, so deleting the CloudFormation stack leaves the bucket in place. Delete it by hand when you tear the deployment down.
+The template also creates an S3 bucket for [request logs](/request-logs). It is retained by design, so deleting the CloudFormation stack leaves the bucket in place. Delete it by hand when you tear the deployment down.
 
 ## Open the gateway
 

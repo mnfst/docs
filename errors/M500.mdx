@@ -5,14 +5,14 @@ description: "M500 is returned when the gateway encounters an unhandled internal
 icon: "server-crash"
 keywords:
   ["M500", "Manifest M500", "internal server error", "500 Internal Server Error", "5xx", "proxy crash", "Manifest server error", "self-hosted debugging"]
-canonical: "https://manifest.build/llm-gateway/docs/errors/M500"
+canonical: "https://manifest.build/docs/errors/M500"
 ---
 
 ## What you saw
 
 ```text
 [🦚 Manifest M500] Something broke on our end. Try again in a moment.
-See https://manifest.build/llm-gateway/docs/errors/M500
+See https://manifest.build/docs/errors/M500
 ```
 
 ## Why it happened
@@ -23,10 +23,10 @@ The gateway hit an unexpected error while handling your request. Usually that's 
 
 1. Retry. Most M500s are transient.
 2. On a self-hosted install, check the backend logs for the real stack trace.
-3. If it sticks around, [open an issue](https://github.com/mnfst/llm-gateway/issues) with the timestamp and your key name. That's enough for us to correlate it to the server log.
+3. If it sticks around, [open an issue](https://github.com/mnfst/manifest/issues) with the timestamp and your key name. That's enough for us to correlate it to the server log.
 
 ## Related
 
-- [Self-hosted setup](/llm-gateway/docs/self-hosted)
-- [Fallback](/llm-gateway/docs/llm-gateway#fallback)
-- [All error codes](/llm-gateway/docs/errors)
+- [Self-hosted setup](/self-hosted)
+- [Fallback](/llm-gateway#fallback)
+- [All error codes](/errors)

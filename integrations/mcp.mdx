@@ -22,7 +22,7 @@ keywords:
   <button type="button" data-deploy-mode="selfhosted">Self-hosted</button>
 </div>
 
-Manifest runs a remote [Model Context Protocol](https://modelcontextprotocol.io) server. Any MCP client, such as Claude, Cursor or VS Code, can connect to it, sign in with your Manifest account, and manage your workspace with tools: list keys, connect providers, change [routing](/llm-gateway/docs/llm-gateway), read the [request log](/llm-gateway/docs/request-logs), and more.
+Manifest runs a remote [Model Context Protocol](https://modelcontextprotocol.io) server. Any MCP client, such as Claude, Cursor or VS Code, can connect to it, sign in with your Manifest account, and manage your workspace with tools: list keys, connect providers, change [routing](/llm-gateway), read the [request log](/request-logs), and more.
 
 The server speaks MCP over HTTP and authenticates with **OAuth 2.1**. The client discovers Manifest's authorization server on its own, opens a browser consent screen the first time, and then holds a short-lived, revocable, workspace-scoped token.
 
@@ -118,7 +118,7 @@ The tool names are grouped below. Each is prefixed with `manifest_`. `read` tool
 | `manifest_tag_list`           | read   | List every tag name of the workspace with its values.                        |
 | `manifest_agent_env`          | write  | Return the `MANIFEST_AGENT_KEY` and `MANIFEST_AGENT_URL` export lines.       |
 
-`tags` is an object of `name: value` pairs, for example `{"project": "weflayr"}`. On `manifest_agent_update`, `set_tags` adds or changes tags and `unset_tags` removes them by name, for example `["team"]`: both leave the other tags as they are. `tags` replaces the key's tags, and `{}` removes them. The answer carries the key's `tags` and `tags_changed`. Every request of the key carries its tags. See [Tags](/llm-gateway/docs/tags).
+`tags` is an object of `name: value` pairs, for example `{"project": "weflayr"}`. On `manifest_agent_update`, `set_tags` adds or changes tags and `unset_tags` removes them by name, for example `["team"]`: both leave the other tags as they are. `tags` replaces the key's tags, and `{}` removes them. The answer carries the key's `tags` and `tags_changed`. Every request of the key carries its tags. See [Tags](/tags).
 
 ### Providers
 
@@ -135,7 +135,7 @@ The tool names are grouped below. Each is prefixed with `manifest_`. `read` tool
 | `manifest_agent_provider_enable`      | write  | Grant a provider connection to a key.                             |
 | `manifest_agent_provider_disable`     | write  | Revoke a provider connection from a key.                          |
 
-`manifest_provider_connect`, `manifest_provider_disconnect`, `manifest_agent_provider_enable` and `manifest_agent_provider_disable` pick one of a provider's connections with `connection`, its name. `manifest_agent_configure` takes `connection` too. The former names `label` and `key_label` are still accepted. See [Provider connection names](/llm-gateway/docs/connections).
+`manifest_provider_connect`, `manifest_provider_disconnect`, `manifest_agent_provider_enable` and `manifest_agent_provider_disable` pick one of a provider's connections with `connection`, its name. `manifest_agent_configure` takes `connection` too. The former names `label` and `key_label` are still accepted. See [Provider connection names](/connections).
 
 ### Routing
 
@@ -144,7 +144,7 @@ The tool names are grouped below. Each is prefixed with `manifest_`. `read` tool
 | `manifest_routing_status`         | read   | Report whether a key can route yet, and why not.                         |
 | `manifest_routing_fallbacks_get`  | read   | Read a tier's fallback chain.                                                |
 | `manifest_routing_custom_list`    | read   | List a key's custom (header-triggered) tiers.                            |
-| `manifest_routing_autofix_get`    | read   | Report whether [Autofix](/llm-gateway/docs/autofix) is effective for a key.               |
+| `manifest_routing_autofix_get`    | read   | Report whether [Autofix](/autofix) is effective for a key.               |
 | `manifest_routing_recording_get`  | read   | Report whether request recording is on for a key.                        |
 | `manifest_agent_configure`        | write  | Set the default route and fallbacks, or a custom tier, and toggle Autofix or recording. |
 | `manifest_routing_fallbacks_set`  | write  | Replace a tier's fallback chain.                                             |
@@ -164,7 +164,7 @@ The tool names are grouped below. Each is prefixed with `manifest_`. `read` tool
 | `manifest_page_layout_get`    | read   | The blocks an **Overview** page shows, in order, each with its width out of 12, and the hidden ones. |
 | `manifest_page_layout_update` | write  | Hide, show, move or resize one block of an **Overview** page, or reset the page. |
 
-The lists are `keys` and `requests`. The pages are `overview`, the global **Overview**, and `key_overview`, the **Overview** of a key, shared by every key. A change applies to the whole workspace. See [A column per tag](/llm-gateway/docs/tags#a-column-per-tag) and [Arrange the Overview](/llm-gateway/docs/observability#arrange-the-overview).
+The lists are `keys` and `requests`. The pages are `overview`, the global **Overview**, and `key_overview`, the **Overview** of a key, shared by every key. A change applies to the whole workspace. See [A column per tag](/tags#a-column-per-tag) and [Arrange the Overview](/observability#arrange-the-overview).
 
 ### Models, requests, and diagnostics
 

@@ -6,10 +6,10 @@
  *    must have its row in reference/environment-variables.mdx.
  * 2. ERROR-CODE invariant: any M### code cited in a docs page must
  *    have its page at errors/M###.mdx.
- * 3. TWIN invariant: every page exists twice, at the repo root and under
- *    llm-gateway/docs/. The root copy is the published one. The two must
- *    stay identical, so that a correction made in the wrong file is caught
- *    here instead of silently changing nothing on the site.
+ * 3. LINK invariant: a link from one page to another is written from the
+ *    site root, without the path the site is served under (/introduction,
+ *    not /docs/introduction). Mintlify adds that path to every link itself,
+ *    so a link that carries it points at a page that does not exist.
  *
  * Usage: node scripts/check-coherence.mjs
  * Exit 0 = GREEN, 1 = violations (each printed with file:line).
@@ -104,30 +104,20 @@ for (const f of files) {
   });
 }
 
-// --- Twin invariant --------------------------------------------------------
-// Mintlify publishes the root copy. The copy under llm-gateway/docs/ is dead
-// weight kept for now, and an edit made there alone changes nothing on the
-// site, so the two must match byte for byte.
-const TWIN_DIR = join(ROOT, "llm-gateway/docs");
-if (existsSync(TWIN_DIR)) {
-  const twins = walk(TWIN_DIR).map((f) => relative(TWIN_DIR, f));
-  for (const page of twins) {
-    const root = join(ROOT, page);
-    if (!existsSync(root)) {
-      violations.push(`llm-gateway/docs/${page}  has no twin at the repo root, so it is never published`);
-      continue;
+// --- Link invariant --------------------------------------------------------
+// Mintlify serves the site under a subpath (manifest.build/docs) and adds it
+// to every root-relative link, so /docs/x or /llm-gateway/docs/x in a page
+// would be rendered as /docs/docs/x.
+const PREFIXED_LINK_RE = /(?:\]\(|href=["'{]+)\/(?:llm-gateway\/)?docs\//g;
+for (const f of files) {
+  const rel = relative(ROOT, f);
+  if (!rel.endsWith(".mdx")) continue;
+  readFileSync(f, "utf8").split("\n").forEach((line, i) => {
+    if (PREFIXED_LINK_RE.test(line)) {
+      violations.push(`${rel}:${i + 1}  link carries the site's subpath; write it from the root (/page, not /docs/page)`);
     }
-    if (readFileSync(root, "utf8") !== readFileSync(join(TWIN_DIR, page), "utf8")) {
-      violations.push(`${page}  differs from llm-gateway/docs/${page} — edit both, the root copy is the published one`);
-    }
-  }
-  for (const f of walk(ROOT)) {
-    const rel = relative(ROOT, f);
-    if (rel.startsWith("llm-gateway/") || !rel.endsWith(".mdx")) continue;
-    if (!existsSync(join(TWIN_DIR, rel))) {
-      violations.push(`${rel}  has no twin under llm-gateway/docs/`);
-    }
-  }
+    PREFIXED_LINK_RE.lastIndex = 0;
+  });
 }
 
 const unique = [...new Set(violations)];

@@ -1,16 +1,16 @@
 ---
 title: "Environment variables"
-description: "Environment variables for a self-hosted Manifest LLM Gateway."
+description: "Environment variables for a self-hosted Manifest instance."
 icon: "settings"
 keywords:
   ["DATABASE_URL", "BETTER_AUTH_SECRET", "BETTER_AUTH_URL", "PORT", "BIND_ADDRESS", "THROTTLE_LIMIT", "MANIFEST_RATE_MAX_REQUESTS", "MANIFEST_CONCURRENCY_MAX", "EMAIL_PROVIDER", "Resend", "Mailgun", "SendGrid", "MANIFEST_TELEMETRY_DISABLED"]
-canonical: "https://manifest.build/llm-gateway/docs/reference/environment-variables"
+canonical: "https://manifest.build/docs/reference/environment-variables"
 ---
 
 The gateway reads its configuration from environment variables. In the bundled Docker setup these come from `~/manifest/.env`. For `docker run`, pass them with `-e`. For non-Docker installs, export them in the shell before launching the backend.
 
 <Note>
-  This page is for [self-hosted](/llm-gateway/docs/self-hosted) instances only. On [LLM Gateway
+  This page is for [self-hosted](/self-hosted) instances only. On [Manifest
   Cloud](https://app.manifest.build) there is no server to configure and no
   `.env` to edit — everything you can change lives in the dashboard.
 </Note>
@@ -24,7 +24,7 @@ The gateway reads its configuration from environment variables. In the bundled D
 | `BETTER_AUTH_URL` | No | `http://localhost:2099` | Public URL the dashboard is reachable on. Must match the browser URL |
 | `PORT` | No | `2099` | Dashboard port. Under the bundled compose file this sets both the published host port and the internal listener, and `BETTER_AUTH_URL` follows it |
 | `NODE_ENV` | No | `production` | Node environment. Telemetry is disabled when this isn't `production`. Fixed to `production` by the bundled compose file — the image is a production artifact |
-| `MANIFEST_MODE` | No | — | Marks the install as self-hosted when the gateway can't tell on its own. Accepted value: `selfhosted` (`local` is a legacy alias with the same effect). Unset, the gateway detects Docker, Podman, and Kubernetes automatically; some platforms hide the container, which is why the [Render](/llm-gateway/docs/deploy/render), [Koyeb](/llm-gateway/docs/deploy/koyeb), [Easypanel](/llm-gateway/docs/deploy/easypanel), and [AWS](/llm-gateway/docs/deploy/aws) guides set it |
+| `MANIFEST_MODE` | No | — | Marks the install as self-hosted when the gateway can't tell on its own. Accepted value: `selfhosted` (`local` is a legacy alias with the same effect). Unset, the gateway detects Docker, Podman, and Kubernetes automatically; some platforms hide the container, which is why the [Render](/deploy/render), [Koyeb](/deploy/koyeb), [Easypanel](/deploy/easypanel), and [AWS](/deploy/aws) guides set it |
 
 ## Network & security
 
@@ -56,16 +56,16 @@ How the gateway talks to upstream providers.
 
 | Variable | Default | Description |
 |---|---|---|
-| `PROVIDER_TIMEOUT_MS` | `180000` | Per-attempt timeout (ms) for upstream requests. A hung provider surfaces as a synthetic `504` and triggers the next [fallback](/llm-gateway/docs/llm-gateway#fallback). Set it strictly below your client's own timeout; slow local models may need it raised |
+| `PROVIDER_TIMEOUT_MS` | `180000` | Per-attempt timeout (ms) for upstream requests. A hung provider surfaces as a synthetic `504` and triggers the next [fallback](/llm-gateway#fallback). Set it strictly below your client's own timeout; slow local models may need it raised |
 | `STREAM_WARMUP_MS` | `15000` | How long to wait for the first streamed chunk before falling back to the next model |
-| `MANIFEST_RATE_MAX_REQUESTS` | `200` | Max gateway requests per workspace per minute. Above it, requests fail with [M201](/llm-gateway/docs/errors/M201). Must be a positive integer; any other value keeps the default |
-| `MANIFEST_IP_RATE_MAX_REQUESTS` | `500` | Max gateway requests per client IP per minute. Above it, requests fail with [M202](/llm-gateway/docs/errors/M202). Must be a positive integer; any other value keeps the default |
-| `MANIFEST_CONCURRENCY_MAX` | `10` | Max requests a workspace can have in flight at once. A streamed response holds its slot until the stream ends. Above it, requests fail with [M203](/llm-gateway/docs/errors/M203). Must be a positive integer; any other value keeps the default |
+| `MANIFEST_RATE_MAX_REQUESTS` | `200` | Max gateway requests per workspace per minute. Above it, requests fail with [M201](/errors/M201). Must be a positive integer; any other value keeps the default |
+| `MANIFEST_IP_RATE_MAX_REQUESTS` | `500` | Max gateway requests per client IP per minute. Above it, requests fail with [M202](/errors/M202). Must be a positive integer; any other value keeps the default |
+| `MANIFEST_CONCURRENCY_MAX` | `10` | Max requests a workspace can have in flight at once. A streamed response holds its slot until the stream ends. Above it, requests fail with [M203](/errors/M203). Must be a positive integer; any other value keeps the default |
 | `OLLAMA_HOST` | `http://localhost:11434` | Base URL for a local Ollama server. In Docker, set it to `http://host.docker.internal:11434` |
 
 ## Request recordings
 
-Storage and retention for [request logs](/llm-gateway/docs/request-logs). The bundled Docker setup already sets the filesystem path and mounts a volume for it, so a default install needs none of these.
+Storage and retention for [request logs](/request-logs). The bundled Docker setup already sets the filesystem path and mounts a volume for it, so a default install needs none of these.
 
 | Variable | Default | Description |
 |---|---|---|
@@ -87,7 +87,7 @@ Storage and retention for [request logs](/llm-gateway/docs/request-logs). The bu
 
 ## Autofix
 
-[Autofix](/llm-gateway/docs/autofix) works with zero configuration; `AUTOFIX_GLOBAL_ENABLED=false` is the kill switch.
+[Autofix](/autofix) works with zero configuration; `AUTOFIX_GLOBAL_ENABLED=false` is the kill switch.
 
 | Variable | Default | Description |
 |---|---|---|
@@ -99,9 +99,9 @@ Storage and retention for [request logs](/llm-gateway/docs/request-logs). The bu
 
 ## Email
 
-Used for both Better Auth transactional emails (signup verification, password reset) **and** [threshold alerts](/llm-gateway/docs/observability#spend-alerts). Set one provider block.
+Used for both Better Auth transactional emails (signup verification, password reset) **and** [threshold alerts](/observability#spend-alerts). Set one provider block.
 
-A provider saved on a key's [Limits page](/llm-gateway/docs/observability#email-delivery) takes precedence for threshold alerts. These variables stay the only path for verification and password-reset email.
+A provider saved on a key's [Limits page](/observability#email-delivery) takes precedence for threshold alerts. These variables stay the only path for verification and password-reset email.
 
 | Variable | Description |
 |---|---|
@@ -148,7 +148,7 @@ Subscription OAuth (ChatGPT, Claude, MiniMax) uses gateway-provided client IDs b
 
 | Variable | Default | Description |
 |---|---|---|
-| `MANIFEST_TELEMETRY_DISABLED` | unset | Set to `1` to disable [anonymous telemetry](/llm-gateway/docs/reference/telemetry) |
+| `MANIFEST_TELEMETRY_DISABLED` | unset | Set to `1` to disable [anonymous telemetry](/reference/telemetry) |
 | `TELEMETRY_ENDPOINT` | `https://telemetry.manifest.build/...` | Send reports to your own endpoint |
 | `MANIFEST_PUBLIC_STATS` | `false` | Set `true` to expose `/api/v1/public/*` aggregate stats without auth |
 
@@ -172,7 +172,7 @@ Sentry is opt-in and stays off unless you give it a DSN.
 
 | Variable | Default | Description |
 |---|---|---|
-| `MANIFEST_VERSION` | `latest` | Image tag the bundled compose file pulls. Set `6` to follow a major line, or `6.18.0` to pin one release. Docker Compose substitutes it into the image name; the app itself never reads it. See [Image tags](/llm-gateway/docs/self-hosted#image-tags) |
+| `MANIFEST_VERSION` | `latest` | Image tag the bundled compose file pulls. Set `6` to follow a major line, or `6.18.0` to pin one release. Docker Compose substitutes it into the image name; the app itself never reads it. See [Image tags](/self-hosted#image-tags) |
 
 ## Postgres bundled volume
 
