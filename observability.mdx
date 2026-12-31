@@ -8,8 +8,8 @@ canonical: "https://manifest.build/docs/observability"
 ---
 
 <div className="deploy-mode-toggle" role="group" aria-label="Deployment mode">
-  <button type="button" data-deploy-mode="cloud">Cloud</button>
   <button type="button" data-deploy-mode="selfhosted">Self-hosted</button>
+  <button type="button" data-deploy-mode="cloud">Cloud</button>
 </div>
 
 Every request through the gateway is recorded: which model served it, what it cost, how long it took, and what failed. The dashboard is built on that record, and you can query the same numbers from your own code.
@@ -117,12 +117,6 @@ Alerts are evaluated hourly, so an email can lag the threshold by up to an hour.
 
 ### Email delivery
 
-<div data-deploy="cloud">
-
-Alerts go to your account email. Check it's current in your profile settings.
-
-</div>
-
 <div data-deploy="selfhosted">
 
 On the **Limits** page, under **Configure email provider**, pick Resend, Mailgun, or SendGrid. Enter the API key. Mailgun also asks for a sending domain. **Notification email** defaults to your account email; change it to send alerts elsewhere. **Test & Connect** sends a real test email and saves nothing if it fails. The saved provider appears as a card on the same page, where you can edit or remove it.
@@ -135,12 +129,18 @@ Without an email provider from either path, alerts are skipped. Blocking rules s
 
 </div>
 
+<div data-deploy="cloud">
+
+Alerts go to your account email. Check it's current in your profile settings.
+
+</div>
+
 ## Reading usage from your own code
 
 A key can query its own numbers with its `mnfst_` secret, which is useful for showing a budget in your own UI or stopping work before a limit blocks you.
 
 ```bash
-curl https://app.manifest.build/api/v1/agent/usage \
+curl http://localhost:2099/api/v1/agent/usage \
   -H "Authorization: Bearer mnfst_YOUR_KEY"
 ```
 
@@ -151,11 +151,17 @@ curl https://app.manifest.build/api/v1/agent/usage \
 
 <div data-deploy="selfhosted">
 
-Self-hosted installs swap the base URL for their own host.
+Replace `http://localhost:2099` with your gateway's address.
 
 ## Anonymous telemetry
 
 Separately from your dashboard, each self-hosted install sends a small daily report so the project can see version adoption and which providers deserve attention. It's aggregates only, never prompts or content, and one environment variable turns it off. Full field list and opt-out: [Data and telemetry](/reference/telemetry).
+
+</div>
+
+<div data-deploy="cloud">
+
+On Manifest Cloud, the base URL is `https://app.manifest.build`.
 
 </div>
 

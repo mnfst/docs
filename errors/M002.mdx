@@ -22,7 +22,7 @@ The `Authorization` header is there, but the token after `Bearer ` is blank. The
 ## How to fix it
 
 1. Log the value your client sends right before the request to confirm the token is actually empty.
-2. Check your env vars or config file. If the key is missing, generate one from the [dashboard](https://app.manifest.build).
+2. Check your env vars or config file. If the key is missing, generate one from the dashboard.
 3. Set `Authorization: Bearer mnfst_<your-key>` and retry.
 
 ## Related

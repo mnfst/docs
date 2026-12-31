@@ -29,8 +29,8 @@ The package was called `mnfst-gateway-cli` before. That name still gets every re
 `mnfst login` opens your browser to an authorization page. Sign in, click **Authorize**, and the CLI stores a token for that host. Tokens are per host and stored in `~/.config/manifest/config.json` with mode `0600`.
 
 ```bash
-mnfst login
-mnfst login --url http://localhost:2099   # a self-hosted instance
+mnfst login --url http://localhost:2099   # your gateway's address
+mnfst login                               # Manifest Cloud (existing accounts)
 ```
 
 For scripts and agents, pass the token instead of opening a browser. The secret never goes on the command line:

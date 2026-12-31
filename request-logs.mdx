@@ -8,8 +8,8 @@ canonical: "https://manifest.build/docs/request-logs"
 ---
 
 <div className="deploy-mode-toggle" role="group" aria-label="Deployment mode">
-  <button type="button" data-deploy-mode="cloud">Cloud</button>
   <button type="button" data-deploy-mode="selfhosted">Self-hosted</button>
+  <button type="button" data-deploy-mode="cloud">Cloud</button>
 </div>
 
 The [Requests page](/observability) tells you what a request cost and which model served it. Request logs tell you what was actually said: the body the gateway sent to the provider, and the body that came back. The dashboard calls this feature **Logs**.
@@ -57,8 +57,8 @@ Recordings are deleted on a schedule. The metadata row in the request log stays;
 
 | Deployment | Retention |
 |---|---|
-| Cloud Pro | 365 days |
 | Self-hosted | 365 days |
+| Cloud Pro | 365 days |
 
 Cloud keeps 365 days only while the Pro subscription is active or in a trial. A canceled workspace, or one whose payment failed, drops to 7 days, and the nightly cleanup applies that on its next run, deleting everything older than 7 days.
 

@@ -8,8 +8,8 @@ canonical: "https://manifest.build/docs/autofix"
 ---
 
 <div className="deploy-mode-toggle" role="group" aria-label="Deployment mode">
-  <button type="button" data-deploy-mode="cloud">Cloud</button>
   <button type="button" data-deploy-mode="selfhosted">Self-hosted</button>
+  <button type="button" data-deploy-mode="cloud">Cloud</button>
 </div>
 
 Some requests fail because of the request, not the model. A parameter the provider doesn't accept, a tool schema in the wrong shape, a model name that moved. Switching to a fallback model doesn't help, because the next model rejects the same body.
@@ -71,15 +71,15 @@ The **New key** dialog has an **Autofix** toggle under **Advanced settings**, a 
 
 A key that existed before Autofix keeps its state: the gateway never flips the toggle for you.
 
-<div data-deploy="cloud">
-
-On Manifest Cloud, Autofix is already on for those keys. You can switch it off for any of them on its **Settings** page.
-
-</div>
-
 <div data-deploy="selfhosted">
 
 Enable each one from its **Settings** page.
+
+</div>
+
+<div data-deploy="cloud">
+
+On Manifest Cloud, Autofix is already on for those keys. You can switch it off for any of them on its **Settings** page.
 
 </div>
 
@@ -89,17 +89,17 @@ Enable each one from its **Settings** page.
 
 ## Your data
 
-<div data-deploy="cloud">
-
-Here is exactly what Autofix sends to the healing service, and when nothing is sent.
-
-</div>
-
 <div data-deploy="selfhosted">
 
 Self-hosting is often a privacy choice, so here is exactly what leaves your machine, and when nothing does.
 
 The first time you enable Autofix, your install records a one-time consent: enabling it means you agree that failing requests are sent to the hosted healing service, as set out in the [terms](https://manifest.build/terms/). Any enable path records it. Your install identifies itself with an anonymous install id, the same id [telemetry](/reference/telemetry) uses.
+
+</div>
+
+<div data-deploy="cloud">
+
+Here is exactly what Autofix sends to the healing service, and when nothing is sent.
 
 </div>
 

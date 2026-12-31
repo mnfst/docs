@@ -9,8 +9,8 @@ canonical: "https://manifest.build/docs/introduction"
 ---
 
 <div className="deploy-mode-toggle" role="group" aria-label="Deployment mode">
-  <button type="button" data-deploy-mode="cloud">Cloud</button>
   <button type="button" data-deploy-mode="selfhosted">Self-hosted</button>
+  <button type="button" data-deploy-mode="cloud">Cloud</button>
 </div>
 
 Manifest connects the models and subscriptions you already use behind one OpenAI- and Anthropic-compatible endpoint.
@@ -43,30 +43,53 @@ Send `auto` to apply your routing rules and fallbacks, or name a model to send t
   </Card>
 </CardGroup>
 
-## Cloud or self-hosted?
+## Where Manifest runs
 
-The gateway is open source and runs two ways. Both speak the same API, so pointing a client at one or the other is a URL change.
+Manifest is open source and runs on infrastructure you control, with no request limit. It reaches every provider, including [local models](/providers/local-models) on your machine.
 
 <CardGroup cols={2}>
-  <Card title="Manifest Cloud" icon="cloud" href="https://app.manifest.build">
-    Runs on our servers. Sign up, connect a provider, and you're routing.
-    Recommended if you're starting out.
+  <Card title="Docker" icon="docker" href="/self-hosted">
+    One command on your own machine or server. The quickest way to try
+    Manifest.
   </Card>
-  <Card title="Self-hosting" icon="server" href="/deploy">
-    Runs on infrastructure you control: Docker on your own machine, a managed
-    platform like Railway, your AWS or GCP account, or a server panel.
+  <Card title="Other self-hosting paths" icon="server" href="/deploy">
+    A managed platform like Railway, your AWS or GCP account, or a server
+    panel.
   </Card>
 </CardGroup>
 
-On Cloud there is nothing to install or configure on a server. You sign up, connect your providers, and point your agent or app at the gateway URL. Routing, limits, [Autofix](/autofix), and alerts are settings in the dashboard. The [environment variables](/reference/environment-variables) throughout these docs apply only to a self-hosted gateway.
-
-Cloud is a paid service: $19/month, with unlimited routed requests and 365 days of history. A workspace without a subscription does not route requests and gets [M204](/errors/M204). Cloud also can't reach [local models](/providers/local-models) running on your machine. A self-hosted instance is free, has no request limit and reaches local models.
+<Note>
+  Manifest Cloud is closed to new accounts. If you already have one, sign in at [app.manifest.build](https://app.manifest.build): your workspace, keys and history are there. Pages with a **Self-hosted / Cloud** switch show what differs on Cloud, and the [environment variables](/reference/environment-variables) throughout these docs apply only to a self-hosted gateway.
+</Note>
 
 ## Your first request
 
+<div data-deploy="selfhosted">
+
+Install the gateway with one command:
+
+```bash
+bash <(curl -sSL https://raw.githubusercontent.com/mnfst/manifest/main/docker/install.sh)
+```
+
+Open [http://localhost:2099](http://localhost:2099) and create the admin account. It starts with one key named **default** and no provider yet: [connect a provider and give the key a model](/self-hosted#first-request). The gateway address is `http://localhost:2099/v1`, and the key's secret starts with `mnfst_`. Any OpenAI-compatible tool works with these two values.
+
+```bash
+curl -X POST http://localhost:2099/v1/chat/completions \
+  -H "Authorization: Bearer mnfst_YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "auto", "messages": [{"role": "user", "content": "Hello"}]}'
+```
+
+`auto` asks the gateway to route the request. The request appears on the **Requests** page with the model that served it and its cost.
+
+[Docker](/self-hosted) covers the other install options, upgrades and backups. [Deploy](/deploy) lists the managed platforms and cloud accounts.
+
+</div>
+
 <div data-deploy="cloud">
 
-Sign up at [app.manifest.build](https://app.manifest.build). Your account starts with a key named **default**, and a guided setup asks one thing first: connect a provider. Then test its models, give your default tier a model to route to, and connect a platform. The last step shows the gateway address and the key's secret, which starts with `mnfst_`, plus a **Send a test request** button. Any OpenAI-compatible tool works with these two values. A key you create later reuses the providers your workspace already has.
+Sign in at [app.manifest.build](https://app.manifest.build) with your existing account. The gateway address is `https://app.manifest.build/v1`, and each key has a secret that starts with `mnfst_`. Any OpenAI-compatible tool works with these two values.
 
 ```bash
 curl -X POST https://app.manifest.build/v1/chat/completions \
@@ -75,12 +98,6 @@ curl -X POST https://app.manifest.build/v1/chat/completions \
   -d '{"model": "auto", "messages": [{"role": "user", "content": "Hello"}]}'
 ```
 
-`auto` asks the gateway to route the request. The request appears on the **Requests** page with the model that served it and its cost.
-
-</div>
-
-<div data-deploy="selfhosted">
-
-Install the gateway first. [Self-hosted](/self-hosted) covers Docker and the managed platforms. Your instance starts empty. [First request](/self-hosted#first-request) takes you from there to a routed request against `http://localhost:2099/v1`.
+`auto` asks the gateway to route the request. The request appears on the **Requests** page with the model that served it and its cost. A workspace without a subscription does not route requests and gets [M204](/errors/M204).
 
 </div>

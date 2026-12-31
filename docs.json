@@ -74,7 +74,7 @@
   "navbar": {
     "links": [
       {
-        "label": "Open dashboard",
+        "label": "Cloud sign in",
         "href": "https://app.manifest.build"
       },
       {

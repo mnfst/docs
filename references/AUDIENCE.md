@@ -32,7 +32,10 @@ need this to succeed?"
 
 - Any section whose instructions differ between cloud and self-hosted
   uses the toggle (`js/deploy-mode-toggle.js`). Default view:
-  Cloud.
+  Self-hosted, and the self-hosted side comes first in the page source.
+  Cloud is closed to new accounts: no page invites the reader to sign
+  up there, and the cloud side only says what differs for an existing
+  account.
 - The chosen mode is sticky: a user who picked Self-hosted keeps
   seeing Self-hosted while navigating.
 - A page that mixes both modes in one flow without the toggle is a

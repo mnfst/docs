@@ -1,4 +1,4 @@
-// Cloud / Self-hosted content toggle.
+// Self-hosted / Cloud content toggle. Self-hosted is the default view.
 // Pages opt in by including a .deploy-mode-toggle control and wrapping
 // mode-specific content in [data-deploy="cloud"] / [data-deploy="selfhosted"].
 // The chosen mode lives as a class on <html>, so it survives SPA navigation,
@@ -24,16 +24,16 @@
     document.documentElement.classList.add('deploy-' + mode);
   }
 
-  var saved = 'cloud';
+  var saved = 'selfhosted';
   try {
-    saved = localStorage.getItem(STORAGE_KEY) || 'cloud';
+    saved = localStorage.getItem(STORAGE_KEY) || 'selfhosted';
   } catch (e) {}
-  apply(saved === 'selfhosted' ? 'selfhosted' : 'cloud');
+  apply(saved === 'cloud' ? 'cloud' : 'selfhosted');
 
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-deploy-mode]');
     if (!btn) return;
-    var mode = btn.getAttribute('data-deploy-mode') === 'selfhosted' ? 'selfhosted' : 'cloud';
+    var mode = btn.getAttribute('data-deploy-mode') === 'cloud' ? 'cloud' : 'selfhosted';
     apply(mode);
     try {
       localStorage.setItem(STORAGE_KEY, mode);
