@@ -88,13 +88,25 @@ A ⚠ next to a connection means it cannot serve requests: it is disconnected, t
 
 Searching for a provider also shows your connections to it.
 
+## The Providers page
+
+The **Providers** page, in the sidebar, lists every connection of your account in a table: its provider, its connection name, how it is paid (**Pay per use**, **Subscription** or **Local**), its status, how many of its models are on, and its cost or its tokens over the last 30 days. A provider you connected with a key and with a subscription has two lines.
+
+Click a provider's name to open the page of that connection. The menu at the end of a line holds **Choose models**, **Replace key** (or **Sign in again**), **Add a key** or **Add a subscription** to connect the same provider once more, and **Remove**.
+
 ## Add a provider
 
-Click **+ Add** at the top of the page, pick the provider under **Subscriptions**, **Pay per use** or **Local**, then sign in or paste a key. **Add a custom provider** connects any endpoint compatible with OpenAI or Anthropic. Every key can use the new connection.
+Click **Add a provider** on the **Providers** page, or **+ Add** at the top of the Models page. The panel goes by steps:
+
+1. Choose how to connect: **API key**, **Custom provider**, **Local** or **Subscription**. A custom provider is any endpoint compatible with OpenAI or Anthropic.
+2. Pick the provider. A search narrows the list.
+3. Sign in or paste a key.
+
+Every key can use the new connection.
 
 If the provider refuses the key, nothing is saved: correct the key and connect again.
 
-A provider added this way starts with every model on. A provider connected from the **Get** button of a model starts with that model only. In both cases, the list of its models opens next.
+A provider added this way starts with every model on, and the models it adds later are on too. The panel says so, and **Manage its models** opens the Models page on that connection, where you turn models off. A provider connected from the **Get** button of a model starts with that model only, and the list of its models opens next.
 
 ## Choose the models of a connection
 
