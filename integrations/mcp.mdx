@@ -19,27 +19,27 @@ canonical: "https://manifest.build/docs/integrations/mcp"
 ---
 
 <div className="deploy-mode-toggle" role="group" aria-label="Deployment mode">
-  <button type="button" data-deploy-mode="cloud">Cloud</button>
   <button type="button" data-deploy-mode="selfhosted">Self-hosted</button>
+  <button type="button" data-deploy-mode="cloud">Cloud</button>
 </div>
 
 Manifest runs a remote [Model Context Protocol](https://modelcontextprotocol.io) server. Any MCP client, such as Claude, Cursor or VS Code, can connect to it, sign in with your Manifest account, and manage your workspace with tools: list keys, connect providers, change [routing](/llm-gateway), read the [request log](/request-logs), and more.
 
 The server speaks MCP over HTTP and authenticates with **OAuth 2.1**. The client discovers Manifest's authorization server on its own, opens a browser consent screen the first time, and then holds a short-lived, revocable, workspace-scoped token.
 
-<div data-deploy="cloud">
-
-| Field        | Value                                          |
-| ------------ | ---------------------------------------------- |
-| **Server URL** | `https://app.manifest.build/api/v1/mcp`       |
-
-</div>
-
 <div data-deploy="selfhosted">
 
 | Field        | Value                                                              |
 | ------------ | ------------------------------------------------------------------ |
 | **Server URL** | `{your origin}/api/v1/mcp`, for example `http://localhost:2099/api/v1/mcp` |
+
+</div>
+
+<div data-deploy="cloud">
+
+| Field        | Value                                          |
+| ------------ | ---------------------------------------------- |
+| **Server URL** | `https://app.manifest.build/api/v1/mcp`       |
 
 </div>
 
@@ -57,7 +57,7 @@ The tools act on the workspace of the user who authorized the client. They are t
     {
       "mcpServers": {
         "manifest": {
-          "url": "https://app.manifest.build/api/v1/mcp"
+          "url": "http://localhost:2099/api/v1/mcp"
         }
       }
     }

@@ -61,7 +61,7 @@ The header key is yours to choose (lowercase letters, numbers, and hyphens). A f
 import OpenAI from "openai";
 
 const client = new OpenAI({
-  baseURL: "https://app.manifest.build/v1",
+  baseURL: "http://localhost:2099/v1",
   apiKey: "mnfst_YOUR_KEY",
   defaultHeaders: { "x-manifest-tier": "batch" }, // your tier's key and value
 });
@@ -79,7 +79,7 @@ Create as many tiers as you need, each with its own model and parameters. This i
 To skip routing for a single request, send a real model ID instead of `auto`. The gateway forwards it straight to that model's provider, with no tier lookup and no fallbacks. A matching [custom tier](#custom-tiers) header is the exception. The request then runs on the tier's model and the tier's fallbacks. Call [`GET /v1/models`](/reference/api#listing-models) to list the model IDs your key can reach.
 
 ```bash
-curl -X POST https://app.manifest.build/v1/chat/completions \
+curl -X POST http://localhost:2099/v1/chat/completions \
   -H "Authorization: Bearer mnfst_YOUR_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -148,7 +148,7 @@ When a fallback succeeds, the response carries `X-Manifest-Fallback-From` (the p
 A limit rule can block requests as well as email you. A rule targets a key or a [tag value](/tag-limits). When a rule's action includes blocking and its target is over its threshold for the current period, the gateway returns [M200](/errors/M200) as an HTTP `200` response whose assistant message carries the block text, so your agent keeps flowing instead of throwing:
 
 ```text
-[🦚 Manifest M200] Limit reached: $10.00 per day for key support-bot. $12.50 used. Adjust it here: https://app.manifest.build/keys/support-bot/guardrails
+[🦚 Manifest M200] Limit reached: $10.00 per day for key support-bot. $12.50 used. Adjust it here: http://localhost:2099/keys/support-bot/guardrails
 ```
 
 The check runs before any provider is contacted, so a blocked request costs nothing. The block clears on its own at the start of the next period, or immediately if you raise the threshold.
@@ -172,11 +172,11 @@ Set up the gateway once, on your primary agent. In OpenClaw and Hermes, a sub-ag
 To give one OpenClaw agent its own routing and spend tracking, add its key under another provider name:
 
 ```bash
-openclaw config set models.providers.manifest-research '{"baseUrl":"https://app.manifest.build/v1","api":"openai-completions","apiKey":"mnfst_YOUR_SECOND_KEY","models":[{"id":"auto","name":"Manifest Auto"}]}'
+openclaw config set models.providers.manifest-research '{"baseUrl":"http://localhost:2099/v1","api":"openai-completions","apiKey":"mnfst_YOUR_SECOND_KEY","models":[{"id":"auto","name":"Manifest Auto"}]}'
 openclaw gateway restart
 ```
 
-Then set that agent's model to `manifest-research/auto` in its [OpenClaw agent settings](https://docs.openclaw.ai/gateway/config-agents/entries-and-multi-agent). The other agents keep using `manifest/auto`. On a self-hosted install, replace the base URL with your own.
+Then set that agent's model to `manifest-research/auto` in its [OpenClaw agent settings](https://docs.openclaw.ai/gateway/config-agents/entries-and-multi-agent). The other agents keep using `manifest/auto`. Replace the base URL with your gateway's address. On Manifest Cloud it is `https://app.manifest.build/v1`.
 
 In Hermes, each [profile](https://hermesagent.com/docs/user-guide/profiles) has its own config, so you can give each one its own `mnfst_` key. If you set `delegation.provider` in a profile, its sub-agents go to that provider instead of the gateway.
 

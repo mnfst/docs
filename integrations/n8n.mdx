@@ -8,8 +8,8 @@ canonical: "https://manifest.build/docs/integrations/n8n"
 ---
 
 <div className="deploy-mode-toggle" role="group" aria-label="Deployment mode">
-  <button type="button" data-deploy-mode="cloud">Cloud</button>
   <button type="button" data-deploy-mode="selfhosted">Self-hosted</button>
+  <button type="button" data-deploy-mode="cloud">Cloud</button>
 </div>
 
 The gateway ships as a verified n8n community node, [`n8n-nodes-manifest`](https://www.npmjs.com/package/n8n-nodes-manifest). It installs from n8n's own **Community Nodes** screen on n8n Cloud and on self-hosted n8n alike, and gives you two nodes:
@@ -45,20 +45,20 @@ The Chat Model sub-node needs an n8n version that ships `@n8n/ai-node-sdk` (2026
 
 Both nodes share one **Manifest API** credential with two fields.
 
-<div data-deploy="cloud">
-
-| Field        | Value                                                                 |
-| ------------ | --------------------------------------------------------------------- |
-| **Base URL** | `https://app.manifest.build`                                          |
-| **API Key**  | The key's secret, starting with `mnfst_`, from the key's **Settings** page |
-
-</div>
-
 <div data-deploy="selfhosted">
 
 | Field        | Value                                                                 |
 | ------------ | --------------------------------------------------------------------- |
 | **Base URL** | The origin of your instance, for example `http://192.168.1.20:2099`   |
+| **API Key**  | The key's secret, starting with `mnfst_`, from the key's **Settings** page |
+
+</div>
+
+<div data-deploy="cloud">
+
+| Field        | Value                                                                 |
+| ------------ | --------------------------------------------------------------------- |
+| **Base URL** | `https://app.manifest.build`                                          |
 | **API Key**  | The key's secret, starting with `mnfst_`, from the key's **Settings** page |
 
 </div>
