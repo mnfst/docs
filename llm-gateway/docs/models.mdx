@@ -1,20 +1,19 @@
 ---
 title: "Models"
-description: "Browse every model the gateway can serve, compare prices and providers, and see the models you use."
+description: "See the models of your providers, turn them on or off, and browse the catalog of every model the gateway can serve."
 icon: "boxes"
 keywords:
   ["models", "model list", "model catalog", "find a model", "model prices", "mnfst store list", "manifest_store_list", "model page", "which keys use a model", "mnfst store keys", "active models", "my connections", "replace API key", "add a provider", "choose models", "activate all", "mnfst provider models", "manifest_provider_models_update", "limit models", "restrict a key", "allowed models", "mnfst agent models", "manifest_agent_models_update"]
 canonical: "https://manifest.build/llm-gateway/docs/models"
 ---
 
-The **Models** page lists every model the gateway can serve. A model has one line per provider that serves it, and one per way to pay that provider.
+The **Models** page lists the models of the providers you are connected to, on or off. A model has one line per provider that serves it, and one per way to pay that provider. A model you turn off stays in the list, so you turn it on again from the same place.
 
-## The two tabs
+## The model catalog
 
-- **Active** shows the lines you use through your connections
-- **All** shows every line, connected or not
+**Browse the model catalog**, at the top of the Models page, opens every model the gateway can serve, connected or not. A line there ends with **Get** until a connection serves it. **← Models** goes back to your models.
 
-The page opens on **Active** once you use a model, and on **All** before that. The number next to each tab counts the lines that match your search and filters.
+When your search or filters match nothing in your models, the page says how many lines the model catalog has for them, and **See them in the model catalog** opens the catalog with the same filters.
 
 ## What a line shows
 
@@ -22,12 +21,14 @@ The page opens on **Active** once you use a model, and on **All** before that. T
 |---|---|
 | Model | The model, with the logo of the company that makes it |
 | Provider | The provider of this line |
+| Connection name | The connections of your account that serve this line. A connection made without a name is called **Default** |
 | Paid by | **Pay per use**, **Subscription** or **Local** |
 | Price / 1M | Dollars per million input and output tokens. **Included** means a subscription covers it |
 | Usage (30d) | What your account spent on this line over the last 30 days: dollars for pay per use, tokens for a subscription or a local model |
+| Used by | How many keys use this line. Hover the number to read their names |
 | Context | The largest number of tokens in one request, with this provider |
 | Features | An icon each for reasoning, tools, vision, audio and video. Hover one to read its name |
-| Active | **Get** when no connection serves the line, a switch once one does |
+| Status | A switch, on or off. In the model catalog, **Get** when no connection serves the line |
 
 A dash means no source publishes the value.
 
@@ -43,10 +44,11 @@ When a key routes to the model, turning it off saves nothing yet. The models of 
 
 Click a line to open the model from the provider of that line, next to the list. The arrows at the top of the panel open the same content on a page of its own, with an address you can share.
 
-The panel opens with a card: the logo of the model, its name, what it reads and returns, and the button. Under the card, its price and context with this provider, what it returns and its features stand side by side. Then:
+The panel opens with a dark card: the logo of the model, its name, and what it reads and returns. When you are connected to this provider, **Status** at the top right of the card is a switch that turns the model on or off. Under the card, its price and context with this provider, what it returns and its features stand side by side. Then:
 
-- **Provider** has the line of this provider: how it is paid, whether it is connected, and the same **Get** button or switch as the list. Once the provider is connected, the **Name to send** follows: what an agent that asks for this model by name writes in `model`, with a button to copy it
-- **Other providers with this model** lists the other ways to get it. Click one to open its page
+- **Name to send** is what an agent that asks for this model by name writes in `model`, with a button to copy it. It shows once the provider is connected
+- **Provider** has the provider of this line, the name of each connection that serves it, and how it is paid. It says **Not connected** when you have no connection with it
+- **Providers with this model** is a table of every provider that has the model: how it is paid, its price, your usage over 30 days, the connection names, and the **Model status** (a switch, or **Get**). The line of this page is highlighted. Click another provider's name to open its page
 
 The **Usage** tab follows once a key uses the model with this provider, or once it served requests in the last 30 days. It shows what your account does with it: attempts, success rate, tokens and cost, a chart per key, and the keys that route to the model or call it by name. Pick a period, a connection or a key to narrow it. **Manage** on a key's line opens its routing: the rules that hold the model are highlighted for 3 seconds. The gear arranges the blocks, as on the [Overview](/llm-gateway/docs/observability#arrange-the-overview). The tab shows when a key uses the model or when the model served requests in the last 30 days
 
@@ -56,20 +58,20 @@ The button of the card depends on where you stand:
 
 | Button | When | What it does |
 |---|---|---|
-| **Get this model** | You have no connection with this provider | Asks for the key or sign-in of this provider, then turns on this model only. To get it elsewhere, open a line of **Other providers with this model** |
-| **Get this model** | You are connected to this provider and the model is off | Turns the model on |
-| **Use this model** | The model is active and no key uses it | Asks which key, which provider when several serve it, and whether the model is the main model of the key or its last fallback. The message that confirms it has **Undo** |
+| **Get this model** | You have no connection with this provider | Asks for the key or sign-in of this provider, then turns on this model only |
+| None | You are connected to this provider and the model is off | Turn it on with **Status**, at the top right of the card |
+| **Use this model** | The model is on and no key uses it | Asks which key, which provider when several serve it, and whether the model is the main model of the key or its last fallback. The message that confirms it has **Undo** |
 | None | A key uses the model | |
 
 ## Search and filters
 
 Search by model, maker or provider. The filters are on the left, or behind the **Filters** button on a small screen: provider, how it is paid, what it returns, price, features and context.
 
-Filters add up. Two values of one filter match either value, except **Features**, where a model must have them all. Every filter in use shows as a chip above the list, with a cross that takes it off. On the **Active** tab, the first chip says the list only holds the models you use: its cross opens **All**. The page address holds your filters, so you can share or bookmark a filtered list.
+Filters add up. Two values of one filter match either value, except **Features**, where a model must have them all. Every filter in use shows as a chip above the list, with a cross that takes it off. The page address holds your filters, so you can share or bookmark a filtered list.
 
 ## Your connections
 
-A connection is one subscription, one API key or one local server. The **Providers** filter, at the top of the filters, lists the providers you are connected to first, each marked **Connected**.
+A connection is one subscription, one API key or one local server. On the Models page, the **My providers** filter, at the top of the filters, lists the providers you are connected to. A provider with several connections says how many. In the model catalog, the same filter is called **Providers**: it lists every provider, yours first, each marked **Connected**.
 
 Tick one to see only its models. A card above the list then names each fact about its connection, one card per connection when the provider has several: its name, how it is paid, its models, its cost or its tokens over 30 days, its attempts and when it was last used. It also holds what you can do with it:
 
@@ -98,15 +100,15 @@ Click a provider's name to open the page of that connection. The menu at the end
 
 Click **Add a provider** on the **Providers** page, or **+ Add** at the top of the Models page. The panel goes by steps:
 
-1. Choose how to connect: **API key**, **Custom provider**, **Local** or **Subscription**. A custom provider is any endpoint compatible with OpenAI or Anthropic.
-2. Pick the provider. A search narrows the list.
+1. Choose how to connect, each a card with its icon: **API key**, **Custom provider**, **Local** or **Subscription**. A custom provider is any endpoint compatible with OpenAI or Anthropic.
+2. Pick the provider. A search narrows the list, and a provider you already connected says how many connections it has.
 3. Sign in or paste a key.
 
 Every key can use the new connection.
 
 If the provider refuses the key, nothing is saved: correct the key and connect again.
 
-A provider added this way starts with every model on, and the models it adds later are on too. The panel says so, and **Manage its models** opens the Models page on that connection, where you turn models off. A provider connected from the **Get** button of a model starts with that model only, and the list of its models opens next.
+A provider added this way starts with every model on, and the models it adds later are on too. The panel says so, and **Manage its models** opens the Models page filtered on that provider, where you turn models off. A provider connected from the **Get** button of a model starts with that model only, and the list of its models opens next.
 
 ## Choose the models of a connection
 
@@ -115,7 +117,7 @@ Click a connection, then **Choose models**. Tick the models you want, and click 
 - **Search and filters** narrow the list and never untick anything, so you can add models in several passes
 - **Select the N results** ticks everything the filters show
 - **Selected** shows only the ticked models
-- **Activate all** and **Deactivate all** change every model at once
+- **Turn all on** and **Turn all off** change every model at once
 - **Reset** goes back to your first choice for this connection
 - **Undo** takes back the last action
 
@@ -125,9 +127,9 @@ When every model is on, the models the provider adds later turn on by themselves
 
 ## Limit the models of a key
 
-A key can use every active model until you limit it. In **Keys**, select one or several keys and click **Limit models**, then choose:
+A key can use every model that is on until you limit it. In **Keys**, select one or several keys and click **Limit models**, then choose:
 
-- **Every active model**: the key also gets the models you turn on later
+- **Every model that is on**: the key also gets the models you turn on later
 - **Only the models I pick**: the key uses these models and no other
 
 The list starts with the models the key's routing uses, already ticked. Several keys selected together get the same list. A key with a limit shows its number of models next to its name.
@@ -138,7 +140,7 @@ A limited key never gets a new model by itself. When you turn a model on, a mess
 
 If you turn a model off in the account, it stays on the key's list, greyed out, and works again when you turn it back on.
 
-Duplicating a key copies its limit. The Playground belongs to no key: it can use every active model.
+Duplicating a key copies its limit. The Playground belongs to no key: it can use every model that is on.
 
 ## Replace a model
 
@@ -149,7 +151,7 @@ When a model is replaced or you stop using it, the keys that depend on it must m
 - its own requests that ask for the model by name
 - an earlier replacement that already sends such requests to this model
 
-Each line comes with a suggestion: an active model the key may use that returns the same things, reads at least as much and has the same features, paid the same way when possible, at the closest price. No AI picks it, and one line says why it fits or what it lacks. Change it for one line, or pick one model in **Replace all with** and click **Apply**. A key that cannot use that model keeps its own choice. **No replacement** removes the model: the first fallback takes the place of a default model. The **Open** button of a key shows what the key routes to, in the same panel, and **←** brings back your choices as you left them.
+Each line comes with a suggestion: a model that is on, which the key may use, that returns the same things, reads at least as much and has the same features, paid the same way when possible, at the closest price. No AI picks it, and one line says why it fits or what it lacks. Change it for one line, or pick one model in **Replace all with** and click **Apply**. A key that cannot use that model keeps its own choice. **No replacement** removes the model: the first fallback takes the place of a default model. The **Open** button of a key shows what the key routes to, in the same panel, and **←** brings back your choices as you left them.
 
 Nothing changes until you click **Replace**, and then every line changes at once, or none does. **Undo** puts everything back, unless someone changed the routing of a key in between. A model already in a rule is not added twice. Parameters saved for the old model stay with it, and the new model starts with its own defaults.
 
